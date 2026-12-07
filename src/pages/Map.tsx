@@ -5,11 +5,13 @@ import { Link, useNavigate } from "react-router";
 import { Empty, Loading, SnapshotGate } from "../components/states";
 import { buildGraph, NODE_HEIGHT, NODE_WIDTH, type MapNode, type PartGraph } from "../data/graph";
 import { layoutGraph } from "../data/layout";
+import { keepPlaces, sameShape } from "../data/stable";
 import { PART_STATES, type Snapshot } from "../data/snapshot";
 
-// The architecture map (plans NC1p1, NC1p2): the parts and their data flows from the snapshot, placed by ELK's
+// The architecture map (plans NC1p1 to NC1p3): the parts and their data flows from the snapshot, placed by ELK's
 // layered layout (part 2; part 1's fixed grid of layers if the layout fails), each part coloured by its health and
-// its state also written out. A click on a part opens its page. The list below the map says the same in text, for
+// its state also written out; a part keeps its place when a new snapshot leaves its flows as they were (part 3).
+// A click on a part opens its page. The list below the map says the same in text, for
 // a screen reader and for anyone who prefers it; it shows at once, while the layout is still being made.
 
 type PartData = Pick<MapNode, "name" | "kind" | "state">;
@@ -69,22 +71,47 @@ function PartList({ graph }: { graph: PartGraph }) {
 }
 
 type Placed = { status: "pending" } | { status: "done" | "failed"; graph: PartGraph };
+type Made = { from: PartGraph; placed: Placed };
 
-/** The graph with ELK's positions once they are made; on a failure, the graph with part 1's grid. */
-function useLayout(graph: PartGraph): Placed {
-  const [made, setMade] = useState<{ from: PartGraph; placed: Placed } | null>(null);
+/**
+ * The graph with ELK's positions once they are made; on a failure, the graph with part 1's grid. Part 3 (plan
+ * NC1p3): the places of the last map ELK made are kept for every part whose flows did not change. A new snapshot
+ * with the same parts and flows (only health or names changed) needs no new layout at all; one with other parts or
+ * flows is laid out again and its unchanged parts put back where they were. `previous` is that last map, drawn
+ * while the new one is being made.
+ */
+function useLayout(graph: PartGraph): { placed: Placed; previous?: PartGraph } {
+  const [made, setMade] = useState<Made | null>(null);
+  const lastDone = made?.placed.status === "done" ? made.placed.graph : undefined;
+  const reused = useMemo(
+    () =>
+      made && made.from !== graph && lastDone && sameShape(lastDone, graph) ? keepPlaces(lastDone, graph) : undefined,
+    [made, lastDone, graph],
+  );
+  const needsLayout = reused === undefined;
   useEffect(() => {
+    if (!needsLayout) return;
     let live = true;
     layoutGraph(graph).then(
-      (laidOut) => live && setMade({ from: graph, placed: { status: "done", graph: laidOut } }),
+      (laidOut) =>
+        live &&
+        setMade((m) => ({
+          from: graph,
+          placed: {
+            status: "done",
+            graph: keepPlaces(m?.placed.status === "done" ? m.placed.graph : undefined, laidOut),
+          },
+        })),
       () => live && setMade({ from: graph, placed: { status: "failed", graph } }),
     );
     return () => {
       live = false;
     };
-  }, [graph]);
-  // a layout made for an older graph is never drawn for a newer one
-  return made && made.from === graph ? made.placed : { status: "pending" };
+  }, [graph, needsLayout]);
+  if (reused) return { placed: { status: "done", graph: reused } };
+  // a layout made for an older graph is never drawn as the newer one's
+  if (made && made.from === graph) return { placed: made.placed };
+  return { placed: { status: "pending" }, previous: lastDone };
 }
 
 function MapCanvas({ graph }: { graph: PartGraph }) {
@@ -113,7 +140,8 @@ function MapCanvas({ graph }: { graph: PartGraph }) {
 
 function MapBody({ snapshot }: { snapshot: Snapshot }) {
   const graph = useMemo(() => buildGraph(snapshot), [snapshot]);
-  const placed = useLayout(graph);
+  const { placed, previous } = useLayout(graph);
+  const shown = placed.status === "pending" ? previous : placed.graph;
   if (graph.nodes.length === 0) return <Empty>No parts in this snapshot.</Empty>;
   return (
     <>
@@ -132,18 +160,21 @@ function MapBody({ snapshot }: { snapshot: Snapshot }) {
           itself, or an end that is not a part).
         </p>
       )}
-      {placed.status === "pending" ? (
-        <Loading what="the map's layout" />
-      ) : (
-        <>
-          {placed.status === "failed" && (
-            <p role="status" className="state state-stale">
-              The automatic layout could not be made, so the parts are shown on a simple grid of layers.
-            </p>
-          )}
-          <MapCanvas graph={placed.graph} />
-        </>
+      {placed.status === "pending" &&
+        (previous ? (
+          <p role="status" className="muted">
+            Placing the parts that changed; the map below is the one drawn before.
+          </p>
+        ) : (
+          <Loading what="the map's layout" />
+        ))}
+      {placed.status === "failed" && (
+        <p role="status" className="state state-stale">
+          The automatic layout could not be made, so the parts are shown on a simple grid of layers.
+        </p>
       )}
+      {/* one place in the tree for the canvas, so a new layout moves the parts without redrawing the canvas */}
+      {shown && <MapCanvas graph={shown} />}
       <h2 id="map-list-title">The parts in text</h2>
       <PartList graph={graph} />
     </>
