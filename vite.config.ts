@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],
+    // the module cache too (its default is inside node_modules)
+    fsModuleCachePath: ".vite-cache/vitest-modules",
   },
 });
