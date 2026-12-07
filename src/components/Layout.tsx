@@ -6,6 +6,7 @@ const links = [
   { to: "/", label: "Overview", end: true },
   { to: "/runs", label: "Runs", end: false },
   { to: "/plan", label: "Plan", end: false },
+  { to: "/map", label: "Map", end: false },
 ];
 
 function SignOut() {

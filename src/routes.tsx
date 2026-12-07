@@ -2,6 +2,7 @@ import type { RouteObject } from "react-router";
 import { RequireAuth } from "./auth/RequireAuth";
 import { Layout } from "./components/Layout";
 import { Login } from "./pages/Login";
+import { PartsMap } from "./pages/Map";
 import { NotFound } from "./pages/NotFound";
 import { Overview } from "./pages/Overview";
 import { PartDetail } from "./pages/PartDetail";
@@ -25,6 +26,7 @@ export const routes: RouteObject[] = [
           { path: "runs/:runId", element: <RunDetail /> },
           { path: "plan", element: <Plan /> },
           { path: "plan/:stepId", element: <StepDetail /> },
+          { path: "map", element: <PartsMap /> },
           { path: "parts/:partId", element: <PartDetail /> },
         ],
       },

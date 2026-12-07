@@ -1,0 +1,106 @@
+import { fireEvent, screen, within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { SNAPSHOT_PATH } from "../data/api";
+import { buildGraph } from "../data/graph";
+import { parseSnapshot } from "../data/snapshot";
+import recorded from "../mocks/snapshot.json";
+import { server } from "../test/server";
+import { renderAt } from "../test/render";
+import { partLabel, toFlow } from "./Map";
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(Date.parse(recorded.as_of) + 60 * 60 * 1000);
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe("the map's React Flow input", () => {
+  it("gives each node its place, its size and a label that says its health in words", () => {
+    const graph = buildGraph(parseSnapshot(recorded));
+    const flow = toFlow(graph);
+    expect(flow.nodes).toHaveLength(recorded.parts.length);
+    for (const [i, n] of flow.nodes.entries()) {
+      expect(n.position).toEqual({ x: graph.nodes[i].x, y: graph.nodes[i].y });
+      expect(n.ariaLabel).toBe(partLabel(graph.nodes[i]));
+      expect(n.ariaLabel).toContain(recorded.parts[i].state);
+    }
+    expect(flow.edges.map((e) => [e.source, e.target])).toEqual(recorded.edges.map((e) => [e.from, e.to]));
+  });
+});
+
+describe("Map page", () => {
+  it("draws every part with its health and lists them in text with links to their pages", async () => {
+    const { router } = renderAt("/map");
+    const canvas = await screen.findByTestId("map-canvas");
+    for (const p of recorded.parts) expect(within(canvas).getByText(p.name)).toBeTruthy();
+    const drawn = canvas.querySelectorAll(".map-node");
+    expect([...drawn].map((d) => d.getAttribute("data-state"))).toEqual(recorded.parts.map((p) => p.state));
+
+    const list = screen.getByRole("list", { name: "The parts in text" });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(recorded.parts.length);
+    const runner = within(list).getByRole("link", { name: "Run scheduler" });
+    expect(runner.getAttribute("href")).toBe("/parts/runner");
+    expect(runner.closest("li")?.textContent).toContain(
+      "sends to Usage guard, Knowledge store, Broker link, Owner channel",
+    );
+    expect(within(list).getByRole("link", { name: "Broker link" }).closest("li")?.textContent).toContain(
+      "sends to no other part",
+    );
+
+    // a click on a part on the map opens its page
+    fireEvent.click(within(canvas).getByText("Backups"));
+    expect(router.state.location.pathname).toBe("/parts/backups");
+    expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("Part backups");
+  });
+
+  it("says so for a snapshot without parts", async () => {
+    server.use(http.get(SNAPSHOT_PATH, () => HttpResponse.json({ ...recorded, parts: [], edges: [] })));
+    renderAt("/map");
+    expect(await screen.findByText("No parts in this snapshot.")).toBeTruthy();
+    expect(screen.queryByTestId("map-canvas")).toBeNull();
+  });
+
+  it("says how many flows it did not draw", async () => {
+    const edges = [...recorded.edges, { from: "runner", to: "runner" }, { from: "runner", to: "no-such-part" }];
+    server.use(http.get(SNAPSHOT_PATH, () => HttpResponse.json({ ...recorded, edges })));
+    renderAt("/map");
+    expect(await screen.findByText(/^2 flows of the snapshot not drawn/)).toBeTruthy();
+  });
+
+  it("shows the error state for a snapshot it cannot load", async () => {
+    server.use(http.get(SNAPSHOT_PATH, () => new HttpResponse(null, { status: 500 })));
+    renderAt("/map");
+    expect((await screen.findByRole("alert")).textContent).toContain("status 500");
+  });
+});
+
+describe("a part's page", () => {
+  it("shows the part's kind, health, reading time and both kinds of neighbours", async () => {
+    renderAt("/parts/owner-channel");
+    expect(await screen.findByText("Owner channel")).toBeTruthy();
+    const details = document.querySelector("dl.details") as HTMLElement;
+    expect(details.textContent).toContain("service");
+    expect(details.textContent).toContain("ok");
+    expect(details.textContent).toContain("2026-12-07 07:16 UTC");
+
+    const sends = screen.getByRole("heading", { name: "Sends data to" }).nextElementSibling as HTMLElement;
+    expect(within(sends).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/parts/broker-link"]);
+    const gets = screen.getByRole("heading", { name: "Gets data from" }).nextElementSibling as HTMLElement;
+    expect(within(gets).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/parts/runner"]);
+  });
+
+  it("says when a part was not read and when it has no neighbour on one side", async () => {
+    renderAt("/parts/broker-link");
+    expect(await screen.findByText("not read in this snapshot")).toBeTruthy();
+    expect(screen.getByText("It sends data to no other part.")).toBeTruthy();
+  });
+
+  it("says so for an id that is not in the snapshot, and links to the map", async () => {
+    renderAt("/parts/no-such-part");
+    const empty = await screen.findByText(/No part with this id is in this snapshot/);
+    expect(within(empty).getByRole("link", { name: "See the map" }).getAttribute("href")).toBe("/map");
+  });
+});

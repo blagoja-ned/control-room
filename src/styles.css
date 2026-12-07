@@ -168,3 +168,55 @@ input:focus-visible {
 .fake-500 {
   font-family: ui-monospace, monospace;
 }
+/* The architecture map (plan NC1p1): health as a coloured edge on each part, the state also written out. */
+.map-canvas {
+  height: 28rem;
+  border: 1px solid #d0d7de;
+  background: #fff;
+}
+.map-node {
+  box-sizing: border-box;
+  width: 180px;
+  height: 64px;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #d0d7de;
+  border-left: 6px solid #6e7781;
+  border-radius: 4px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.map-node-name {
+  font-weight: 600;
+}
+.map-node-meta {
+  color: #57606a;
+}
+.map-node[data-state="ok"],
+.map-key[data-state="ok"] {
+  border-left-color: #1a7f37;
+}
+.map-node[data-state="warning"],
+.map-key[data-state="warning"] {
+  border-left-color: #9a6700;
+}
+.map-node[data-state="down"],
+.map-key[data-state="down"] {
+  border-left-color: #cf222e;
+}
+.map-node[data-state="unknown"],
+.map-key[data-state="unknown"] {
+  border-left-color: #6e7781;
+}
+.map-key {
+  border-left: 6px solid;
+  padding: 0 0.5rem 0 0.35rem;
+  margin-right: 0.5rem;
+}
+.react-flow__node:focus-visible .map-node {
+  outline: 3px solid #0969da;
+  outline-offset: 2px;
+}
