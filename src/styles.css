@@ -116,3 +116,27 @@ select:focus-visible {
 .details dd {
   margin: 0;
 }
+.plan-tree,
+.plan-tree ul {
+  list-style: none;
+  padding-left: 1.25rem;
+}
+.plan-tree {
+  padding-left: 0;
+}
+.plan-tree li {
+  margin: 0.2rem 0;
+}
+.step-status {
+  font-size: 0.875em;
+  color: #57606a;
+}
+.step-status[data-status="done"] {
+  color: #1a7f37;
+}
+.step-status[data-status="waiting"] {
+  color: #9a6700;
+}
+.progress progress {
+  vertical-align: middle;
+}

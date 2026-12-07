@@ -1,8 +1,116 @@
+import { Link, useSearchParams } from "react-router";
+import { Empty, SnapshotGate } from "../components/states";
+import {
+  buildTree,
+  countMatching,
+  filterTree,
+  PLAN_FILTERS,
+  progressOf,
+  readFilter,
+  statusText,
+  writeFilter,
+  type PlanFilter,
+  type PlanNode,
+  type ShownNode,
+} from "../data/plan";
+import type { PlanStep, Snapshot } from "../data/snapshot";
+
+const FILTER_LABELS: Record<PlanFilter, string> = {
+  open: "open and in work",
+  waiting: "waiting",
+  done: "done",
+};
+
+export function StepLabel({ step }: { step: PlanStep }) {
+  return (
+    <>
+      <Link to={`/plan/${step.step_id}`}>{step.step_id}</Link>
+      {step.title !== null && `: ${step.title}`}{" "}
+      <span className="step-status" data-status={step.status}>
+        {statusText(step)}
+      </span>
+    </>
+  );
+}
+
+export function ProgressBar({ node }: { node: PlanNode }) {
+  const { done, total } = progressOf(node);
+  return (
+    <span className="progress">
+      <progress max={total} value={done} aria-label={`${node.step.step_id} progress`} /> {done} of {total} done
+    </span>
+  );
+}
+
+function Branch({ nodes }: { nodes: ShownNode[] }) {
+  return (
+    <ul>
+      {nodes.map((n) => (
+        <li key={n.step.step_id} data-matches={n.matches} className={n.matches ? undefined : "muted"}>
+          <StepLabel step={n.step} />
+          {n.children.length > 0 && <Branch nodes={n.children} />}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function PlanBody({ snapshot }: { snapshot: Snapshot }) {
+  const [params, setParams] = useSearchParams();
+  const filter = readFilter(params);
+  const total = snapshot.plan.length;
+  if (total === 0) return <Empty>No plan steps in this snapshot.</Empty>;
+  const tree = buildTree(snapshot.plan);
+  const progress = new Map(tree.map((n) => [n.step.step_id, n]));
+  const shown = filterTree(tree, filter);
+  const count = countMatching(snapshot.plan, filter);
+  return (
+    <>
+      <form className="controls" aria-label="Filter the plan" onSubmit={(e) => e.preventDefault()}>
+        <label>
+          Show{" "}
+          <select
+            value={filter ?? ""}
+            onChange={(e) => setParams(writeFilter(e.target.value === "" ? null : (e.target.value as PlanFilter)))}
+          >
+            <option value="">every step</option>
+            {PLAN_FILTERS.map((f) => (
+              <option key={f} value={f}>
+                {FILTER_LABELS[f]}
+              </option>
+            ))}
+          </select>
+        </label>
+        {filter !== null && <Link to="/plan">Show every step</Link>}
+      </form>
+      <p aria-live="polite">
+        Showing {count} of {total} steps
+        {filter !== null && count > 0 && "; the steps above them are shown dimmed, for their place in the plan"}.
+      </p>
+      {shown.length === 0 ? (
+        <Empty>No step matches this filter.</Empty>
+      ) : (
+        <ul className="plan-tree" aria-label="Milestones">
+          {shown.map((m) => (
+            <li key={m.step.step_id} data-matches={m.matches}>
+              <span className={m.matches ? undefined : "muted"}>
+                <StepLabel step={m.step} />
+              </span>{" "}
+              <ProgressBar node={progress.get(m.step.step_id)!} />
+              {m.children.length > 0 && <Branch nodes={m.children} />}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
 export function Plan() {
   return (
     <section aria-labelledby="page-title">
       <h1 id="page-title">Plan</h1>
-      <p>The plan's goals, milestones and steps will be shown here.</p>
+      <SnapshotGate>{(snapshot) => <PlanBody snapshot={snapshot} />}</SnapshotGate>
     </section>
   );
 }

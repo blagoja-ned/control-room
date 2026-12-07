@@ -99,7 +99,7 @@ export class SnapshotError extends Error {
 
 const TIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 export const RUN_ID_RE = /^\d{8}T\d{6}Z$/;
-const STEP_ID_RE = /^[A-Z][A-Za-z]{0,5}\.?[0-9][0-9A-Za-z.]{0,14}$/;
+export const STEP_ID_RE = /^[A-Z][A-Za-z]{0,5}\.?[0-9][0-9A-Za-z.]{0,14}$/;
 const PART_ID_RE = /^[a-z][a-z-]{1,30}$/;
 const NAME_RE = /^[A-Za-z][A-Za-z -]{0,39}$/;
 const TITLE_RE = /^[A-Za-z0-9 ,.:;'()&+-]{1,80}$/;
