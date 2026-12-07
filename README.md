@@ -3,14 +3,28 @@
 A read-only web dashboard of an AI agent system: what the system is doing now, its plan, its work sessions
 ("runs") and how its parts fit together. It shows the system; it never controls it.
 
-Status: the layout, the shared loading, empty, error and stale-data states, and the Overview (from a recorded
-snapshot) are done; the other screens come step by step.
+Status: the layout, the shared loading, empty, error and stale-data states, the Overview, Runs and Plan screens
+(from a recorded snapshot), and sign-in with invite-only registration are done; the other screens come step by
+step.
 
 ## Stack
 React + TypeScript, built with Vite; React Router for the routes; TanStack Query for server data (caching,
 loading, error and refetch states); MSW for the recorded snapshot in the browser (development) and in the tests;
-Vitest and React Testing Library for the tests. Planned: Supabase (auth and one read-only table of snapshots),
-Cloudflare Pages for hosting. The site's URL will be added here once it is deployed.
+Vitest and React Testing Library for the tests; Supabase for sign-in (supabase-js), with one read-only table of
+snapshots and one function for invite keys (`supabase/`, see its README). Planned: Cloudflare Pages for hosting.
+The site's URL will be added here once it is deployed.
+
+## Sign-in
+Every page of the system needs a signed-in user; `/login` and `/register` are open. Public sign-ups are off:
+`/register` looks like a "500 Internal Server Error" page whose one field takes a one-time invite key. The
+`invite` function checks the key on the server (single use, an end date); only a valid key opens the sign-up form,
+and the function spends the key when it makes the account. After signing in, the user returns to the page asked
+for (`?next=`, only a path of this site). The session is one small React context (`src/auth/session.tsx`).
+
+The build reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from the host's settings; both are public by design
+(they ship inside the site) and are never written in a file. A build without them has no sign-in: with
+`VITE_MOCKS=on` (and in development) it runs as a demo on the recorded snapshot with a notice; otherwise its pages
+stay closed.
 
 ## Routes
 | Path | Page |

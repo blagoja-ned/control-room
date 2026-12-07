@@ -7,7 +7,8 @@ export default defineConfig({
   cacheDir: ".vite-cache",
   test: {
     environment: "jsdom",
-    include: ["src/**/*.test.{ts,tsx}"],
+    // the invite function's logic too (its Deno entry, index.ts, is not run here)
+    include: ["src/**/*.test.{ts,tsx}", "supabase/functions/**/*.test.ts"],
     // MSW's server for every test file: the recorded snapshot at the snapshot's address
     setupFiles: ["src/test/setup.ts"],
     // the module cache too (its default is inside node_modules)

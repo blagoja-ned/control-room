@@ -1,5 +1,6 @@
 import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { fakeAuth } from "./test/fakeAuth";
 import { renderAt } from "./test/render";
 
 describe("routes", () => {
@@ -11,15 +12,18 @@ describe("routes", () => {
     ["/plan/NC1d", "Step NC1d"],
     ["/parts/broker-link", "Part broker-link"],
     ["/login", "Sign in"],
-    ["/register", "Register"],
+    ["/register", "500 Internal Server Error"],
     ["/no/such/page", "Page not found"],
-  ])("%s shows the page %s", (path, title) => {
-    renderAt(path);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(title);
+  ])("%s shows the page %s", async (path, title) => {
+    // the sign-in pages as a visitor sees them; the system's pages signed in
+    const open = path === "/login" || path === "/register";
+    renderAt(path, undefined, { auth: fakeAuth({ signedIn: !open }) });
+    expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe(title);
   });
 
-  it("marks the current section in the navigation", () => {
+  it("marks the current section in the navigation", async () => {
     renderAt("/runs/abc");
+    await screen.findByRole("heading", { level: 1 });
     const nav = screen.getByRole("navigation", { name: "Main" });
     const current = nav.querySelector('[aria-current="page"]');
     expect(current?.textContent).toBe("Runs");
@@ -27,6 +31,7 @@ describe("routes", () => {
 
   it("moves focus to the page's content after a navigation, not on the first load", async () => {
     const { router } = renderAt("/runs");
+    await screen.findByRole("heading", { level: 1 });
     const main = screen.getByRole("main");
     expect(document.activeElement).not.toBe(main);
     fireEvent.click(screen.getByRole("link", { name: "Plan" }));
@@ -37,8 +42,9 @@ describe("routes", () => {
     expect(document.activeElement).toBe(main);
   });
 
-  it("offers a skip link to the content first", () => {
+  it("offers a skip link to the content first", async () => {
     renderAt("/plan");
+    await screen.findByRole("heading", { level: 1 });
     const first = screen.getAllByRole("link")[0];
     expect(first.textContent).toBe("Skip to content");
     expect(first.getAttribute("href")).toBe("#main");

@@ -1,11 +1,29 @@
 import { useEffect, useRef } from "react";
-import { NavLink, Outlet, useLocation } from "react-router";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { useAuth } from "../auth/session";
 
 const links = [
   { to: "/", label: "Overview", end: true },
   { to: "/runs", label: "Runs", end: false },
   { to: "/plan", label: "Plan", end: false },
 ];
+
+function SignOut() {
+  const { status, client } = useAuth();
+  const navigate = useNavigate();
+  if (status !== "signed-in" || !client) return null;
+  return (
+    <button
+      type="button"
+      className="sign-out"
+      onClick={() => {
+        void client.signOut().finally(() => navigate("/login", { replace: true }));
+      }}
+    >
+      Sign out
+    </button>
+  );
+}
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -40,6 +58,7 @@ export function Layout() {
             ))}
           </ul>
         </nav>
+        <SignOut />
       </header>
       <main id="main" tabIndex={-1} ref={main}>
         <Outlet />

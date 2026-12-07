@@ -140,3 +140,31 @@ select:focus-visible {
 .progress progress {
   vertical-align: middle;
 }
+.state-demo {
+  border-color: #0969da;
+  background: #ddf4ff;
+}
+/* Sign-in and sign-up forms: one column, labels above their fields. */
+.narrow form,
+.fake-500-form {
+  display: grid;
+  gap: 0.25rem 0;
+  max-width: 24rem;
+}
+.narrow input,
+.fake-500-form input {
+  font: inherit;
+  padding: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+input:focus-visible {
+  outline: 3px solid #0b5fff;
+  outline-offset: 1px;
+}
+.sign-out {
+  margin-left: auto;
+}
+/* The register page looks like a plain server error page. */
+.fake-500 {
+  font-family: ui-monospace, monospace;
+}

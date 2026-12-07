@@ -14,5 +14,10 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "vite.config.ts"]
+  "include": [
+    "src",
+    "vite.config.ts",
+    "supabase/functions/invite/logic.ts",
+    "supabase/functions/invite/logic.test.ts"
+  ]
 }

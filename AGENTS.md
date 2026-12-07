@@ -33,7 +33,11 @@ Vitest and React Testing Library. It shows data; it never sends commands to the 
 - `src/main.tsx` starts the app; `src/routes.tsx` holds the route table (used by the app and by the tests).
 - `src/components/` shared components (`states.tsx`: loading, empty, error, stale data and `SnapshotGate`);
   `src/pages/` one file per page.
+- `src/auth/` the sign-in service's interface and its Supabase side (`client.ts`), the session context
+  (`session.tsx`), the guard of the protected routes (`RequireAuth.tsx`) and the `?next=` check (`redirect.ts`).
 - `src/data/` the snapshot's type and check, its fetch and query (`useSnapshot`), formats.
 - `src/mocks/` the recorded snapshot and MSW's handlers (the browser's worker: `public/mockServiceWorker.js`, a copy
   of the installed msw's own file); `src/test/` the tests' server, setup and render helper.
 - `public/_redirects` is the single-page-app fallback for the host.
+- `supabase/` the migrations and the `invite` function (its README says how the owner sets them up); its
+  `logic.ts` holds the function's checks so the tests can run them.
