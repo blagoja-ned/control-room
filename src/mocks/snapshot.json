@@ -1,0 +1,4045 @@
+{
+ "as_of": "2026-12-07T07:12:12Z",
+ "schema": 1,
+ "usage": {
+  "five_hour": {
+   "pct": 11.0,
+   "resets_at": "2026-12-07T11:40:00Z"
+  },
+  "seven_day": {
+   "pct": 19.0,
+   "resets_at": "2026-12-09T23:00:00Z"
+  }
+ },
+ "parts": [
+  {
+   "id": "runner",
+   "name": "Run scheduler",
+   "kind": "scheduled job",
+   "state": "ok",
+   "read_at": "2026-12-07T07:11:47Z"
+  },
+  {
+   "id": "tests",
+   "name": "Test watch",
+   "kind": "scheduled job",
+   "state": "ok",
+   "read_at": "2026-12-07T07:11:47Z"
+  },
+  {
+   "id": "backups",
+   "name": "Backups",
+   "kind": "scheduled job",
+   "state": "ok",
+   "read_at": "2026-12-07T07:11:47Z"
+  },
+  {
+   "id": "backup-copy",
+   "name": "Off-site backup copy",
+   "kind": "scheduled job",
+   "state": "ok",
+   "read_at": "2026-12-07T07:11:47Z"
+  },
+  {
+   "id": "owner-channel",
+   "name": "Owner channel",
+   "kind": "service",
+   "state": "ok",
+   "read_at": "2026-12-07T07:11:47Z"
+  },
+  {
+   "id": "usage-guard",
+   "name": "Usage guard",
+   "kind": "guard",
+   "state": "ok",
+   "read_at": "2026-12-07T07:12:12Z"
+  },
+  {
+   "id": "broker-link",
+   "name": "Broker link",
+   "kind": "link",
+   "state": "unknown",
+   "read_at": null
+  },
+  {
+   "id": "knowledge-store",
+   "name": "Knowledge store",
+   "kind": "store",
+   "state": "unknown",
+   "read_at": null
+  }
+ ],
+ "edges": [
+  {
+   "from": "runner",
+   "to": "usage-guard"
+  },
+  {
+   "from": "runner",
+   "to": "knowledge-store"
+  },
+  {
+   "from": "runner",
+   "to": "broker-link"
+  },
+  {
+   "from": "runner",
+   "to": "owner-channel"
+  },
+  {
+   "from": "tests",
+   "to": "knowledge-store"
+  },
+  {
+   "from": "backups",
+   "to": "knowledge-store"
+  },
+  {
+   "from": "backup-copy",
+   "to": "backups"
+  },
+  {
+   "from": "owner-channel",
+   "to": "broker-link"
+  }
+ ],
+ "runs": [
+  {
+   "run_id": "20261129T082459Z",
+   "step_id": "NT1.5",
+   "kind": "check",
+   "start": "2026-11-29T08:24:59Z",
+   "end": "2026-11-29T08:27:23Z",
+   "duration_s": 142,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T082826Z",
+   "step_id": "NH5.2",
+   "kind": "work",
+   "start": "2026-11-29T08:28:26Z",
+   "end": "2026-11-29T09:12:28Z",
+   "duration_s": 288,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T091330Z",
+   "step_id": "NH5.2",
+   "kind": "check",
+   "start": "2026-11-29T09:13:30Z",
+   "end": "2026-11-29T09:20:40Z",
+   "duration_s": 428,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T092143Z",
+   "step_id": "NH5.2",
+   "kind": "work",
+   "start": "2026-11-29T09:21:43Z",
+   "end": "2026-11-29T09:29:32Z",
+   "duration_s": 468,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T093033Z",
+   "step_id": "NH5.2",
+   "kind": "check",
+   "start": "2026-11-29T09:30:33Z",
+   "end": "2026-11-29T09:33:38Z",
+   "duration_s": 182,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T093446Z",
+   "step_id": "NH6.2",
+   "kind": "work",
+   "start": "2026-11-29T09:34:46Z",
+   "end": "2026-11-29T09:38:59Z",
+   "duration_s": 251,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T094000Z",
+   "step_id": "NH6.2",
+   "kind": "check",
+   "start": "2026-11-29T09:40:00Z",
+   "end": "2026-11-29T09:41:11Z",
+   "duration_s": 69,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T094213Z",
+   "step_id": "NH6.2",
+   "kind": "work",
+   "start": "2026-11-29T09:42:13Z",
+   "end": "2026-11-29T09:48:35Z",
+   "duration_s": 380,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T110044Z",
+   "step_id": "NH6.2",
+   "kind": "check",
+   "start": "2026-11-29T11:00:44Z",
+   "end": "2026-11-29T11:03:35Z",
+   "duration_s": 169,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T110446Z",
+   "step_id": "NH6.2",
+   "kind": "work",
+   "start": "2026-11-29T11:04:46Z",
+   "end": "2026-11-29T11:15:35Z",
+   "duration_s": 646,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T111646Z",
+   "step_id": "NH6.2",
+   "kind": "check",
+   "start": "2026-11-29T11:16:46Z",
+   "end": "2026-11-29T11:19:52Z",
+   "duration_s": 183,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T112054Z",
+   "step_id": "NH5.3",
+   "kind": "work",
+   "start": "2026-11-29T11:20:54Z",
+   "end": "2026-11-29T11:34:34Z",
+   "duration_s": 5,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T113536Z",
+   "step_id": "NH5.3",
+   "kind": "check",
+   "start": "2026-11-29T11:35:36Z",
+   "end": "2026-11-29T11:37:36Z",
+   "duration_s": 118,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T113839Z",
+   "step_id": "NH6.1",
+   "kind": "work",
+   "start": "2026-11-29T11:38:39Z",
+   "end": "2026-11-29T11:48:31Z",
+   "duration_s": 590,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T114932Z",
+   "step_id": "NH6.1",
+   "kind": "check",
+   "start": "2026-11-29T11:49:32Z",
+   "end": "2026-11-29T11:55:43Z",
+   "duration_s": 369,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T115645Z",
+   "step_id": "NH6.1",
+   "kind": "work",
+   "start": "2026-11-29T11:56:45Z",
+   "end": "2026-11-29T12:20:21Z",
+   "duration_s": 1415,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T122122Z",
+   "step_id": "NH6.1",
+   "kind": "check",
+   "start": "2026-11-29T12:21:22Z",
+   "end": "2026-11-29T12:27:58Z",
+   "duration_s": 393,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T122900Z",
+   "step_id": "NH6.1",
+   "kind": "work",
+   "start": "2026-11-29T12:29:00Z",
+   "end": "2026-11-29T12:32:09Z",
+   "duration_s": 187,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T123311Z",
+   "step_id": "NH6.1",
+   "kind": "work",
+   "start": "2026-11-29T12:33:11Z",
+   "end": "2026-11-29T12:58:48Z",
+   "duration_s": 1536,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T125950Z",
+   "step_id": "NH6.1",
+   "kind": "check",
+   "start": "2026-11-29T12:59:50Z",
+   "end": "2026-11-29T13:08:53Z",
+   "duration_s": 542,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T130956Z",
+   "step_id": "NH6.1",
+   "kind": "work",
+   "start": "2026-11-29T13:09:56Z",
+   "end": "2026-11-29T13:42:41Z",
+   "duration_s": 1963,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T134343Z",
+   "step_id": "NH6.1",
+   "kind": "check",
+   "start": "2026-11-29T13:43:43Z",
+   "end": "2026-11-29T13:52:08Z",
+   "duration_s": 503,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T135311Z",
+   "step_id": "NH6.1",
+   "kind": "work",
+   "start": "2026-11-29T13:53:11Z",
+   "end": "2026-11-29T13:55:17Z",
+   "duration_s": 123,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T135619Z",
+   "step_id": "NH6.3",
+   "kind": "work",
+   "start": "2026-11-29T13:56:19Z",
+   "end": "2026-11-29T14:05:38Z",
+   "duration_s": 558,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T140640Z",
+   "step_id": "NH6.3",
+   "kind": "check",
+   "start": "2026-11-29T14:06:40Z",
+   "end": "2026-11-29T14:09:40Z",
+   "duration_s": 178,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T141043Z",
+   "step_id": "NH6.3",
+   "kind": "work",
+   "start": "2026-11-29T14:10:43Z",
+   "end": "2026-11-29T14:21:43Z",
+   "duration_s": 658,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T142245Z",
+   "step_id": "NH6.3",
+   "kind": "check",
+   "start": "2026-11-29T14:22:45Z",
+   "end": "2026-11-29T14:25:17Z",
+   "duration_s": 151,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T142619Z",
+   "step_id": "NH6.3",
+   "kind": "work",
+   "start": "2026-11-29T14:26:19Z",
+   "end": "2026-11-29T14:33:53Z",
+   "duration_s": 452,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T143454Z",
+   "step_id": "NH6.3",
+   "kind": "check",
+   "start": "2026-11-29T14:34:54Z",
+   "end": "2026-11-29T14:38:17Z",
+   "duration_s": 200,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T143920Z",
+   "step_id": "NH6.3",
+   "kind": "work",
+   "start": "2026-11-29T14:39:20Z",
+   "end": "2026-11-29T14:40:42Z",
+   "duration_s": 81,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T144144Z",
+   "step_id": "NH4.5",
+   "kind": "work",
+   "start": "2026-11-29T14:41:44Z",
+   "end": "2026-11-29T14:47:53Z",
+   "duration_s": 368,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T144855Z",
+   "step_id": "NH4.5",
+   "kind": "check",
+   "start": "2026-11-29T14:48:55Z",
+   "end": "2026-11-29T14:50:46Z",
+   "duration_s": 108,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T145149Z",
+   "step_id": "NH5.7",
+   "kind": "work",
+   "start": "2026-11-29T14:51:49Z",
+   "end": "2026-11-29T14:59:39Z",
+   "duration_s": 468,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T150041Z",
+   "step_id": "NH5.7",
+   "kind": "check",
+   "start": "2026-11-29T15:00:41Z",
+   "end": "2026-11-29T15:02:31Z",
+   "duration_s": 109,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T150336Z",
+   "step_id": "NH5.7",
+   "kind": "work",
+   "start": "2026-11-29T15:03:36Z",
+   "end": "2026-11-29T15:12:15Z",
+   "duration_s": 517,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T151317Z",
+   "step_id": "NH5.7",
+   "kind": "check",
+   "start": "2026-11-29T15:13:17Z",
+   "end": "2026-11-29T15:16:25Z",
+   "duration_s": 186,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T151728Z",
+   "step_id": "NM1.4r9",
+   "kind": "review",
+   "start": "2026-11-29T15:17:28Z",
+   "end": "2026-11-29T15:30:08Z",
+   "duration_s": 756,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T153110Z",
+   "step_id": "NM1.17",
+   "kind": "work",
+   "start": "2026-11-29T15:31:10Z",
+   "end": "2026-11-29T15:34:24Z",
+   "duration_s": 192,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T153526Z",
+   "step_id": "NM1.17",
+   "kind": "check",
+   "start": "2026-11-29T15:35:26Z",
+   "end": "2026-11-29T15:37:19Z",
+   "duration_s": 111,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T153821Z",
+   "step_id": "NM1.18",
+   "kind": "work",
+   "start": "2026-11-29T15:38:21Z",
+   "end": "2026-11-29T15:40:47Z",
+   "duration_s": 144,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T154149Z",
+   "step_id": "NP6.1",
+   "kind": "work",
+   "start": "2026-11-29T15:41:49Z",
+   "end": "2026-11-29T15:47:10Z",
+   "duration_s": 319,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T154811Z",
+   "step_id": "NP6.2",
+   "kind": "work",
+   "start": "2026-11-29T15:48:11Z",
+   "end": "2026-11-29T15:59:02Z",
+   "duration_s": 649,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T160004Z",
+   "step_id": "NP6.3",
+   "kind": "work",
+   "start": "2026-11-29T16:00:04Z",
+   "end": "2026-11-29T16:08:30Z",
+   "duration_s": 504,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T160931Z",
+   "step_id": "NP6.4",
+   "kind": "work",
+   "start": "2026-11-29T16:09:31Z",
+   "end": "2026-11-29T16:29:49Z",
+   "duration_s": 542,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T163050Z",
+   "step_id": "NP6.4",
+   "kind": "check",
+   "start": "2026-11-29T16:30:50Z",
+   "end": "2026-11-29T16:34:06Z",
+   "duration_s": 193,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T163508Z",
+   "step_id": "NH5.7",
+   "kind": "work",
+   "start": "2026-11-29T16:35:08Z",
+   "end": "2026-11-29T16:46:36Z",
+   "duration_s": 686,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T164737Z",
+   "step_id": "NH5.7",
+   "kind": "check",
+   "start": "2026-11-29T16:47:37Z",
+   "end": "2026-11-29T16:50:03Z",
+   "duration_s": 143,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T165104Z",
+   "step_id": "NH5.7",
+   "kind": "work",
+   "start": "2026-11-29T16:51:04Z",
+   "end": "2026-11-29T16:55:47Z",
+   "duration_s": 281,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T165648Z",
+   "step_id": "NH5.7",
+   "kind": "check",
+   "start": "2026-11-29T16:56:48Z",
+   "end": "2026-11-29T17:00:01Z",
+   "duration_s": 191,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T170103Z",
+   "step_id": "NH5.7",
+   "kind": "work",
+   "start": "2026-11-29T17:01:03Z",
+   "end": "2026-11-29T17:36:29Z",
+   "duration_s": 2124,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T173731Z",
+   "step_id": "NH5.7",
+   "kind": "check",
+   "start": "2026-11-29T17:37:31Z",
+   "end": "2026-11-29T17:38:57Z",
+   "duration_s": 83,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T173959Z",
+   "step_id": "NH5.7",
+   "kind": "work",
+   "start": "2026-11-29T17:39:59Z",
+   "end": "2026-11-29T17:57:36Z",
+   "duration_s": 1055,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T175838Z",
+   "step_id": "NH5.7",
+   "kind": "check",
+   "start": "2026-11-29T17:58:38Z",
+   "end": "2026-11-29T18:06:41Z",
+   "duration_s": 481,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T180744Z",
+   "step_id": "NH5.7",
+   "kind": "work",
+   "start": "2026-11-29T18:07:44Z",
+   "end": "2026-11-29T18:45:02Z",
+   "duration_s": 2236,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T184603Z",
+   "step_id": "NH5.7",
+   "kind": "check",
+   "start": "2026-11-29T18:46:03Z",
+   "end": "2026-11-29T18:49:44Z",
+   "duration_s": 218,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T185046Z",
+   "step_id": "NH5.7",
+   "kind": "work",
+   "start": "2026-11-29T18:50:46Z",
+   "end": "2026-11-29T18:52:10Z",
+   "duration_s": 83,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T185312Z",
+   "step_id": "NH6.3d",
+   "kind": "work",
+   "start": "2026-11-29T18:53:12Z",
+   "end": "2026-11-29T18:57:30Z",
+   "duration_s": 256,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T185831Z",
+   "step_id": "NH6.3d",
+   "kind": "check",
+   "start": "2026-11-29T18:58:31Z",
+   "end": "2026-11-29T19:00:25Z",
+   "duration_s": 111,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T190136Z",
+   "step_id": "NH5.6",
+   "kind": "work",
+   "start": "2026-11-29T19:01:36Z",
+   "end": "2026-11-29T20:05:30Z",
+   "duration_s": 3,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T200631Z",
+   "step_id": "NH5.6",
+   "kind": "check",
+   "start": "2026-11-29T20:06:31Z",
+   "end": "2026-11-29T20:08:51Z",
+   "duration_s": 138,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T200953Z",
+   "step_id": "NH1.2b",
+   "kind": "work",
+   "start": "2026-11-29T20:09:53Z",
+   "end": "2026-11-29T20:10:46Z",
+   "duration_s": 52,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T201148Z",
+   "step_id": "NH1.2c",
+   "kind": "work",
+   "start": "2026-11-29T20:11:48Z",
+   "end": "2026-11-29T20:17:04Z",
+   "duration_s": 315,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T201806Z",
+   "step_id": "NH1.2c",
+   "kind": "check",
+   "start": "2026-11-29T20:18:06Z",
+   "end": "2026-11-29T20:33:31Z",
+   "duration_s": 58,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T203433Z",
+   "step_id": "NH1.2c",
+   "kind": "work",
+   "start": "2026-11-29T20:34:33Z",
+   "end": "2026-11-29T21:09:50Z",
+   "duration_s": 45,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T211052Z",
+   "step_id": "NH1.2c",
+   "kind": "check",
+   "start": "2026-11-29T21:10:52Z",
+   "end": "2026-11-29T21:29:33Z",
+   "duration_s": 1119,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T213036Z",
+   "step_id": "NH1.6",
+   "kind": "work",
+   "start": "2026-11-29T21:30:36Z",
+   "end": "2026-11-29T21:34:28Z",
+   "duration_s": 230,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T213529Z",
+   "step_id": "NH1.6",
+   "kind": "check",
+   "start": "2026-11-29T21:35:29Z",
+   "end": "2026-11-29T21:37:36Z",
+   "duration_s": 125,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T213846Z",
+   "step_id": "NE2.2",
+   "kind": "work",
+   "start": "2026-11-29T21:38:46Z",
+   "end": "2026-11-29T21:42:47Z",
+   "duration_s": 239,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T214349Z",
+   "step_id": "NE2.2",
+   "kind": "work",
+   "start": "2026-11-29T21:43:49Z",
+   "end": "2026-11-29T21:50:54Z",
+   "duration_s": 424,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T215156Z",
+   "step_id": "NE2.2",
+   "kind": "check",
+   "start": "2026-11-29T21:51:56Z",
+   "end": "2026-11-29T21:54:22Z",
+   "duration_s": 144,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T215525Z",
+   "step_id": "NE2.2",
+   "kind": "work",
+   "start": "2026-11-29T21:55:25Z",
+   "end": "2026-11-29T21:56:48Z",
+   "duration_s": 82,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T215750Z",
+   "step_id": "NP5.3",
+   "kind": "work",
+   "start": "2026-11-29T21:57:50Z",
+   "end": "2026-11-29T22:03:40Z",
+   "duration_s": 348,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T220442Z",
+   "step_id": "NP7.1",
+   "kind": "work",
+   "start": "2026-11-29T22:04:42Z",
+   "end": "2026-11-29T22:12:00Z",
+   "duration_s": 436,
+   "result": "done"
+  },
+  {
+   "run_id": "20261129T221301Z",
+   "step_id": "NP2.1",
+   "kind": "work",
+   "start": "2026-11-29T22:13:01Z",
+   "end": "2026-11-29T22:17:07Z",
+   "duration_s": 245,
+   "result": "done"
+  },
+  {
+   "run_id": "20261130T041536Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-11-30T04:15:36Z",
+   "end": "2026-11-30T04:18:23Z",
+   "duration_s": 165,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261204T114516Z",
+   "step_id": "NB1b",
+   "kind": "work",
+   "start": "2026-12-04T11:45:16Z",
+   "end": "2026-12-04T12:07:49Z",
+   "duration_s": 1347,
+   "result": "done"
+  },
+  {
+   "run_id": "20261204T120850Z",
+   "step_id": "NB1b",
+   "kind": "check",
+   "start": "2026-12-04T12:08:50Z",
+   "end": "2026-12-04T12:17:47Z",
+   "duration_s": 534,
+   "result": "done"
+  },
+  {
+   "run_id": "20261204T121850Z",
+   "step_id": "NB1b",
+   "kind": "work",
+   "start": "2026-12-04T12:18:50Z",
+   "end": "2026-12-04T12:32:16Z",
+   "duration_s": 804,
+   "result": "done"
+  },
+  {
+   "run_id": "20261204T123326Z",
+   "step_id": "NB1b",
+   "kind": "check",
+   "start": "2026-12-04T12:33:26Z",
+   "end": "2026-12-04T12:41:34Z",
+   "duration_s": 486,
+   "result": "done"
+  },
+  {
+   "run_id": "20261204T124237Z",
+   "step_id": "NB1b",
+   "kind": "work",
+   "start": "2026-12-04T12:42:37Z",
+   "end": "2026-12-04T12:57:55Z",
+   "duration_s": 275,
+   "result": "done"
+  },
+  {
+   "run_id": "20261204T125856Z",
+   "step_id": "NB1b",
+   "kind": "check",
+   "start": "2026-12-04T12:58:56Z",
+   "end": "2026-12-04T13:01:52Z",
+   "duration_s": 174,
+   "result": "done"
+  },
+  {
+   "run_id": "20261204T130254Z",
+   "step_id": "NB1b",
+   "kind": "work",
+   "start": "2026-12-04T13:02:54Z",
+   "end": "2026-12-04T13:03:32Z",
+   "duration_s": 36,
+   "result": "done"
+  },
+  {
+   "run_id": "20261204T133343Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-04T13:33:43Z",
+   "end": "2026-12-04T13:35:36Z",
+   "duration_s": 111,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261204T140406Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-04T14:04:06Z",
+   "end": "2026-12-04T14:04:35Z",
+   "duration_s": 27,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261204T143443Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-04T14:34:43Z",
+   "end": "2026-12-04T14:35:07Z",
+   "duration_s": 22,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261204T160326Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-04T16:03:26Z",
+   "end": "2026-12-04T16:03:50Z",
+   "duration_s": 22,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261204T220546Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-04T22:05:46Z",
+   "end": "2026-12-04T22:06:07Z",
+   "duration_s": 19,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261205T040216Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-05T04:02:16Z",
+   "end": "2026-12-05T04:02:37Z",
+   "duration_s": 19,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261205T100436Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-05T10:04:36Z",
+   "end": "2026-12-05T10:06:42Z",
+   "duration_s": 122,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261205T100746Z",
+   "step_id": "NH6.1",
+   "kind": "work",
+   "start": "2026-12-05T10:07:46Z",
+   "end": "2026-12-05T10:48:01Z",
+   "duration_s": 61,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T104908Z",
+   "step_id": "NM1.4r10",
+   "kind": "review",
+   "start": "2026-12-05T10:49:08Z",
+   "end": "2026-12-05T11:05:12Z",
+   "duration_s": 962,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T110615Z",
+   "step_id": "NM1.19",
+   "kind": "work",
+   "start": "2026-12-05T11:06:15Z",
+   "end": "2026-12-05T11:20:34Z",
+   "duration_s": 1,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T112136Z",
+   "step_id": "NH6.1",
+   "kind": "check",
+   "start": "2026-12-05T11:21:36Z",
+   "end": "2026-12-05T11:47:32Z",
+   "duration_s": 1554,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T114834Z",
+   "step_id": "NM1.19",
+   "kind": "check",
+   "start": "2026-12-05T11:48:34Z",
+   "end": "2026-12-05T11:53:09Z",
+   "duration_s": 273,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T115411Z",
+   "step_id": "NM1.19",
+   "kind": "work",
+   "start": "2026-12-05T11:54:11Z",
+   "end": "2026-12-05T11:56:32Z",
+   "duration_s": 140,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T115734Z",
+   "step_id": "NM1.19",
+   "kind": "check",
+   "start": "2026-12-05T11:57:34Z",
+   "end": "2026-12-05T12:01:10Z",
+   "duration_s": 213,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T120213Z",
+   "step_id": "NP6.5",
+   "kind": "work",
+   "start": "2026-12-05T12:02:13Z",
+   "end": "2026-12-05T12:08:12Z",
+   "duration_s": 357,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T120914Z",
+   "step_id": "NP6.5",
+   "kind": "check",
+   "start": "2026-12-05T12:09:14Z",
+   "end": "2026-12-05T12:10:34Z",
+   "duration_s": 77,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T121136Z",
+   "step_id": "NM1.20",
+   "kind": "work",
+   "start": "2026-12-05T12:11:36Z",
+   "end": "2026-12-05T12:24:47Z",
+   "duration_s": 790,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T122556Z",
+   "step_id": "NM1.20",
+   "kind": "check",
+   "start": "2026-12-05T12:25:56Z",
+   "end": "2026-12-05T12:34:51Z",
+   "duration_s": 534,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T123554Z",
+   "step_id": "NM1.21",
+   "kind": "work",
+   "start": "2026-12-05T12:35:54Z",
+   "end": "2026-12-05T12:37:12Z",
+   "duration_s": 76,
+   "result": "done"
+  },
+  {
+   "run_id": "20261205T160052Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-05T16:00:52Z",
+   "end": "2026-12-05T16:02:38Z",
+   "duration_s": 104,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261205T160346Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-05T16:03:46Z",
+   "end": "2026-12-05T16:04:03Z",
+   "duration_s": 15,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261205T163436Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-05T16:34:36Z",
+   "end": "2026-12-05T16:35:02Z",
+   "duration_s": 24,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261205T221146Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-05T22:11:46Z",
+   "end": "2026-12-05T22:12:04Z",
+   "duration_s": 17,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T013006Z",
+   "step_id": "NH1.6b",
+   "kind": "work",
+   "start": "2026-12-06T01:30:06Z",
+   "end": "2026-12-06T01:30:51Z",
+   "duration_s": 44,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T040036Z",
+   "step_id": "NH3.2b",
+   "kind": "work",
+   "start": "2026-12-06T04:00:36Z",
+   "end": "2026-12-06T04:08:13Z",
+   "duration_s": 2,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T040915Z",
+   "step_id": "NH3.2b",
+   "kind": "check",
+   "start": "2026-12-06T04:09:15Z",
+   "end": "2026-12-06T04:10:24Z",
+   "duration_s": 66,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T051036Z",
+   "step_id": "NH5.1b",
+   "kind": "work",
+   "start": "2026-12-06T05:10:36Z",
+   "end": "2026-12-06T05:14:22Z",
+   "duration_s": 224,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T051526Z",
+   "step_id": "NH5.1",
+   "kind": "work",
+   "start": "2026-12-06T05:15:26Z",
+   "end": "2026-12-06T05:23:41Z",
+   "duration_s": 128,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T052442Z",
+   "step_id": "NH5.1",
+   "kind": "check",
+   "start": "2026-12-06T05:24:42Z",
+   "end": "2026-12-06T05:27:29Z",
+   "duration_s": 164,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T052831Z",
+   "step_id": "NH5.1",
+   "kind": "work",
+   "start": "2026-12-06T05:28:31Z",
+   "end": "2026-12-06T05:34:31Z",
+   "duration_s": 358,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T053532Z",
+   "step_id": "NH5.1",
+   "kind": "check",
+   "start": "2026-12-06T05:35:32Z",
+   "end": "2026-12-06T05:37:00Z",
+   "duration_s": 85,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T070136Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T07:01:36Z",
+   "end": "2026-12-06T07:01:55Z",
+   "duration_s": 17,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T100346Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T10:03:46Z",
+   "end": "2026-12-06T10:04:12Z",
+   "duration_s": 25,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T111906Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T11:19:06Z",
+   "end": "2026-12-06T11:20:46Z",
+   "duration_s": 98,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T112156Z",
+   "step_id": "NP6.3",
+   "kind": "work",
+   "start": "2026-12-06T11:21:56Z",
+   "end": "2026-12-06T11:26:51Z",
+   "duration_s": 88,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T112756Z",
+   "step_id": "NP6.4",
+   "kind": "work",
+   "start": "2026-12-06T11:27:56Z",
+   "end": "2026-12-06T11:33:03Z",
+   "duration_s": 305,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T113406Z",
+   "step_id": "NP6.4",
+   "kind": "check",
+   "start": "2026-12-06T11:34:06Z",
+   "end": "2026-12-06T11:35:05Z",
+   "duration_s": 57,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T122615Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T12:26:15Z",
+   "end": "2026-12-06T12:27:49Z",
+   "duration_s": 91,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T122856Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T12:28:56Z",
+   "end": "2026-12-06T12:29:12Z",
+   "duration_s": 14,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T131146Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T13:11:46Z",
+   "end": "2026-12-06T13:13:10Z",
+   "duration_s": 83,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T131416Z",
+   "step_id": "NS1.6",
+   "kind": "work",
+   "start": "2026-12-06T13:14:16Z",
+   "end": "2026-12-06T13:47:29Z",
+   "duration_s": 1992,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T134831Z",
+   "step_id": "NS1.6",
+   "kind": "check",
+   "start": "2026-12-06T13:48:31Z",
+   "end": "2026-12-06T13:57:26Z",
+   "duration_s": 533,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T144102Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T14:41:02Z",
+   "end": "2026-12-06T14:41:19Z",
+   "duration_s": 16,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T144222Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T14:42:22Z",
+   "end": "2026-12-06T14:43:36Z",
+   "duration_s": 71,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T144446Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T14:44:46Z",
+   "end": "2026-12-06T14:45:05Z",
+   "duration_s": 18,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T145705Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T14:57:05Z",
+   "end": "2026-12-06T15:00:16Z",
+   "duration_s": 188,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T150126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T15:01:26Z",
+   "end": "2026-12-06T15:02:00Z",
+   "duration_s": 33,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T153517Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T15:35:17Z",
+   "end": "2026-12-06T15:38:52Z",
+   "duration_s": 213,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T153954Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T15:39:54Z",
+   "end": "2026-12-06T15:40:37Z",
+   "duration_s": 41,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T154239Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T15:42:39Z",
+   "end": "2026-12-06T15:43:31Z",
+   "duration_s": 49,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T154433Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T15:44:33Z",
+   "end": "2026-12-06T15:44:49Z",
+   "duration_s": 15,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T154533Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T15:45:33Z",
+   "end": "2026-12-06T15:47:25Z",
+   "duration_s": 109,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T154826Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T15:48:26Z",
+   "end": "2026-12-06T15:48:52Z",
+   "duration_s": 24,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T155101Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T15:51:01Z",
+   "end": "2026-12-06T15:52:08Z",
+   "duration_s": 65,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T155316Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T15:53:16Z",
+   "end": "2026-12-06T15:53:30Z",
+   "duration_s": 13,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T161048Z",
+   "step_id": "NH1.6b",
+   "kind": "work",
+   "start": "2026-12-06T16:10:48Z",
+   "end": "2026-12-06T16:12:02Z",
+   "duration_s": 72,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T161321Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T16:13:21Z",
+   "end": "2026-12-06T16:15:56Z",
+   "duration_s": 152,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T161657Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T16:16:57Z",
+   "end": "2026-12-06T16:17:18Z",
+   "duration_s": 19,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T204950Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T20:49:50Z",
+   "end": "2026-12-06T20:50:41Z",
+   "duration_s": 49,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T205146Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T20:51:46Z",
+   "end": "2026-12-06T20:53:33Z",
+   "duration_s": 104,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T205436Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T20:54:36Z",
+   "end": "2026-12-06T20:56:06Z",
+   "duration_s": 88,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T205910Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T20:59:10Z",
+   "end": "2026-12-06T21:03:48Z",
+   "duration_s": 276,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T210450Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T21:04:50Z",
+   "end": "2026-12-06T21:05:18Z",
+   "duration_s": 27,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T210749Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T21:07:49Z",
+   "end": "2026-12-06T21:10:17Z",
+   "duration_s": 146,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T211119Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T21:11:19Z",
+   "end": "2026-12-06T21:12:23Z",
+   "duration_s": 63,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T211628Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T21:16:28Z",
+   "end": "2026-12-06T21:23:46Z",
+   "duration_s": 436,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T212448Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T21:24:48Z",
+   "end": "2026-12-06T21:25:10Z",
+   "duration_s": 21,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T215513Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T21:55:13Z",
+   "end": "2026-12-06T21:56:17Z",
+   "duration_s": 62,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T215958Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T21:59:58Z",
+   "end": "2026-12-06T22:01:09Z",
+   "duration_s": 68,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T220210Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T22:02:10Z",
+   "end": "2026-12-06T22:02:25Z",
+   "duration_s": 13,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T220529Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-06T22:05:29Z",
+   "end": "2026-12-06T22:08:57Z",
+   "duration_s": 206,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T220959Z",
+   "step_id": "NB1c",
+   "kind": "work",
+   "start": "2026-12-06T22:09:59Z",
+   "end": "2026-12-06T22:29:23Z",
+   "duration_s": 1162,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T223025Z",
+   "step_id": "NB1c",
+   "kind": "check",
+   "start": "2026-12-06T22:30:25Z",
+   "end": "2026-12-06T22:30:26Z",
+   "duration_s": 1,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T224109Z",
+   "step_id": "NB1c",
+   "kind": "check",
+   "start": "2026-12-06T22:41:09Z",
+   "end": "2026-12-06T22:41:10Z",
+   "duration_s": 1,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261206T225120Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-06T22:51:20Z",
+   "end": "2026-12-06T23:00:03Z",
+   "duration_s": 520,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T230105Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-06T23:01:05Z",
+   "end": "2026-12-06T23:18:10Z",
+   "duration_s": 1023,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T231913Z",
+   "step_id": "NM1.4r11",
+   "kind": "review",
+   "start": "2026-12-06T23:19:13Z",
+   "end": "2026-12-06T23:30:04Z",
+   "duration_s": 648,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T233107Z",
+   "step_id": "NC0",
+   "kind": "work",
+   "start": "2026-12-06T23:31:07Z",
+   "end": "2026-12-06T23:37:06Z",
+   "duration_s": 357,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T233808Z",
+   "step_id": "NM1.22",
+   "kind": "work",
+   "start": "2026-12-06T23:38:08Z",
+   "end": "2026-12-06T23:44:38Z",
+   "duration_s": 388,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T234540Z",
+   "step_id": "NM1.22",
+   "kind": "check",
+   "start": "2026-12-06T23:45:40Z",
+   "end": "2026-12-06T23:47:54Z",
+   "duration_s": 133,
+   "result": "done"
+  },
+  {
+   "run_id": "20261206T234857Z",
+   "step_id": "NM1.23",
+   "kind": "work",
+   "start": "2026-12-06T23:48:57Z",
+   "end": "2026-12-07T00:08:57Z",
+   "duration_s": 595,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T001000Z",
+   "step_id": "NB1c",
+   "kind": "check",
+   "start": "2026-12-07T00:10:00Z",
+   "end": "2026-12-07T00:15:02Z",
+   "duration_s": 301,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T001606Z",
+   "step_id": "NM1.23",
+   "kind": "check",
+   "start": "2026-12-07T00:16:06Z",
+   "end": "2026-12-07T00:18:30Z",
+   "duration_s": 142,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T001933Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T00:19:33Z",
+   "end": "2026-12-07T00:22:32Z",
+   "duration_s": 177,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T002334Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-07T00:23:34Z",
+   "end": "2026-12-07T00:32:24Z",
+   "duration_s": 529,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T003327Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T00:33:27Z",
+   "end": "2026-12-07T00:36:59Z",
+   "duration_s": 211,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T003801Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-07T00:38:01Z",
+   "end": "2026-12-07T00:46:41Z",
+   "duration_s": 518,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T004744Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T00:47:44Z",
+   "end": "2026-12-07T00:56:57Z",
+   "duration_s": 551,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T005759Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-07T00:57:59Z",
+   "end": "2026-12-07T01:02:15Z",
+   "duration_s": 253,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T010319Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T01:03:19Z",
+   "end": "2026-12-07T01:10:14Z",
+   "duration_s": 67,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T011116Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-07T01:11:16Z",
+   "end": "2026-12-07T01:13:04Z",
+   "duration_s": 106,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T011407Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T01:14:07Z",
+   "end": "2026-12-07T01:26:04Z",
+   "duration_s": 716,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T012706Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-07T01:27:06Z",
+   "end": "2026-12-07T01:35:55Z",
+   "duration_s": 526,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T013658Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T01:36:58Z",
+   "end": "2026-12-07T01:50:36Z",
+   "duration_s": 816,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T015138Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-07T01:51:38Z",
+   "end": "2026-12-07T01:53:05Z",
+   "duration_s": 84,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T015411Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T01:54:11Z",
+   "end": "2026-12-07T02:05:19Z",
+   "duration_s": 59,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T020621Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-07T02:06:21Z",
+   "end": "2026-12-07T02:07:51Z",
+   "duration_s": 87,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T020854Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T02:08:54Z",
+   "end": "2026-12-07T02:11:29Z",
+   "duration_s": 153,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T021231Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T02:12:31Z",
+   "end": "2026-12-07T02:34:46Z",
+   "duration_s": 113,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T023548Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-07T02:35:48Z",
+   "end": "2026-12-07T02:45:56Z",
+   "duration_s": 604,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T024706Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T02:47:06Z",
+   "end": "2026-12-07T02:49:36Z",
+   "duration_s": 148,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T025037Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-07T02:50:37Z",
+   "end": "2026-12-07T02:52:06Z",
+   "duration_s": 86,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T025308Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-07T02:53:08Z",
+   "end": "2026-12-07T03:00:24Z",
+   "duration_s": 434,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T030126Z",
+   "step_id": "NC2",
+   "kind": "check",
+   "start": "2026-12-07T03:01:26Z",
+   "end": "2026-12-07T03:03:25Z",
+   "duration_s": 117,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T030428Z",
+   "step_id": "NC1",
+   "kind": "work",
+   "start": "2026-12-07T03:04:28Z",
+   "end": "2026-12-07T03:07:20Z",
+   "duration_s": 171,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T030822Z",
+   "step_id": "NC1",
+   "kind": "check",
+   "start": "2026-12-07T03:08:22Z",
+   "end": "2026-12-07T03:09:18Z",
+   "duration_s": 53,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T031021Z",
+   "step_id": "NC1",
+   "kind": "work",
+   "start": "2026-12-07T03:10:21Z",
+   "end": "2026-12-07T03:31:11Z",
+   "duration_s": 1249,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T033213Z",
+   "step_id": "NC1",
+   "kind": "check",
+   "start": "2026-12-07T03:32:13Z",
+   "end": "2026-12-07T03:40:58Z",
+   "duration_s": 522,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T034200Z",
+   "step_id": "NC1",
+   "kind": "work",
+   "start": "2026-12-07T03:42:00Z",
+   "end": "2026-12-07T04:28:30Z",
+   "duration_s": 920,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T042936Z",
+   "step_id": "NC1",
+   "kind": "check",
+   "start": "2026-12-07T04:29:36Z",
+   "end": "2026-12-07T04:42:00Z",
+   "duration_s": 742,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T044303Z",
+   "step_id": "NC1",
+   "kind": "work",
+   "start": "2026-12-07T04:43:03Z",
+   "end": "2026-12-07T06:37:09Z",
+   "duration_s": 1620,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T063816Z",
+   "step_id": "NC1",
+   "kind": "check",
+   "start": "2026-12-07T06:38:16Z",
+   "end": "2026-12-07T06:39:21Z",
+   "duration_s": 63,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T064023Z",
+   "step_id": "NC1",
+   "kind": "work",
+   "start": "2026-12-07T06:40:23Z",
+   "end": "2026-12-07T06:47:22Z",
+   "duration_s": 417,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T064824Z",
+   "step_id": "NC1",
+   "kind": "check",
+   "start": "2026-12-07T06:48:24Z",
+   "end": "2026-12-07T06:49:58Z",
+   "duration_s": 92,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T065101Z",
+   "step_id": "NC1",
+   "kind": "work",
+   "start": "2026-12-07T06:51:01Z",
+   "end": "2026-12-07T07:02:35Z",
+   "duration_s": 141,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T070337Z",
+   "step_id": "NC1",
+   "kind": "check",
+   "start": "2026-12-07T07:03:37Z",
+   "end": "2026-12-07T07:05:04Z",
+   "duration_s": 85,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T070606Z",
+   "step_id": "NC1",
+   "kind": "work",
+   "start": "2026-12-07T07:06:06Z",
+   "end": "2026-12-07T07:08:53Z",
+   "duration_s": 78,
+   "result": "done"
+  },
+  {
+   "run_id": "20261207T070954Z",
+   "step_id": "NC1",
+   "kind": "check",
+   "start": "2026-12-07T07:09:54Z",
+   "end": "2026-12-07T07:10:44Z",
+   "duration_s": 48,
+   "result": "done"
+  }
+ ],
+ "plan": [
+  {
+   "step_id": "NM1.3",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NM1.3e",
+   "parent_id": "NM1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NM1.4r11",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NM1.4r12",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NM1.5q1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC0",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NM1.22",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NM1.23",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NM1.21",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NB1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NB1a",
+   "parent_id": "NB1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NB1c",
+   "parent_id": "NB1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NB1b",
+   "parent_id": "NB1",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NB1b1",
+   "parent_id": "NB1b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NB1b2",
+   "parent_id": "NB1b",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NB1b2a",
+   "parent_id": "NB1b2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NB1b2b",
+   "parent_id": "NB1b2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NB1b2c",
+   "parent_id": "NB1b2",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NC2",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": "A nicer Owner Console"
+  },
+  {
+   "step_id": "NC2a",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2b",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2c",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2d",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2e",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2e1",
+   "parent_id": "NC2e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2e2",
+   "parent_id": "NC2e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2e3",
+   "parent_id": "NC2e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2e3b",
+   "parent_id": "NC2e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2e4",
+   "parent_id": "NC2e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2f",
+   "parent_id": "NC2",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NC1",
+   "parent_id": null,
+   "status": "in work",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1a",
+   "parent_id": "NC1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1b",
+   "parent_id": "NC1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1b1",
+   "parent_id": "NC1b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1b2",
+   "parent_id": "NC1b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1c",
+   "parent_id": "NC1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1d",
+   "parent_id": "NC1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1e",
+   "parent_id": "NC1",
+   "status": "in work",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1e1",
+   "parent_id": "NC1e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1e2",
+   "parent_id": "NC1e",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1f",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1f2",
+   "parent_id": "NC1",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NC1g",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1h",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1i",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1j",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1k",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1l",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1m",
+   "parent_id": "NC1",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NC1n",
+   "parent_id": "NC1",
+   "status": "waiting",
+   "waiting": "date",
+   "title": null
+  },
+  {
+   "step_id": "NC1p1",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1p2",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1p3",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1p4",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1p5",
+   "parent_id": "NC1",
+   "status": "open",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1q",
+   "parent_id": "NC1",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NC1r",
+   "parent_id": "NC1",
+   "status": "waiting",
+   "waiting": "date",
+   "title": null
+  },
+  {
+   "step_id": "NP6.3",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP6.3a",
+   "parent_id": "NP6.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP6.3b",
+   "parent_id": "NP6.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP6.4",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP6.4a",
+   "parent_id": "NP6.4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP6.4b",
+   "parent_id": "NP6.4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP6.4c",
+   "parent_id": "NP6.4",
+   "status": "waiting",
+   "waiting": "date",
+   "title": null
+  },
+  {
+   "step_id": "NO.1i",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NO.1j",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NP3.2",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.2b",
+   "parent_id": "NP3.2",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.3",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.3a",
+   "parent_id": "NP3.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.3b1",
+   "parent_id": "NP3.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.3b2a",
+   "parent_id": "NP3.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.3b2b",
+   "parent_id": "NP3.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.3b3",
+   "parent_id": "NP3.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.3c",
+   "parent_id": "NP3.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.3d",
+   "parent_id": "NP3.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.3e",
+   "parent_id": "NP3.3",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.4",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.4a",
+   "parent_id": "NP3.4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4b",
+   "parent_id": "NP3.4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4b3",
+   "parent_id": "NP3.4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4b2",
+   "parent_id": "NP3.4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c",
+   "parent_id": "NP3.4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c1",
+   "parent_id": "NP3.4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c2",
+   "parent_id": "NP3.4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c2b",
+   "parent_id": "NP3.4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c3",
+   "parent_id": "NP3.4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c3a",
+   "parent_id": "NP3.4c3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c3b",
+   "parent_id": "NP3.4c3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c3b1",
+   "parent_id": "NP3.4c3b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c3b2",
+   "parent_id": "NP3.4c3b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c3c",
+   "parent_id": "NP3.4c3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c3d",
+   "parent_id": "NP3.4c3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c4",
+   "parent_id": "NP3.4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c4a",
+   "parent_id": "NP3.4c4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4c4b",
+   "parent_id": "NP3.4c4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4d",
+   "parent_id": "NP3.4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4d1",
+   "parent_id": "NP3.4d",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4d2",
+   "parent_id": "NP3.4d",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4e",
+   "parent_id": "NP3.4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.4f",
+   "parent_id": "NP3.4",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.8",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.8a",
+   "parent_id": "NP3.8",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.8b",
+   "parent_id": "NP3.8",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NX2.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NS3.2",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NS3.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NS1.3",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a1",
+   "parent_id": "NS1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a2",
+   "parent_id": "NS1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a3",
+   "parent_id": "NS1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a4",
+   "parent_id": "NS1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a5",
+   "parent_id": "NS1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6",
+   "parent_id": "NS1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6a",
+   "parent_id": "NS1.3a6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6b",
+   "parent_id": "NS1.3a6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6c",
+   "parent_id": "NS1.3a6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6d",
+   "parent_id": "NS1.3a6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6e",
+   "parent_id": "NS1.3a6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6e1",
+   "parent_id": "NS1.3a6e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6e2",
+   "parent_id": "NS1.3a6e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6f",
+   "parent_id": "NS1.3a6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6f1",
+   "parent_id": "NS1.3a6f",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6f2",
+   "parent_id": "NS1.3a6f",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6g",
+   "parent_id": "NS1.3a6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6g1",
+   "parent_id": "NS1.3a6g",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6h",
+   "parent_id": "NS1.3a6g",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6g2",
+   "parent_id": "NS1.3a6g",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6g3",
+   "parent_id": "NS1.3a6g",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6i",
+   "parent_id": "NS1.3a6g",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a6g4",
+   "parent_id": "NS1.3a6g",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a7",
+   "parent_id": "NS1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a8",
+   "parent_id": "NS1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a9",
+   "parent_id": "NS1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3a10",
+   "parent_id": "NS1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS1.3b",
+   "parent_id": "NS1.3",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NS1.3c",
+   "parent_id": "NS1.3",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6a",
+   "parent_id": "NP3.6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6b",
+   "parent_id": "NP3.6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6b1",
+   "parent_id": "NP3.6b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6b2",
+   "parent_id": "NP3.6b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6b3",
+   "parent_id": "NP3.6b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6c",
+   "parent_id": "NP3.6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6c1",
+   "parent_id": "NP3.6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6d",
+   "parent_id": "NP3.6",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1",
+   "parent_id": "NP3.6",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1a",
+   "parent_id": "NP3.6f1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b",
+   "parent_id": "NP3.6f1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b1",
+   "parent_id": "NP3.6f1b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b2",
+   "parent_id": "NP3.6f1b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b3",
+   "parent_id": "NP3.6f1b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b3a",
+   "parent_id": "NP3.6f1b3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b3b",
+   "parent_id": "NP3.6f1b3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b3b1",
+   "parent_id": "NP3.6f1b3b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b3b2",
+   "parent_id": "NP3.6f1b3b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4",
+   "parent_id": "NP3.6f1b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4a",
+   "parent_id": "NP3.6f1b4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4b",
+   "parent_id": "NP3.6f1b4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4c",
+   "parent_id": "NP3.6f1b4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4c1",
+   "parent_id": "NP3.6f1b4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4c2",
+   "parent_id": "NP3.6f1b4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4c2a",
+   "parent_id": "NP3.6f1b4c2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4c2b",
+   "parent_id": "NP3.6f1b4c2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4c2c",
+   "parent_id": "NP3.6f1b4c2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4c2c1",
+   "parent_id": "NP3.6f1b4c2c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1b4c2c2",
+   "parent_id": "NP3.6f1b4c2c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1c",
+   "parent_id": "NP3.6f1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1c0",
+   "parent_id": "NP3.6f1c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1c1",
+   "parent_id": "NP3.6f1c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1c2",
+   "parent_id": "NP3.6f1c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f1d",
+   "parent_id": "NP3.6f1c",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2",
+   "parent_id": "NP3.6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2a",
+   "parent_id": "NP3.6f2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2b",
+   "parent_id": "NP3.6f2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2c",
+   "parent_id": "NP3.6f2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2c1",
+   "parent_id": "NP3.6f2c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2c2",
+   "parent_id": "NP3.6f2c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2c2a",
+   "parent_id": "NP3.6f2c2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2c2b",
+   "parent_id": "NP3.6f2c2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2c3",
+   "parent_id": "NP3.6f2c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2d",
+   "parent_id": "NP3.6f2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2d1",
+   "parent_id": "NP3.6f2d",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2d2",
+   "parent_id": "NP3.6f2d",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2e",
+   "parent_id": "NP3.6f2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2e1",
+   "parent_id": "NP3.6f2e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2e2",
+   "parent_id": "NP3.6f2e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2e2a",
+   "parent_id": "NP3.6f2e2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2e2b",
+   "parent_id": "NP3.6f2e2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f2e3",
+   "parent_id": "NP3.6f2e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f5",
+   "parent_id": "NP3.6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3",
+   "parent_id": "NP3.6",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3a",
+   "parent_id": "NP3.6f3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3b",
+   "parent_id": "NP3.6f3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3c",
+   "parent_id": "NP3.6f3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3c1",
+   "parent_id": "NP3.6f3c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3c2",
+   "parent_id": "NP3.6f3c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3c3",
+   "parent_id": "NP3.6f3c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3d",
+   "parent_id": "NP3.6f3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3d1",
+   "parent_id": "NP3.6f3d",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3d2",
+   "parent_id": "NP3.6f3d",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3d3",
+   "parent_id": "NP3.6f3d",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3e",
+   "parent_id": "NP3.6f3",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3e2",
+   "parent_id": "NP3.6f3e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3e2a",
+   "parent_id": "NP3.6f3e2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3e2b",
+   "parent_id": "NP3.6f3e2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3e2c",
+   "parent_id": "NP3.6f3e2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f3e3",
+   "parent_id": "NP3.6f3e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4",
+   "parent_id": "NP3.6",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4a",
+   "parent_id": "NP3.6f4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4b",
+   "parent_id": "NP3.6f4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4b1",
+   "parent_id": "NP3.6f4b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4b2",
+   "parent_id": "NP3.6f4b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4b3",
+   "parent_id": "NP3.6f4b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4b4",
+   "parent_id": "NP3.6f4b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4c",
+   "parent_id": "NP3.6f4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4c1",
+   "parent_id": "NP3.6f4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4c2",
+   "parent_id": "NP3.6f4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4c2a",
+   "parent_id": "NP3.6f4c2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4c2b",
+   "parent_id": "NP3.6f4c2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4c3",
+   "parent_id": "NP3.6f4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4c4",
+   "parent_id": "NP3.6f4c",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4d",
+   "parent_id": "NP3.6f4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e",
+   "parent_id": "NP3.6f4",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e1",
+   "parent_id": "NP3.6f4e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e2",
+   "parent_id": "NP3.6f4e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e2a",
+   "parent_id": "NP3.6f4e2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e2b",
+   "parent_id": "NP3.6f4e2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e2c",
+   "parent_id": "NP3.6f4e2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e3",
+   "parent_id": "NP3.6f4e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e3a",
+   "parent_id": "NP3.6f4e3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e3b",
+   "parent_id": "NP3.6f4e3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e3c",
+   "parent_id": "NP3.6f4e3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e3d",
+   "parent_id": "NP3.6f4e3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e4",
+   "parent_id": "NP3.6f4e",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e5",
+   "parent_id": "NP3.6f4e",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4f",
+   "parent_id": "NP3.6f4",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NT1.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NT1.2",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NT1.3",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NT1.3a",
+   "parent_id": "NT1.3",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NT1.3b",
+   "parent_id": "NT1.3",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NT1.3c",
+   "parent_id": "NT1.3",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NH4.4",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NH4.4a",
+   "parent_id": "NH4.4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH4.4b",
+   "parent_id": "NH4.4",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NH3.2",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH3.2a",
+   "parent_id": "NH3.2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH3.2b",
+   "parent_id": "NH3.2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "date",
+   "title": null
+  },
+  {
+   "step_id": "NH5.1a",
+   "parent_id": "NH5.1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.1b",
+   "parent_id": "NH5.1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.1c",
+   "parent_id": "NH5.1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.1d",
+   "parent_id": "NH5.1",
+   "status": "waiting",
+   "waiting": "date",
+   "title": null
+  },
+  {
+   "step_id": "NH6.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "date",
+   "title": null
+  },
+  {
+   "step_id": "NH6.1a",
+   "parent_id": "NH6.1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH6.1a2",
+   "parent_id": "NH6.1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH6.1b",
+   "parent_id": "NH6.1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH6.1c",
+   "parent_id": "NH6.1",
+   "status": "waiting",
+   "waiting": "date",
+   "title": null
+  },
+  {
+   "step_id": "NH6.1d",
+   "parent_id": "NH6.1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.7",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NH5.7a",
+   "parent_id": "NH5.7",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.7b",
+   "parent_id": "NH5.7",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.7c",
+   "parent_id": "NH5.7",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.7d",
+   "parent_id": "NH5.7",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.7d1",
+   "parent_id": "NH5.7d",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.7d2",
+   "parent_id": "NH5.7d",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.7d3",
+   "parent_id": "NH5.7d",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH5.4",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NH5.5",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NH6.4",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NM2.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NM2.1a",
+   "parent_id": "NM2.1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NM2.1b",
+   "parent_id": "NM2.1",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NM2.1c",
+   "parent_id": "NM2.1",
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NH1.6",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH1.6a",
+   "parent_id": "NH1.6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH1.6b",
+   "parent_id": "NH1.6",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NH1.6b1",
+   "parent_id": "NH1.6b",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NE2.2",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NE2.2a",
+   "parent_id": "NE2.2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NE2.2b",
+   "parent_id": "NE2.2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NE2.2c",
+   "parent_id": "NE2.2",
+   "status": "waiting",
+   "waiting": "date",
+   "title": null
+  },
+  {
+   "step_id": "NX2.2",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NX2.3",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NP5.2",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.7",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NO.2",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NO.3",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP7.2",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP7.3",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NS2.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NS1.5",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NS1.6",
+   "parent_id": null,
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NS3.3",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NS4.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NS4.2",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NO2.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NO3.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NT2.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NT2.2",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NT2.3",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NT3.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NO1.1",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  }
+ ],
+ "projects": [
+  {
+   "id": "control-room",
+   "stage": "building",
+   "latest_step": "NC1e1"
+  }
+ ]
+}
