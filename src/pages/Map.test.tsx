@@ -7,7 +7,8 @@ import { parseSnapshot } from "../data/snapshot";
 import recorded from "../mocks/snapshot.json";
 import { server } from "../test/server";
 import { renderAt } from "../test/render";
-import { partLabel, toFlow } from "./Map";
+import { partNodeLabel } from "../data/mapKeys";
+import { toFlow } from "./Map";
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
@@ -20,14 +21,19 @@ afterEach(() => {
 describe("the map's React Flow input", () => {
   it("gives each node its place, its size and a label that says its health in words", () => {
     const graph = buildGraph(parseSnapshot(recorded));
-    const flow = toFlow(graph);
+    const flow = toFlow(graph, "backups", "help");
     expect(flow.nodes).toHaveLength(recorded.parts.length);
     for (const [i, n] of flow.nodes.entries()) {
       expect(n.position).toEqual({ x: graph.nodes[i].x, y: graph.nodes[i].y });
-      expect(n.ariaLabel).toBe(partLabel(graph.nodes[i]));
+      expect(n.ariaLabel).toBe(partNodeLabel(graph, graph.nodes[i]));
       expect(n.ariaLabel).toContain(recorded.parts[i].state);
+      // a link, described by the keyboard help; only the active part is a Tab stop
+      expect(n.ariaRole).toBe("link");
+      expect(n.domAttributes?.["aria-describedby"]).toBe("help");
+      expect(n.domAttributes?.tabIndex).toBe(n.id === "backups" ? 0 : -1);
     }
     expect(flow.edges.map((e) => [e.source, e.target])).toEqual(recorded.edges.map((e) => [e.from, e.to]));
+    expect(flow.edges[0].ariaLabel).toBe("flow from Run scheduler to Usage guard");
   });
 });
 

@@ -1,25 +1,22 @@
 import "@xyflow/react/dist/style.css";
 import { Background, Controls, Handle, Position, ReactFlow, type Edge, type Node, type NodeProps } from "@xyflow/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { Empty, Loading, SnapshotGate } from "../components/states";
 import { buildGraph, NODE_HEIGHT, NODE_WIDTH, type MapNode, type PartGraph } from "../data/graph";
 import { layoutGraph } from "../data/layout";
+import { cursorFor, focusCursor, isMapKey, moveCursor, partNodeLabel, type Cursor } from "../data/mapKeys";
 import { keepPlaces, sameShape } from "../data/stable";
 import { PART_STATES, type Snapshot } from "../data/snapshot";
 
 // The architecture map (plans NC1p1 to NC1p3): the parts and their data flows from the snapshot, placed by ELK's
 // layered layout (part 2; part 1's fixed grid of layers if the layout fails), each part coloured by its health and
 // its state also written out; a part keeps its place when a new snapshot leaves its flows as they were (part 3).
-// A click on a part opens its page. The list below the map says the same in text, for
+// A click on a part opens its page; so does Enter, and the arrow keys follow the flows (part 4, src/data/mapKeys.ts). The list below the map says the same in text, for
 // a screen reader and for anyone who prefers it; it shows at once, while the layout is still being made.
 
 type PartData = Pick<MapNode, "name" | "kind" | "state">;
 type PartFlowNode = Node<PartData, "part">;
-
-export function partLabel(n: PartData): string {
-  return `${n.name}: ${n.kind}, ${n.state}`;
-}
 
 function PartNode({ data }: NodeProps<PartFlowNode>) {
   return (
@@ -36,7 +33,16 @@ function PartNode({ data }: NodeProps<PartFlowNode>) {
 
 const nodeTypes = { part: PartNode };
 
-export function toFlow(graph: PartGraph): { nodes: PartFlowNode[]; edges: Edge[] } {
+/**
+ * React Flow's input. Each part is a link named in words (`partNodeLabel`); only `active` is a Tab stop (the others
+ * are reached with the arrow keys), and each is described by the map's keyboard help (`helpId`).
+ */
+export function toFlow(
+  graph: PartGraph,
+  active?: string,
+  helpId?: string,
+): { nodes: PartFlowNode[]; edges: Edge[] } {
+  const names = new Map(graph.nodes.map((n) => [n.id, n.name]));
   const nodes = graph.nodes.map(
     (n): PartFlowNode => ({
       id: n.id,
@@ -45,10 +51,23 @@ export function toFlow(graph: PartGraph): { nodes: PartFlowNode[]; edges: Edge[]
       width: NODE_WIDTH,
       height: NODE_HEIGHT,
       data: { name: n.name, kind: n.kind, state: n.state },
-      ariaLabel: partLabel(n),
+      ariaLabel: partNodeLabel(graph, n),
+      ariaRole: "link",
+      domAttributes: {
+        tabIndex: n.id === active ? 0 : -1,
+        "aria-roledescription": undefined,
+        "aria-describedby": helpId,
+      },
     }),
   );
-  const edges = graph.edges.map((e): Edge => ({ id: e.id, source: e.source, target: e.target }));
+  const edges = graph.edges.map(
+    (e): Edge => ({
+      id: e.id,
+      source: e.source,
+      target: e.target,
+      ariaLabel: `flow from ${names.get(e.source)} to ${names.get(e.target)}`,
+    }),
+  );
   return { nodes, edges };
 }
 
@@ -114,27 +133,78 @@ function useLayout(graph: PartGraph): { placed: Placed; previous?: PartGraph } {
   return { placed: { status: "pending" }, previous: lastDone };
 }
 
+/** The part a key or focus event came from: React Flow's wrapper of a part, which is what takes the focus. */
+function partIdOf(target: EventTarget): string | undefined {
+  return target instanceof HTMLElement && target.classList.contains("react-flow__node") ? target.dataset.id : undefined;
+}
+
 function MapCanvas({ graph }: { graph: PartGraph }) {
   const navigate = useNavigate();
-  const flow = useMemo(() => toFlow(graph), [graph]);
+  const helpId = useId();
+  // the cursor as last set; `cursorFor` fits it to the graph drawn now (a part that left the map gives way)
+  const [kept, setKept] = useState<Cursor>();
+  const [said, setSaid] = useState("");
+  const cursor = useMemo(() => cursorFor(graph, kept), [graph, kept]);
+  const active = cursor?.active;
+  const flow = useMemo(() => toFlow(graph, active, helpId), [graph, active, helpId]);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const id = partIdOf(e.target);
+    if (id === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      void navigate(`/parts/${id}`);
+      return;
+    }
+    if (!isMapKey(e.key)) return;
+    const from = focusCursor(graph, kept, id);
+    if (!from) return;
+    e.preventDefault(); // the arrow keys move the focus, not the page
+    const move = moveCursor(graph, from, e.key);
+    setKept(move.cursor);
+    setSaid(move.say);
+    if (move.cursor.active !== id) {
+      const canvas = e.currentTarget;
+      const parts = [...canvas.querySelectorAll<HTMLElement>(".react-flow__node")];
+      parts.find((el) => el.dataset.id === move.cursor.active)?.focus();
+    }
+  };
+  const onFocus = (e: FocusEvent<HTMLDivElement>) => {
+    const id = partIdOf(e.target);
+    // an update function, so the focus a key's move causes keeps that move's group
+    if (id !== undefined) setKept((k) => focusCursor(graph, k, id));
+  };
+
   return (
-    <div className="map-canvas" data-testid="map-canvas">
-      <ReactFlow
-        nodes={flow.nodes}
-        edges={flow.edges}
-        nodeTypes={nodeTypes}
-        nodesDraggable={false}
-        nodesConnectable={false}
-        elementsSelectable={false}
-        onNodeClick={(_, node) => void navigate(`/parts/${node.id}`)}
-        fitView
-        minZoom={0.3}
-        maxZoom={2}
-      >
-        <Background />
-        <Controls showInteractive={false} />
-      </ReactFlow>
-    </div>
+    <>
+      <p id={helpId} className="muted map-keys-help">
+        With the keyboard: Tab goes to one part of the map; the Down arrow follows a flow to a part it sends to, the
+        Up arrow to a part that sends to it; the Left and Right arrows go to the other parts of that same step; Home
+        and End go to the first and last part; Enter opens the part.
+      </p>
+      <p className="visually-hidden" aria-live="polite" data-testid="map-said">
+        {said}
+      </p>
+      <div className="map-canvas" data-testid="map-canvas" onKeyDown={onKeyDown} onFocus={onFocus}>
+        <ReactFlow
+          aria-label="Map of the parts"
+          nodes={flow.nodes}
+          edges={flow.edges}
+          nodeTypes={nodeTypes}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          elementsSelectable={false}
+          edgesFocusable={false}
+          onNodeClick={(_, node) => void navigate(`/parts/${node.id}`)}
+          fitView
+          minZoom={0.3}
+          maxZoom={2}
+        >
+          <Background />
+          <Controls showInteractive={false} />
+        </ReactFlow>
+      </div>
+    </>
   );
 }
 
