@@ -34,12 +34,15 @@ describe("the map's React Flow input", () => {
 describe("Map page", () => {
   it("draws every part with its health and lists them in text with links to their pages", async () => {
     const { router } = renderAt("/map");
-    const canvas = await screen.findByTestId("map-canvas");
+    // the text list shows at once; the canvas once ELK has placed the parts
+    const list = await screen.findByRole("list", { name: "The parts in text" });
+    expect(screen.getByRole("status").textContent).toBe("Loading the map's layout…");
+    const canvas = await screen.findByTestId("map-canvas", {}, { timeout: 10000 });
+    expect(screen.queryByText(/could not be made/)).toBeNull();
     for (const p of recorded.parts) expect(within(canvas).getByText(p.name)).toBeTruthy();
     const drawn = canvas.querySelectorAll(".map-node");
     expect([...drawn].map((d) => d.getAttribute("data-state"))).toEqual(recorded.parts.map((p) => p.state));
 
-    const list = screen.getByRole("list", { name: "The parts in text" });
     expect(within(list).getAllByRole("listitem")).toHaveLength(recorded.parts.length);
     const runner = within(list).getByRole("link", { name: "Run scheduler" });
     expect(runner.getAttribute("href")).toBe("/parts/runner");

@@ -1,14 +1,16 @@
 import "@xyflow/react/dist/style.css";
 import { Background, Controls, Handle, Position, ReactFlow, type Edge, type Node, type NodeProps } from "@xyflow/react";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { Empty, SnapshotGate } from "../components/states";
+import { Empty, Loading, SnapshotGate } from "../components/states";
 import { buildGraph, NODE_HEIGHT, NODE_WIDTH, type MapNode, type PartGraph } from "../data/graph";
+import { layoutGraph } from "../data/layout";
 import { PART_STATES, type Snapshot } from "../data/snapshot";
 
-// The architecture map, part 1 (plan NC1p1): the parts and their data flows from the snapshot, on a fixed grid of
-// layers, each part coloured by its health and its state also written out. A click on a part opens its page.
-// The list below the map says the same in text, for a screen reader and for anyone who prefers it.
+// The architecture map (plans NC1p1, NC1p2): the parts and their data flows from the snapshot, placed by ELK's
+// layered layout (part 2; part 1's fixed grid of layers if the layout fails), each part coloured by its health and
+// its state also written out. A click on a part opens its page. The list below the map says the same in text, for
+// a screen reader and for anyone who prefers it; it shows at once, while the layout is still being made.
 
 type PartData = Pick<MapNode, "name" | "kind" | "state">;
 type PartFlowNode = Node<PartData, "part">;
@@ -66,10 +68,52 @@ function PartList({ graph }: { graph: PartGraph }) {
   );
 }
 
-function MapBody({ snapshot }: { snapshot: Snapshot }) {
+type Placed = { status: "pending" } | { status: "done" | "failed"; graph: PartGraph };
+
+/** The graph with ELK's positions once they are made; on a failure, the graph with part 1's grid. */
+function useLayout(graph: PartGraph): Placed {
+  const [made, setMade] = useState<{ from: PartGraph; placed: Placed } | null>(null);
+  useEffect(() => {
+    let live = true;
+    layoutGraph(graph).then(
+      (laidOut) => live && setMade({ from: graph, placed: { status: "done", graph: laidOut } }),
+      () => live && setMade({ from: graph, placed: { status: "failed", graph } }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [graph]);
+  // a layout made for an older graph is never drawn for a newer one
+  return made && made.from === graph ? made.placed : { status: "pending" };
+}
+
+function MapCanvas({ graph }: { graph: PartGraph }) {
   const navigate = useNavigate();
-  const graph = useMemo(() => buildGraph(snapshot), [snapshot]);
   const flow = useMemo(() => toFlow(graph), [graph]);
+  return (
+    <div className="map-canvas" data-testid="map-canvas">
+      <ReactFlow
+        nodes={flow.nodes}
+        edges={flow.edges}
+        nodeTypes={nodeTypes}
+        nodesDraggable={false}
+        nodesConnectable={false}
+        elementsSelectable={false}
+        onNodeClick={(_, node) => void navigate(`/parts/${node.id}`)}
+        fitView
+        minZoom={0.3}
+        maxZoom={2}
+      >
+        <Background />
+        <Controls showInteractive={false} />
+      </ReactFlow>
+    </div>
+  );
+}
+
+function MapBody({ snapshot }: { snapshot: Snapshot }) {
+  const graph = useMemo(() => buildGraph(snapshot), [snapshot]);
+  const placed = useLayout(graph);
   if (graph.nodes.length === 0) return <Empty>No parts in this snapshot.</Empty>;
   return (
     <>
@@ -88,23 +132,18 @@ function MapBody({ snapshot }: { snapshot: Snapshot }) {
           itself, or an end that is not a part).
         </p>
       )}
-      <div className="map-canvas" data-testid="map-canvas">
-        <ReactFlow
-          nodes={flow.nodes}
-          edges={flow.edges}
-          nodeTypes={nodeTypes}
-          nodesDraggable={false}
-          nodesConnectable={false}
-          elementsSelectable={false}
-          onNodeClick={(_, node) => void navigate(`/parts/${node.id}`)}
-          fitView
-          minZoom={0.3}
-          maxZoom={2}
-        >
-          <Background />
-          <Controls showInteractive={false} />
-        </ReactFlow>
-      </div>
+      {placed.status === "pending" ? (
+        <Loading what="the map's layout" />
+      ) : (
+        <>
+          {placed.status === "failed" && (
+            <p role="status" className="state state-stale">
+              The automatic layout could not be made, so the parts are shown on a simple grid of layers.
+            </p>
+          )}
+          <MapCanvas graph={placed.graph} />
+        </>
+      )}
       <h2 id="map-list-title">The parts in text</h2>
       <PartList graph={graph} />
     </>
