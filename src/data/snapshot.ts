@@ -48,14 +48,15 @@ export interface Run {
   kind: RunKind;
   start: IsoTime;
   end: IsoTime | null;
-  duration_s: number | null;
-  result: RunResult;
+  duration_s: number | null; // wall time: end minus start in whole seconds; null exactly when end is null
+  result: RunResult; // "no step" exactly when step_id is null
 }
 
 export const STEP_STATUSES = ["open", "in work", "waiting", "done"] as const;
 export type StepStatus = (typeof STEP_STATUSES)[number];
 
-export const WAIT_KINDS = ["owner", "date", "step"] as const;
+// runner: a line the runner itself starts when it is due (a review or an answer run).
+export const WAIT_KINDS = ["owner", "date", "step", "runner"] as const;
 export type WaitKind = (typeof WAIT_KINDS)[number];
 
 export interface PlanStep {
@@ -186,7 +187,7 @@ export function parseSnapshot(value: unknown): Snapshot {
   const runs = list(top.runs, "runs").map((r, i): Run => {
     const w = `runs[${i}]`;
     const o = object(r, ["run_id", "step_id", "kind", "start", "end", "duration_s", "result"], w);
-    return {
+    const run: Run = {
       run_id: text(o.run_id, RUN_ID_RE, `${w}.run_id`),
       step_id: orNull(o.step_id, (s) => text(s, STEP_ID_RE, `${w}.step_id`)),
       kind: oneOf(o.kind, RUN_KINDS, `${w}.kind`),
@@ -195,6 +196,12 @@ export function parseSnapshot(value: unknown): Snapshot {
       duration_s: orNull(o.duration_s, (d) => number(d, 0, 10 ** 7, `${w}.duration_s`, true)),
       result: oneOf(o.result, RUN_RESULTS, `${w}.result`),
     };
+    if ((run.result === "no step") !== (run.step_id === null)) fail(`${w}: result and step`);
+    if ((run.end === null) !== (run.duration_s === null)) fail(`${w}: duration and end`);
+    if (run.end !== null && run.duration_s !== Math.trunc((Date.parse(run.end) - Date.parse(run.start)) / 1000)) {
+      fail(`${w}: duration is not end minus start`);
+    }
+    return run;
   });
 
   const seen = new Set<string>();
@@ -226,4 +233,13 @@ export function parseSnapshot(value: unknown): Snapshot {
   });
 
   return { as_of: time(top.as_of, "as_of"), schema: SCHEMA, usage, parts, edges, runs, plan, projects };
+}
+
+/**
+ * The plan step a run worked on, or null: a run's step may have left the plan (finished steps move to the
+ * system's history file, which the snapshot never reads), so a screen shows its id without a link.
+ */
+export function planStepOf(snap: Snapshot, run: Run): PlanStep | null {
+  if (run.step_id === null) return null;
+  return snap.plan.find((s) => s.step_id === run.step_id) ?? null;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import recorded from "../mocks/snapshot.json";
-import { parseSnapshot, SnapshotError, type Snapshot } from "./snapshot";
+import { parseSnapshot, planStepOf, SnapshotError, type Run, type Snapshot } from "./snapshot";
 
 // A deep copy of the recorded fixture, to change one thing at a time.
 function copy(): Record<string, any> {
@@ -96,6 +96,30 @@ describe("parseSnapshot refuses", () => {
     }
   });
 
+  it("a duration that is not end minus start, or without its end", () => {
+    const s = copy();
+    const i = s.runs.findIndex((r: Run) => r.end !== null && r.duration_s !== null);
+    s.runs[i].duration_s += 1;
+    expect(whereOf(s)).toBe(`runs[${i}]: duration is not end minus start`);
+    const t = copy();
+    t.runs[i].end = null;
+    expect(whereOf(t)).toBe(`runs[${i}]: duration and end`);
+    const u = copy();
+    u.runs[i].duration_s = null;
+    expect(whereOf(u)).toBe(`runs[${i}]: duration and end`);
+  });
+
+  it("a result of no step with a step id, and a step id missing on a run that had one", () => {
+    const s = copy();
+    const i = s.runs.findIndex((r: Run) => r.step_id !== null);
+    s.runs[i].result = "no step";
+    expect(whereOf(s)).toBe(`runs[${i}]: result and step`);
+    const t = copy();
+    t.runs[i].step_id = null;
+    t.runs[i].result = "done";
+    expect(whereOf(t)).toBe(`runs[${i}]: result and step`);
+  });
+
   it("a parent listed after its child, and a waiting flag on a step that is not waiting", () => {
     const s = copy();
     s.plan[0].parent_id = s.plan[s.plan.length - 1].step_id;
@@ -123,5 +147,25 @@ describe("parseSnapshot refuses", () => {
       expect(String(e)).not.toContain("secret-value-123");
     }
     expect(whereOf(s)).toBe("parts[0].name");
+  });
+});
+
+describe("the fixture's data (NC1e3)", () => {
+  it("gives every waiting step a reason", () => {
+    const snap = parseSnapshot(recorded);
+    const waiting = snap.plan.filter((p) => p.status === "waiting");
+    expect(waiting.length).toBeGreaterThan(0);
+    expect(waiting.filter((p) => p.waiting === null)).toEqual([]);
+  });
+
+  it("links a run to its plan step only when the step is still in the plan", () => {
+    const snap = parseSnapshot(recorded);
+    const inPlan = snap.runs.find((r) => r.step_id !== null && snap.plan.some((p) => p.step_id === r.step_id));
+    expect(inPlan).toBeDefined();
+    expect(planStepOf(snap, inPlan!)?.step_id).toBe(inPlan!.step_id);
+    const gone: Run = { ...inPlan!, step_id: "NZ9.9" };
+    expect(planStepOf(snap, gone)).toBeNull();
+    const none: Run = { ...inPlan!, step_id: null, result: "no step" };
+    expect(planStepOf(snap, none)).toBeNull();
   });
 });
