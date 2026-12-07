@@ -97,3 +97,22 @@ td {
   text-align: left;
   padding: 0.25rem 0.75rem 0.25rem 0;
 }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 1rem 0;
+}
+select:focus-visible {
+  outline: 3px solid #0b5fff;
+  outline-offset: 2px;
+}
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+.details dd {
+  margin: 0;
+}

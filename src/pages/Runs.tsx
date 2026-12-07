@@ -1,8 +1,134 @@
+import type { ChangeEvent } from "react";
+import { Link, useSearchParams } from "react-router";
+import { Empty, SnapshotGate } from "../components/states";
+import { formatDuration, formatTime } from "../data/format";
+import { applyView, DEFAULT_VIEW, readView, writeView, type RunsView } from "../data/runs";
+import { planStepOf, RUN_KINDS, RUN_RESULTS, type Snapshot } from "../data/snapshot";
+
+const SORT_LABELS = { start: "Start time", duration: "Length" } as const;
+const DIR_LABELS = { desc: "Newest or longest first", asc: "Oldest or shortest first" } as const;
+
+function sameView(a: RunsView, b: RunsView): boolean {
+  return a.kind === b.kind && a.result === b.result && a.sort === b.sort && a.dir === b.dir;
+}
+
+function Controls({ view, onChange }: { view: RunsView; onChange: (next: RunsView) => void }) {
+  // Each select changes one field of the view; "" stands for "every" in the two filters.
+  const set =
+    <K extends keyof RunsView>(key: K) =>
+    (event: ChangeEvent<HTMLSelectElement>) =>
+      onChange({ ...view, [key]: event.target.value === "" ? null : event.target.value });
+  return (
+    <form className="controls" aria-label="Filter and sort the runs" onSubmit={(e) => e.preventDefault()}>
+      <label>
+        Kind{" "}
+        <select value={view.kind ?? ""} onChange={set("kind")}>
+          <option value="">every kind</option>
+          {RUN_KINDS.map((k) => (
+            <option key={k} value={k}>
+              {k}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Result{" "}
+        <select value={view.result ?? ""} onChange={set("result")}>
+          <option value="">every result</option>
+          {RUN_RESULTS.map((r) => (
+            <option key={r} value={r}>
+              {r}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Sort by{" "}
+        <select value={view.sort} onChange={set("sort")}>
+          {Object.entries(SORT_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Order{" "}
+        <select value={view.dir} onChange={set("dir")}>
+          {Object.entries(DIR_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+      {!sameView(view, DEFAULT_VIEW) && <Link to="/runs">Clear filters and sort</Link>}
+    </form>
+  );
+}
+
+export function RunsBody({ snapshot }: { snapshot: Snapshot }) {
+  const [params, setParams] = useSearchParams();
+  const view = readView(params);
+  const total = snapshot.runs.length;
+  if (total === 0) return <Empty>No runs in this snapshot.</Empty>;
+  const shown = applyView(snapshot.runs, view);
+  return (
+    <>
+      <Controls view={view} onChange={(next) => setParams(writeView(next))} />
+      <p aria-live="polite">
+        Showing {shown.length} of {total} runs.
+      </p>
+      {shown.length === 0 ? (
+        <Empty>No run matches these filters.</Empty>
+      ) : (
+        <table>
+          <caption className="visually-hidden">
+            Runs, sorted by {SORT_LABELS[view.sort].toLowerCase()}, {DIR_LABELS[view.dir].toLowerCase()}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Run</th>
+              <th scope="col">Kind</th>
+              <th scope="col">Step</th>
+              <th scope="col">Started</th>
+              <th scope="col">Result</th>
+              <th scope="col">Length</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((r) => (
+              <tr key={r.run_id}>
+                <th scope="row">
+                  <Link to={`/runs/${r.run_id}`}>{r.run_id}</Link>
+                </th>
+                <td>{r.kind}</td>
+                <td>
+                  {r.step_id === null ? (
+                    "none"
+                  ) : planStepOf(snapshot, r) ? (
+                    <Link to={`/plan/${r.step_id}`}>{r.step_id}</Link>
+                  ) : (
+                    r.step_id
+                  )}
+                </td>
+                <td>{formatTime(r.start)}</td>
+                <td>{r.result}</td>
+                <td>{formatDuration(r.duration_s)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </>
+  );
+}
+
 export function Runs() {
   return (
     <section aria-labelledby="page-title">
       <h1 id="page-title">Runs</h1>
-      <p>The list of the agent's work sessions will be shown here.</p>
+      <SnapshotGate>{(snapshot) => <RunsBody snapshot={snapshot} />}</SnapshotGate>
     </section>
   );
 }
