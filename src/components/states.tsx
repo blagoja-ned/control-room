@@ -1,0 +1,74 @@
+import type { ReactNode } from "react";
+import { HttpError } from "../data/api";
+import { formatTime } from "../data/format";
+import { SnapshotError, type Snapshot } from "../data/snapshot";
+import { isOld, useSnapshot } from "../data/useSnapshot";
+
+// The four states every screen shares: loading, empty, error and stale data.
+
+export function Loading({ what = "the latest snapshot" }: { what?: string }) {
+  return (
+    <p role="status" className="state state-loading">
+      Loading {what}…
+    </p>
+  );
+}
+
+export function Empty({ children }: { children: ReactNode }) {
+  return <p className="state state-empty">{children}</p>;
+}
+
+/** Plain words for what went wrong; the error's own text is not shown (it may hold more than the page should). */
+export function describeError(error: unknown): string {
+  if (error instanceof SnapshotError) return `The data did not arrive in its expected form (at ${error.where}).`;
+  if (error instanceof HttpError) return `The server answered with status ${error.status}.`;
+  return "The server could not be reached.";
+}
+
+export function ErrorState({ error, onRetry }: { error: unknown; onRetry: () => void }) {
+  return (
+    <div role="alert" className="state state-error">
+      <p>
+        <strong>The data could not be loaded.</strong> {describeError(error)}
+      </p>
+      <button type="button" onClick={onRetry}>
+        Try again
+      </button>
+    </div>
+  );
+}
+
+export function StaleNotice({ asOf, refreshFailed }: { asOf: string; refreshFailed: boolean }) {
+  return (
+    <p role="status" className="state state-stale">
+      {refreshFailed ? "The latest refresh failed. " : ""}
+      This data is from {formatTime(asOf)} and may be out of date.
+    </p>
+  );
+}
+
+/**
+ * Loads the snapshot and shows its state: loading, an error with a retry, or the page (with a stale-data notice
+ * when the snapshot is old or the latest refresh failed). `now` is for tests; the page uses the clock.
+ */
+export function SnapshotGate({
+  children,
+  now = Date.now,
+}: {
+  children: (snapshot: Snapshot) => ReactNode;
+  now?: () => number;
+}) {
+  const query = useSnapshot();
+  if (query.data === undefined) {
+    if (query.isError) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
+    return <Loading />;
+  }
+  const refreshFailed = query.isRefetchError;
+  const stale = refreshFailed || isOld(query.data.as_of, now());
+  return (
+    <>
+      {stale && <StaleNotice asOf={query.data.as_of} refreshFailed={refreshFailed} />}
+      {children(query.data)}
+    </>
+  );
+}

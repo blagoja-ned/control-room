@@ -8,6 +8,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],
+    // MSW's server for every test file: the recorded snapshot at the snapshot's address
+    setupFiles: ["src/test/setup.ts"],
     // the module cache too (its default is inside node_modules)
     fsModuleCachePath: ".vite-cache/vitest-modules",
   },

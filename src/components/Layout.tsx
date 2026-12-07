@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from "react-router";
+import { useEffect, useRef } from "react";
+import { NavLink, Outlet, useLocation } from "react-router";
 
 const links = [
   { to: "/", label: "Overview", end: true },
@@ -7,12 +8,26 @@ const links = [
 ];
 
 export function Layout() {
+  const { pathname } = useLocation();
+  const main = useRef<HTMLElement>(null);
+  const first = useRef(true);
+
+  // After a navigation inside the app, focus moves to the new page's content, so a keyboard or screen-reader
+  // user starts there instead of at the top of the page. Not on the first load: the browser starts at the top.
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    main.current?.focus();
+  }, [pathname]);
+
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header>
+      <header className="site-header">
         <p className="brand">Control Room</p>
         <nav aria-label="Main">
           <ul>
@@ -26,9 +41,12 @@ export function Layout() {
           </ul>
         </nav>
       </header>
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} ref={main}>
         <Outlet />
       </main>
+      <footer className="site-footer">
+        <p className="muted">Read-only: this site shows the system and sends it nothing.</p>
+      </footer>
     </>
   );
 }

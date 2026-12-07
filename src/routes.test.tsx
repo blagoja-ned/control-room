@@ -1,14 +1,6 @@
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
-import { createMemoryRouter, RouterProvider } from "react-router";
-import { routes } from "./routes";
-
-function renderAt(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] });
-  render(<RouterProvider router={router} />);
-}
-
-afterEach(cleanup);
+import { act, fireEvent, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { renderAt } from "./test/render";
 
 describe("routes", () => {
   it.each([
@@ -31,5 +23,25 @@ describe("routes", () => {
     const nav = screen.getByRole("navigation", { name: "Main" });
     const current = nav.querySelector('[aria-current="page"]');
     expect(current?.textContent).toBe("Runs");
+  });
+
+  it("moves focus to the page's content after a navigation, not on the first load", async () => {
+    const { router } = renderAt("/runs");
+    const main = screen.getByRole("main");
+    expect(document.activeElement).not.toBe(main);
+    fireEvent.click(screen.getByRole("link", { name: "Plan" }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Plan");
+    expect(document.activeElement).toBe(main);
+    screen.getByRole("link", { name: "Runs" }).focus();
+    await act(() => router.navigate("/runs"));
+    expect(document.activeElement).toBe(main);
+  });
+
+  it("offers a skip link to the content first", () => {
+    renderAt("/plan");
+    const first = screen.getAllByRole("link")[0];
+    expect(first.textContent).toBe("Skip to content");
+    expect(first.getAttribute("href")).toBe("#main");
+    expect(screen.getByRole("main").id).toBe("main");
   });
 });

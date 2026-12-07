@@ -9,6 +9,7 @@
     "dev": "vite --configLoader runner"
   },
   "dependencies": {
+    "@tanstack/react-query": "5.108.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router": "8.5.2"
@@ -20,6 +21,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
     "jsdom": "29.1.1",
+    "msw": "3.0.7",
     "typescript": "7.0.2",
     "vite": "8.3.8",
     "vitest": "5.1.1"

@@ -1,0 +1,99 @@
+/* Plain styles: readable, visible focus, the states set apart. */
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1b1f24;
+  background: #fafafa;
+}
+body {
+  margin: 0;
+}
+.site-header,
+main,
+.site-footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid #d0d7de;
+}
+.brand {
+  font-weight: 700;
+}
+nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+}
+a:focus-visible,
+button:focus-visible,
+main:focus-visible {
+  outline: 3px solid #0b5fff;
+  outline-offset: 2px;
+}
+main:focus:not(:focus-visible) {
+  outline: none;
+}
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: #fff;
+  padding: 0.5rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.muted {
+  color: #57606a;
+}
+.state {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  border: 1px solid #d0d7de;
+}
+.state-error {
+  border-color: #cf222e;
+  background: #ffebe9;
+}
+.state-stale {
+  border-color: #9a6700;
+  background: #fff8c5;
+}
+.parts [data-state="ok"] .health {
+  color: #1a7f37;
+}
+.parts [data-state="warning"] .health {
+  color: #9a6700;
+}
+.parts [data-state="down"] .health {
+  color: #cf222e;
+  font-weight: 700;
+}
+table {
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.25rem 0.75rem 0.25rem 0;
+}
