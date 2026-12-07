@@ -220,3 +220,31 @@ input:focus-visible {
   outline: 3px solid #0969da;
   outline-offset: 2px;
 }
+/* Flows on the map (plan NC1p5): the step's arrow and parts in blue, the steps before it in a lighter blue, the
+   rest faded; the same marks on the list of steps in text. */
+.react-flow__node.flow-other .map-node {
+  opacity: 0.45;
+}
+.react-flow__node.flow-current .map-node {
+  box-shadow: 0 0 0 3px #0969da;
+}
+.react-flow__node.flow-done .map-node {
+  box-shadow: 0 0 0 2px #54aeff;
+}
+.react-flow__edge.flow-current .react-flow__edge-path {
+  stroke: #0969da;
+  stroke-width: 3;
+}
+.react-flow__edge.flow-done .react-flow__edge-path {
+  stroke: #54aeff;
+  stroke-width: 2;
+}
+.react-flow__edge.flow-other .react-flow__edge-path {
+  opacity: 0.3;
+}
+.map-flow-steps li.flow-current {
+  font-weight: 600;
+}
+.map-flow-steps li.flow-done {
+  color: #57606a;
+}
