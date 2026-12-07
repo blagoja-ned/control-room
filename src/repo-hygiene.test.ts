@@ -32,8 +32,9 @@ describe("the repository", () => {
     const names = all.map((f) => relative(ROOT, f));
     expect(names).toContain("src/auth/client.ts");
     expect(names).toContain("package.json");
-    // In the system's build box only the project's own top-level names are copied in (not yet supabase/; plan
-    // NC1k2); outside the box the whole folder is read.
+    // The system's build box copies supabase/ in too (plan NC1k2), so its files are read there as well.
+    expect(names).toContain("supabase/migrations/0001_snapshots.sql");
+    expect(names).toContain("supabase/functions/invite/logic.ts");
   });
 
   it("has no env file", () => {
