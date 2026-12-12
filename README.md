@@ -3,9 +3,9 @@
 A read-only web dashboard of an AI agent system: what the system is doing now, its plan, its work sessions
 ("runs") and how its parts fit together. It shows the system; it never controls it.
 
-Status: the layout, the shared loading, empty, error and stale-data states, the Overview, Runs and Plan screens
-(from a recorded snapshot), and sign-in with invite-only registration are done; the other screens come step by
-step.
+Status: the layout, the shared loading, empty, error and stale-data states, the Overview, Runs and Plan screens,
+the architecture map with its parts and flows (all from a recorded snapshot), and sign-in with invite-only
+registration are done. Reading live snapshots from the database is a later step.
 
 ## Stack
 React + TypeScript, built with Vite; React Router for the routes; TanStack Query for server data (caching,
@@ -32,6 +32,7 @@ stay closed.
 | `/` | Overview |
 | `/runs`, `/runs/:runId` | Runs and one run |
 | `/plan`, `/plan/:stepId` | The plan and one step |
+| `/map` | The architecture map (`?flow=..&step=..` walks a flow) |
 | `/parts/:partId` | One part of the system |
 | `/login`, `/register` | Sign-in and invite-only registration |
 
