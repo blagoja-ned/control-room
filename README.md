@@ -51,7 +51,8 @@ npm run build    # type check, then the production build into dist/ (VITE_MOCKS=
 
 ## Use of AI
 This project is built with an AI coding agent, and this section says what each tool did.
-- **Claude Code with Claude Opus 5.5** (Anthropic) writes the code, the tests and the configuration, in small
-  commits made under the identity "AI agent (Claude)", following the rules in `AGENTS.md`.
+- **Claude Code with Claude Opus 5.5, and with Claude Opus 5.6 for the final check** (Anthropic) writes the code, the
+  tests and the configuration, in small commits made under the identity "AI agent (Claude)", following the rules in
+  `AGENTS.md`. Commits under the student's own name are the student's.
 - **Claude Fable 5.2** (Anthropic) reviews the agent's work from time to time.
 - `DEVLOG.md` is written by the student, not by the AI.

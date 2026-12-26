@@ -23,7 +23,8 @@ Vitest and React Testing Library. It shows data; it never sends commands to the 
    read-only there, so tools keep their caches outside it (Vite: `cacheDir: ".vite-cache"`; the config is loaded
    with `--configLoader runner`, which writes no temporary file).
 5. **Small, real commits.** Each commit is one step that works, with a message that says what and why. No commits
-   made for activity alone, no rewriting of published history, never a forced push.
+   made for activity alone, no rewriting of published history, never a forced push. The agent commits as
+   "AI agent (Claude)", the student as the student for the student's own changes; neither uses the other's name.
 6. **`DEVLOG.md` belongs to the student.** The agent created it once with a heading and never writes in it.
 7. **Quality.** TypeScript strict mode; every screen has loading, empty, error and stale-data states; semantic
    HTML and keyboard use; a few meaningful tests for each screen and for the data handling.
