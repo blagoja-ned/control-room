@@ -3,7 +3,7 @@
 // keys come only from the host's settings at build time. The patterns are built from parts, so this file does not
 // match itself.
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import path, { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
@@ -18,6 +18,11 @@ function files(dir: string): string[] {
   });
 }
 
+/** A file's path below `root`, with "/" on every system (Windows' own separator is "\\"). `p` is for the test. */
+function inRepo(file: string, root = ROOT, p: typeof path.posix = path): string {
+  return p.relative(root, file).split(p.sep).join("/");
+}
+
 const PATTERNS: [string, RegExp][] = [
   ["a Supabase project address", new RegExp("[a-z0-9-]+\\.supa" + "base\\.(co|in)\\b", "i")],
   ["a JSON web token", new RegExp("ey" + "J[A-Za-z0-9_-]{8,}\\.ey" + "J[A-Za-z0-9_-]{8,}")],
@@ -28,8 +33,13 @@ const PATTERNS: [string, RegExp][] = [
 describe("the repository", () => {
   const all = files(ROOT);
 
+  it("names files the same way on Windows", () => {
+    expect(inRepo("C:\\work\\src\\auth\\client.ts", "C:\\work\\", path.win32)).toBe("src/auth/client.ts");
+    expect(inRepo("/work/src/auth/client.ts", "/work/", path.posix)).toBe("src/auth/client.ts");
+  });
+
   it("has the files this check is meant to read", () => {
-    const names = all.map((f) => relative(ROOT, f));
+    const names = all.map((f) => inRepo(f));
     expect(names).toContain("src/auth/client.ts");
     expect(names).toContain("package.json");
     // The system's build box copies supabase/ in too (plan NC1k2), so its files are read there as well.
@@ -38,7 +48,7 @@ describe("the repository", () => {
   });
 
   it("has no env file", () => {
-    const env = all.map((f) => relative(ROOT, f)).filter((f) => /(^|\/)\.env(\.|$)/.test(f));
+    const env = all.map((f) => inRepo(f)).filter((f) => /(^|\/)\.env(\.|$)/.test(f));
     expect(env).toEqual([]);
   });
 
@@ -46,7 +56,7 @@ describe("the repository", () => {
     const found = all
       .filter((f) => statSync(f).size < 2_000_000)
       .filter((f) => pattern.test(readFileSync(f, "utf8")))
-      .map((f) => relative(ROOT, f));
+      .map((f) => inRepo(f));
     expect(found).toEqual([]);
   });
 });
