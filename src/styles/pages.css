@@ -67,6 +67,15 @@
   opacity: 1;
   scale: 1;
 }
+@media (max-width: 40rem) {
+  .part-rows li {
+    grid-template-columns: minmax(0, 1fr) 6rem;
+    row-gap: 0;
+  }
+  .part-rows .muted {
+    grid-row: 2; /* the kind goes below the name */
+  }
+}
 .usage {
   display: grid;
   gap: 0.35rem;
