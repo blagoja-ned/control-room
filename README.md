@@ -101,4 +101,6 @@ This project is built with an AI coding agent, and this section says what each t
   (Anthropic) writes the code, the tests and the configuration, in small commits made under the identity
   "AI agent (Claude)", following the rules in `AGENTS.md`. Commits under the student's own name are the student's.
 - **Claude Fable 5.2** (Anthropic) reviews the agent's work from time to time.
+- For the last polish the agent worked through published design guides (Impeccable, Anthropic's frontend-design skill
+  and Vercel's Web Interface Guidelines) as checklists. No code was taken from them.
 - `DEVLOG.md` is written by the student, not by the AI.
