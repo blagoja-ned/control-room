@@ -1,4 +1,4 @@
-import { parseSnapshot, type Snapshot } from "./snapshot";
+import { parseSnapshot, SnapshotError, type Snapshot } from "./snapshot";
 
 // Where the app reads the latest snapshot. MSW answers it with the recorded fixture (in development and tests);
 // the database takes its place in a later step.
@@ -14,11 +14,31 @@ export class HttpError extends Error {
   }
 }
 
-/** Fetches the latest snapshot and checks its form; a screen only ever sees a checked snapshot. */
-export async function fetchSnapshot(signal?: AbortSignal): Promise<Snapshot> {
+/** Where a snapshot's raw data comes from, before its check. */
+export type SnapshotSource = (signal?: AbortSignal) => Promise<unknown>;
+
+async function fromServer(signal?: AbortSignal): Promise<unknown> {
   // An absolute URL: fetch outside a page (the tests) has no base to resolve a bare path against.
   const url = new URL(SNAPSHOT_PATH, window.location.origin);
   const response = await fetch(url, { signal, headers: { Accept: "application/json" } });
   if (!response.ok) throw new HttpError(response.status);
-  return parseSnapshot(await response.json());
+  try {
+    return await response.json();
+  } catch (error) {
+    // A static host answers an unknown address with the app's own page: an answer, but not a snapshot.
+    if (error instanceof Error && error.name === "SyntaxError") throw new SnapshotError("the answer itself, which is not JSON");
+    throw error;
+  }
+}
+
+let source: SnapshotSource = fromServer;
+
+/** Replaces the server as the source (src/mocks/start.ts, when no service worker can run); null puts it back. */
+export function setSnapshotSource(next: SnapshotSource | null): void {
+  source = next ?? fromServer;
+}
+
+/** Gets the latest snapshot and checks its form; a screen only ever sees a checked snapshot. */
+export async function fetchSnapshot(signal?: AbortSignal): Promise<Snapshot> {
+  return parseSnapshot(await source(signal));
 }

@@ -3,11 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Control Room: a read-only dashboard of an AI agent system." />
+    <meta
+      name="description"
+      content="Control Room: a read-only dashboard of an AI agent system. Its parts and data flows, its work sessions, its plan and its limits."
+    />
+    <meta name="theme-color" content="#0b2129" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Control Room</title>
+    <style>
+      /* Before the app's own styles arrive: the same ground and text colours, so nothing flashes white. */
+      html {
+        background: #0b2129;
+        color: #d6eef0;
+        font-family: system-ui, sans-serif;
+      }
+      .boot {
+        max-width: 34rem;
+        margin: 20vh auto 0;
+        padding: 0 1.5rem;
+        line-height: 1.6;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until the app starts; React replaces it. -->
+      <div class="boot">
+        <p><strong>Control Room</strong></p>
+        <p>A read-only dashboard of an AI agent system: its parts, its work sessions, its plan and its limits.</p>
+        <p>Starting…</p>
+        <noscript><p>This app needs JavaScript. Please switch it on and load the page again.</p></noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

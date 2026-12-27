@@ -12,12 +12,6 @@ import "./styles.css";
 // Loaded on demand, so a build without mocks carries neither MSW nor the fixture.
 const mocks = import.meta.env.DEV || import.meta.env.VITE_MOCKS === "on";
 
-async function startMocks(): Promise<void> {
-  if (!mocks) return;
-  const { worker } = await import("./mocks/browser");
-  await worker.start({ onUnhandledFrame: "bypass", quiet: true });
-}
-
 const root = document.getElementById("root");
 if (!root) throw new Error("the page has no #root element");
 
@@ -26,7 +20,8 @@ const queryClient = makeQueryClient();
 // The sign-in service from the build's environment; without one, a build with mocks runs as a demo.
 const auth = authFromEnv(import.meta.env);
 
-void startMocks().then(() => {
+async function start(root: HTMLElement): Promise<void> {
+  if (mocks) await (await import("./mocks/start")).startMocks();
   createRoot(root).render(
     <StrictMode>
       <AuthProvider client={auth} demo={mocks}>
@@ -36,4 +31,6 @@ void startMocks().then(() => {
       </AuthProvider>
     </StrictMode>,
   );
-});
+}
+
+void start(root);
