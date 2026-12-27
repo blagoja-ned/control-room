@@ -22,7 +22,7 @@ export async function startMocks(load: () => Promise<MockWorker> = loadWorker, l
   try {
     await Promise.race([started, tooLate]);
   } catch {
-    setSnapshotSource(async () => (await import("./snapshot.json")).default);
+    setSnapshotSource("recorded", async () => (await import("./snapshot.json")).default);
   } finally {
     clearTimeout(timer);
   }

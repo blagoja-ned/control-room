@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { AuthClient, AuthSession } from "./client";
 
 // The one React context of the app: who is signed in. Everything else is server data (TanStack Query) or the
@@ -7,8 +7,9 @@ import type { AuthClient, AuthSession } from "./client";
 /**
  * - loading: the stored session is being read;
  * - signed-in / signed-out: as said;
- * - demo: no sign-in service in this build, and the build serves the recorded snapshot (development, or a build
- *   with VITE_MOCKS=on): the screens open without signing in, with a notice;
+ * - demo: the screens open without signing in, with a notice, on the recorded snapshot. Only in a build that serves it
+ *   (development, or VITE_MOCKS=on): at once when the build has no sign-in service, else when a signed-out visitor
+ *   asks for it on the sign-in page. A session always wins over it;
  * - unconfigured: no sign-in service and no demo: the protected screens stay closed.
  */
 export type AuthStatus = "loading" | "signed-in" | "signed-out" | "demo" | "unconfigured";
@@ -18,6 +19,28 @@ export interface AuthState {
   session: AuthSession | null;
   /** null when this build has no sign-in service. */
   client: AuthClient | null;
+  /** Opens the demo for a signed-out visitor; null when this build has no demo beside its sign-in. */
+  openDemo: (() => void) | null;
+}
+
+// The visitor's choice lasts as long as the tab, so a refreshed page or a link opened by hand stays in the demo.
+const DEMO_KEY = "control-room.demo";
+
+function readDemoChoice(): boolean {
+  try {
+    return sessionStorage.getItem(DEMO_KEY) === "1";
+  } catch {
+    return false; // no storage: the choice lasts as long as the page
+  }
+}
+
+function keepDemoChoice(chosen: boolean): void {
+  try {
+    if (chosen) sessionStorage.setItem(DEMO_KEY, "1");
+    else sessionStorage.removeItem(DEMO_KEY);
+  } catch {
+    // see readDemoChoice
+  }
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -33,6 +56,7 @@ export function AuthProvider({
 }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [demoChosen, setDemoChosen] = useState(readDemoChoice);
 
   useEffect(() => {
     if (!client) return;
@@ -59,11 +83,25 @@ export function AuthProvider({
     };
   }, [client]);
 
+  const chooseDemo = useCallback(() => {
+    keepDemoChoice(true);
+    setDemoChosen(true);
+  }, []);
+
+  // Signing in ends the demo, so signing out leads to the sign-in page and not back into it.
+  useEffect(() => {
+    if (!session) return;
+    keepDemoChoice(false);
+    setDemoChosen(false);
+  }, [session]);
+
   const value = useMemo<AuthState>(() => {
-    if (!client) return { status: demo ? "demo" : "unconfigured", session: null, client };
-    if (!loaded) return { status: "loading", session: null, client };
-    return { status: session ? "signed-in" : "signed-out", session, client };
-  }, [client, demo, loaded, session]);
+    if (!client) return { status: demo ? "demo" : "unconfigured", session: null, client, openDemo: null };
+    const openDemo = demo ? chooseDemo : null;
+    if (!loaded) return { status: "loading", session: null, client, openDemo };
+    if (session) return { status: "signed-in", session, client, openDemo };
+    return { status: demo && demoChosen ? "demo" : "signed-out", session, client, openDemo };
+  }, [client, demo, demoChosen, chooseDemo, loaded, session]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
@@ -74,7 +112,7 @@ export function useAuth(): AuthState {
   return state;
 }
 
-/** True in a demo build. Unlike useAuth it may be used outside the provider (a component tested alone): then false. */
+/** True while the demo is shown. Unlike useAuth it may be used outside the provider (a component tested alone): then false. */
 export function useIsDemo(): boolean {
   return useContext(AuthContext)?.status === "demo";
 }

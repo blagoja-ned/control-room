@@ -59,8 +59,11 @@ main,
   height: 3px;
   background: var(--copper);
 }
-.sign-out {
+.session-action {
   margin-left: auto;
+}
+a.session-action {
+  padding: 0.65rem 0;
 }
 main {
   padding-top: 0.75rem;
@@ -98,6 +101,7 @@ main {
     padding-top: 0.5rem;
   }
   .site-header nav {
+    order: 1; /* under the name and the sign-in, which share the first row */
     width: 100%;
   }
   .site-header nav ul {

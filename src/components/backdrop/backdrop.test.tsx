@@ -1,5 +1,6 @@
 import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { snapshotKeyOf } from "../../data/useSnapshot";
 import { renderAt } from "../../test/render";
 
 // A canvas that counts its pictures, and an animation clock the test drives by hand.
@@ -85,7 +86,7 @@ it("takes the page's light, and asks for no data of its own", async () => {
   await screen.findByRole("heading", { level: 1 });
   expect(backdrop().dataset.section).toBe("none");
   expect(client.isFetching()).toBe(0);
-  expect(client.getQueryData(["snapshot"])).toBeUndefined();
+  expect(client.getQueriesData({ queryKey: ["snapshot"] }).filter(([, data]) => data)).toEqual([]);
   expect(screen.queryByText(/^Every light drifting/)).toBeNull(); // plain lights: nothing is claimed of them
   await act(() => router.navigate("/plan"));
   expect(backdrop().dataset.section).toBe("/plan");
@@ -95,8 +96,8 @@ it("leaves the page's own fetching as it was, and prints no complaint", async ()
   const complaint = vi.spyOn(console, "error");
   const { client } = renderAt("/runs");
   await screen.findByText(/^Every light drifting/);
-  const first = client.getQueryState(["snapshot"])!.dataUpdateCount;
+  const first = client.getQueryState(snapshotKeyOf("live"))!.dataUpdateCount;
   await act(() => client.refetchQueries({ queryKey: ["snapshot"] }));
-  expect(client.getQueryState(["snapshot"])).toMatchObject({ dataUpdateCount: first + 1, status: "success" });
+  expect(client.getQueryState(snapshotKeyOf("live"))).toMatchObject({ dataUpdateCount: first + 1, status: "success" });
   expect(complaint).not.toHaveBeenCalled();
 });

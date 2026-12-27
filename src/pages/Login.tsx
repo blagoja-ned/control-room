@@ -11,7 +11,7 @@ const MESSAGES = {
 } as const;
 
 export function Login() {
-  const { status, client } = useAuth();
+  const { status, client, openDemo } = useAuth();
   const [params] = useSearchParams();
   const next = safeNext(params.get("next"));
   const navigate = useNavigate();
@@ -21,7 +21,8 @@ export function Login() {
   const [problem, setProblem] = useState<keyof typeof MESSAGES | null>(null);
 
   if (status === "loading") return <Loading what="your session" />;
-  if (status === "signed-in" || status === "demo") return <Navigate to={next} replace />;
+  // In a demo without a sign-in service there is nothing to do here; beside one, a visitor of the demo may sign in.
+  if (status === "signed-in" || (status === "demo" && !client)) return <Navigate to={next} replace />;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -75,6 +76,21 @@ export function Login() {
         </form>
       )}
       <p className="muted">Accounts are by invitation only.</p>
+      {openDemo && (
+        <section aria-labelledby="login-demo" className="login-demo">
+          <h2 id="login-demo">No account?</h2>
+          <p>The demo has every page, with a real snapshot of the system that was recorded once.</p>
+          <button
+            type="button"
+            onClick={() => {
+              openDemo();
+              navigate(next, { replace: true });
+            }}
+          >
+            Look at the demo without signing in
+          </button>
+        </section>
+      )}
     </Page>
   );
 }

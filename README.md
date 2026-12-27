@@ -70,7 +70,9 @@ for (`?next=`, only a path of this site). The session is one small React context
 The build reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from the host's settings; both are public by design
 (they ship inside the site) and are never written in a file. A build without them has no sign-in: with
 `VITE_MOCKS=on` (and in development) it runs as a demo on the recorded snapshot with a notice; otherwise its pages
-stay closed.
+stay closed. A build with them and `VITE_MOCKS=on` has both: the sign-in page also offers the demo, for the length of the
+browser tab, and signing in ends it. The recorded snapshot and the database's have separate places in the cache
+(`src/data/useSnapshot.ts`), so a page never shows one as the other. This is tested, and not used by the live site yet.
 
 ## Routes
 | Path | Page |

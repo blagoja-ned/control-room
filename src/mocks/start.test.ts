@@ -5,7 +5,7 @@ import { server } from "../test/server";
 import recorded from "./snapshot.json";
 import { startMocks } from "./start";
 
-afterEach(() => setSnapshotSource(null));
+afterEach(() => setSnapshotSource("recorded", null));
 
 /** The network as a static host answers it when no worker is there: the app's own page for every address. */
 function onlyTheHost() {
@@ -18,7 +18,7 @@ describe("starting the recorded snapshot", () => {
     await startMocks(async () => ({ start }));
     expect(start).toHaveBeenCalledOnce();
     onlyTheHost();
-    await expect(fetchSnapshot()).rejects.toThrow("not JSON"); // still the request; the host has no snapshot
+    await expect(fetchSnapshot("recorded")).rejects.toThrow("not JSON"); // still the request; the host has no snapshot
   });
 
   it.each([
@@ -28,6 +28,6 @@ describe("starting the recorded snapshot", () => {
   ])("reads the snapshot from the bundle when %s", async (_why, load) => {
     onlyTheHost();
     await startMocks(load, 20);
-    expect((await fetchSnapshot()).as_of).toBe(recorded.as_of);
+    expect((await fetchSnapshot("recorded")).as_of).toBe(recorded.as_of);
   });
 });

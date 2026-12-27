@@ -3,7 +3,7 @@ import { Loading } from "../components/states";
 import { loginPath } from "./redirect";
 import { useAuth } from "./session";
 
-/** The protected screens: shown when signed in (or in a demo build); otherwise to the sign-in page and back. */
+/** The protected screens: shown when signed in (or in the demo); otherwise to the sign-in page and back. */
 export function RequireAuth() {
   const { status } = useAuth();
   const location = useLocation();

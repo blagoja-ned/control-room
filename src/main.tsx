@@ -21,9 +21,10 @@ const queryClient = makeQueryClient();
 
 async function start(root: HTMLElement): Promise<void> {
   if (mocks) await (await import("./mocks/start")).startMocks();
-  // Sign-in and database from the build's environment; without them, a build with mocks runs as a demo.
+  // Sign-in and database from the build's environment. A build with mocks has the demo too: alone without them, beside
+  // the sign-in with them.
   const backend = await backendFromEnv(import.meta.env);
-  if (backend) setSnapshotSource(backend.snapshots);
+  if (backend) setSnapshotSource("live", backend.snapshots);
   createRoot(root).render(
     <StrictMode>
       <AuthProvider client={backend?.auth ?? null} demo={mocks}>

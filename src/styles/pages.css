@@ -512,6 +512,11 @@ ul.parts {
 .fake-500-form input {
   margin-bottom: 0.75rem;
 }
+/* The way into the demo, beside the sign-in: the same column, on the open ground */
+.login-demo {
+  max-width: 26rem;
+  margin-top: 2.5rem;
+}
 /* The register page looks like a plain server error. */
 .fake-500 {
   font-family: ui-monospace, monospace;

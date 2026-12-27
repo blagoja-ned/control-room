@@ -7,7 +7,7 @@ import { useAuth } from "../auth/session";
 // Registration is by invitation only. The page looks like a server error; its one field takes a one-time invite
 // key, which the server checks (single use, an end date). Only a valid key opens the sign-up form, and the server
 // checks the key again when it makes the account. The key lives in this page's state only, never in the address.
-// A demo build explains itself on the page, since nobody has a key there.
+// In the demo the page explains itself, since its visitors have no key.
 
 const KEY_MESSAGES = {
   form: "Error: malformed key.",
@@ -63,8 +63,8 @@ function FakeServerError({ onValid }: { onValid: (key: string) => void }) {
       {status === "demo" && (
         <p role="note" className="state state-demo">
           Nothing is broken: this is the registration page, made to look like a server error so that only invited
-          guests look twice. Its field takes a one-time invite key. This demo has no sign-in service, so no key can be
-          checked here.
+          guests look twice. Its field takes a one-time invite key.
+          {!client && " This demo has no sign-in service, so no key can be checked here."}
         </p>
       )}
       <form onSubmit={(e) => void submit(e)} className="fake-500-form">

@@ -13,9 +13,9 @@ const PROJECT = "https://project.invalid";
 const TABLE = `${PROJECT}/rest/v1/snapshots`;
 
 function connect() {
-  setSnapshotSource(databaseSource(createClient(PROJECT, "public-key", { auth: { persistSession: false } })));
+  setSnapshotSource("live", databaseSource(createClient(PROJECT, "public-key", { auth: { persistSession: false } })));
 }
-afterEach(() => setSnapshotSource(null));
+afterEach(() => setSnapshotSource("live", null));
 
 describe("databaseSource", () => {
   it("asks for the newest row's body only, and gives the checked snapshot", async () => {
@@ -27,26 +27,26 @@ describe("databaseSource", () => {
       }),
     );
     connect();
-    expect((await fetchSnapshot(new AbortController().signal)).as_of).toBe(recorded.as_of);
+    expect((await fetchSnapshot("live", new AbortController().signal)).as_of).toBe(recorded.as_of);
     expect(Object.fromEntries(asked!)).toEqual({ select: "body", order: "as_of.desc", limit: "1" });
   });
 
   it("says that no snapshot has arrived when the table gives no row", async () => {
     server.use(http.get(TABLE, () => HttpResponse.json([])));
     connect();
-    await expect(fetchSnapshot()).rejects.toBeInstanceOf(NoSnapshotError);
+    await expect(fetchSnapshot("live")).rejects.toBeInstanceOf(NoSnapshotError);
   });
 
   it("refuses a row whose body is not a snapshot", async () => {
     server.use(http.get(TABLE, () => HttpResponse.json([{ body: { schema: 1 } }])));
     connect();
-    await expect(fetchSnapshot()).rejects.toBeInstanceOf(SnapshotError);
+    await expect(fetchSnapshot("live")).rejects.toBeInstanceOf(SnapshotError);
   });
 
   it("passes on the status of a refusal, not its text", async () => {
     server.use(http.get(TABLE, () => HttpResponse.json({ message: "permission denied", code: "42501" }, { status: 401 })));
     connect();
-    const error = await fetchSnapshot().catch((e: unknown) => e);
+    const error = await fetchSnapshot("live").catch((e: unknown) => e);
     expect(error).toBeInstanceOf(HttpError);
     expect((error as HttpError).status).toBe(401);
     expect((error as HttpError).message).not.toContain("permission");
@@ -57,6 +57,6 @@ describe("databaseSource", () => {
     connect();
     const gone = new AbortController();
     gone.abort();
-    await expect(fetchSnapshot(gone.signal)).rejects.toThrow("could not be reached");
+    await expect(fetchSnapshot("live", gone.signal)).rejects.toThrow("could not be reached");
   });
 });

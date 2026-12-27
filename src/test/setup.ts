@@ -10,6 +10,7 @@ configure({ asyncUtilTimeout: 5000 });
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => {
   cleanup();
+  if (typeof sessionStorage !== "undefined") sessionStorage.clear(); // the choice of the demo lasts as long as a tab
   server.resetHandlers();
 });
 afterAll(() => server.close());

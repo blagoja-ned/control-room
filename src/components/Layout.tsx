@@ -1,20 +1,31 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router";
+import { loginPath } from "../auth/redirect";
 import { useAuth } from "../auth/session";
 import { Backdrop } from "./backdrop/Backdrop";
 import { useMotion } from "./backdrop/useMotion";
 import { SECTIONS, sectionOf } from "../data/sections";
-import { snapshotKey, useKnownSnapshot } from "../data/useSnapshot";
+import { snapshotKey, snapshotKeyOf, useKnownSnapshot } from "../data/useSnapshot";
 
-function SignOut() {
+/** Sign out; or, in a demo beside a sign-in, the way to the sign-in page and back to this one. */
+function SessionAction() {
   const { status, client } = useAuth();
   const navigate = useNavigate();
-  if (status !== "signed-in" || !client) return null;
+  const { pathname, search } = useLocation();
+  if (!client) return null;
+  if (status === "demo" && pathname !== "/login") {
+    return (
+      <Link to={loginPath(pathname + search)} className="session-action">
+        Sign in
+      </Link>
+    );
+  }
+  if (status !== "signed-in") return null;
   return (
     <button
       type="button"
-      className="sign-out"
+      className="session-action"
       onClick={() => {
         void client.signOut().finally(() => navigate("/login", { replace: true }));
       }}
@@ -43,10 +54,13 @@ export function Layout() {
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
 
-  // When the session ends, its data goes too: nothing of the system stays in the page behind the sign-in form.
+  // When the session ends, its data goes too: nothing of the system stays in the page behind the sign-in form. The
+  // demo and the signed-in pages each drop the other's snapshot.
   const queries = useQueryClient();
   useEffect(() => {
     if (status === "signed-out") void queries.resetQueries({ queryKey: snapshotKey });
+    if (status === "signed-in") queries.removeQueries({ queryKey: snapshotKeyOf("recorded") });
+    if (status === "demo") queries.removeQueries({ queryKey: snapshotKeyOf("live") });
   }, [status, queries]);
 
   // After a navigation inside the app, focus moves to the new page's content, so a keyboard or screen-reader
@@ -87,7 +101,7 @@ export function Layout() {
             ))}
           </ul>
         </nav>
-        <SignOut />
+        <SessionAction />
       </header>
       <main id="main" tabIndex={-1} ref={main}>
         <Outlet />

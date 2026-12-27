@@ -49,7 +49,7 @@ describe("SnapshotGate", () => {
 
   it("says that nothing has arrived yet, not that something failed, and does not ask again at once", async () => {
     let asked = 0;
-    setSnapshotSource(async () => {
+    setSnapshotSource("live", async () => {
       asked += 1;
       throw new NoSnapshotError();
     });
@@ -59,7 +59,7 @@ describe("SnapshotGate", () => {
       expect(screen.queryByRole("alert")).toBeNull();
       expect(asked).toBe(1);
     } finally {
-      setSnapshotSource(null);
+      setSnapshotSource("live", null);
     }
   });
 
