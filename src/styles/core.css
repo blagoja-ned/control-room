@@ -1,4 +1,4 @@
-/* The Overview's living core. Its light is drawn with thin lines; nothing moves unless something changed. */
+/* The Overview's living core. Its light is drawn with thin lines; it moves only when something is looked at. */
 .core {
   margin: 0;
   min-width: 0;
@@ -7,7 +7,7 @@
 .core-drawing {
   position: relative;
 }
-/* the one glow of the site: the system's own light, falling off before the runs' ring */
+/* the system's own light, falling off before the runs' ring */
 .core-drawing::before {
   content: "";
   position: absolute;

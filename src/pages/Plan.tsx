@@ -1,10 +1,12 @@
 import { Link, useSearchParams } from "react-router";
 import { Page } from "../components/Page";
+import { PlanMosaic } from "../components/PlanMosaic";
 import { Empty, SnapshotGate } from "../components/states";
 import {
   buildTree,
   countMatching,
   filterTree,
+  matchesFilter,
   PLAN_FILTERS,
   progressOf,
   readFilter,
@@ -79,6 +81,7 @@ function PlanBody({ snapshot }: { snapshot: Snapshot }) {
   const count = countMatching(snapshot.plan, filter);
   return (
     <>
+      <PlanMosaic plan={snapshot.plan} lit={filter === null ? undefined : (s) => matchesFilter(s, filter)} />
       <form className="controls" aria-label="Filter the plan" onSubmit={(e) => e.preventDefault()}>
         <label>
           Show{" "}

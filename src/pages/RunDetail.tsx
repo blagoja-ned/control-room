@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router";
 import { Page } from "../components/Page";
 import { Result } from "../components/Result";
+import { Skyline } from "../components/Skyline";
 import { Empty, SnapshotGate } from "../components/states";
 import { formatDuration, formatTime } from "../data/format";
 import { planStepOf, RUN_ID_RE, type Snapshot } from "../data/snapshot";
@@ -17,6 +18,7 @@ function RunBody({ snapshot, runId }: { snapshot: Snapshot; runId: string }) {
   const step = planStepOf(snapshot, run);
   return (
     <>
+      <Skyline runs={snapshot.runs} current={runId} />
       <dl className="details">
         <dt>Kind</dt>
         <dd>{run.kind}</dd>

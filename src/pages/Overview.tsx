@@ -67,7 +67,7 @@ function Window({ label, window }: { label: string; window: UsageWindow }) {
       <dd>
         <meter min={0} max={100} low={90} high={95} optimum={0} value={window.pct} aria-label={`${label} used`} />
         <span>
-          {window.pct}% used, resets {formatTime(window.resets_at)}
+          <strong className="figure">{window.pct}%</strong> used, resets {formatTime(window.resets_at)}
         </span>
       </dd>
     </>
@@ -139,6 +139,18 @@ function PlanCounts({ plan }: { plan: PlanStep[] }) {
   );
 }
 
+/** The system in one sentence, set large. */
+function Statement({ snapshot }: { snapshot: Snapshot }) {
+  const { runs, plan } = snapshot;
+  const done = plan.filter((s) => s.status === "done").length;
+  return (
+    <p className="statement">
+      <strong>{runs.length}</strong> recorded {runs.length === 1 ? "run" : "runs"}.{" "}
+      <strong>{done}</strong> of {plan.length} plan steps done.
+    </p>
+  );
+}
+
 function OverviewBody({ snapshot }: { snapshot: Snapshot }) {
   const graph = useMemo(() => buildGraph(snapshot), [snapshot]);
   const [active, setActive] = useState<string | null>(null);
@@ -148,20 +160,23 @@ function OverviewBody({ snapshot }: { snapshot: Snapshot }) {
         {graph.nodes.length > 0 && (
           <LivingCore snapshot={snapshot} graph={graph} active={active} onActive={setActive} />
         )}
-        <section aria-labelledby="parts-title">
-          <h2 id="parts-title">Parts</h2>
-          <Parts parts={snapshot.parts} active={active} onActive={setActive} />
-          <p>
-            <Link to="/map">How they fit together</Link>
-          </p>
-        </section>
+        <div className="hero-words">
+          <Statement snapshot={snapshot} />
+          <section aria-labelledby="parts-title" className="panel">
+            <h2 id="parts-title">Parts</h2>
+            <Parts parts={snapshot.parts} active={active} onActive={setActive} />
+            <p>
+              <Link to="/map">How they fit together</Link>
+            </p>
+          </section>
+        </div>
       </div>
       <div className="pair">
-        <section aria-labelledby="usage-title">
+        <section aria-labelledby="usage-title" className="panel rise">
           <h2 id="usage-title">Usage limit</h2>
           <UsageLimit usage={snapshot.usage} />
         </section>
-        <section aria-labelledby="plan-title">
+        <section aria-labelledby="plan-title" className="panel rise">
           <h2 id="plan-title">Plan</h2>
           <PlanCounts plan={snapshot.plan} />
           <p>
@@ -169,7 +184,7 @@ function OverviewBody({ snapshot }: { snapshot: Snapshot }) {
           </p>
         </section>
       </div>
-      <section aria-labelledby="runs-title">
+      <section aria-labelledby="runs-title" className="panel rise">
         <h2 id="runs-title">Latest runs</h2>
         <LatestRuns runs={snapshot.runs} />
         <p>

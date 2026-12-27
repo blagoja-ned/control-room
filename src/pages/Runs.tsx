@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { Page } from "../components/Page";
 import { Result } from "../components/Result";
 import { Empty, SnapshotGate } from "../components/states";
+import { Skyline } from "../components/Skyline";
 import { SubjectLink } from "../components/SubjectLink";
 import { formatDuration, formatTime } from "../data/format";
 import { applyView, DEFAULT_VIEW, readView, ROWS, writeView, type RunsView } from "../data/runs";
@@ -84,6 +85,7 @@ function RunsBody({ snapshot }: { snapshot: Snapshot }) {
   const longest = Math.max(1, ...snapshot.runs.map((r) => r.duration_s ?? 0));
   return (
     <>
+      <Skyline runs={snapshot.runs} lit={shown.length === total ? undefined : new Set(shown.map((r) => r.run_id))} />
       <Controls view={view} onChange={(next) => setParams(writeView(next), { preventScrollReset: true })} />
       <p aria-live="polite">
         {shown.length === total
