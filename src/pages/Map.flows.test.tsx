@@ -5,7 +5,7 @@ import { renderAt } from "../test/render";
 import { buildGraph } from "../data/graph";
 import { FLOWS, flowMarks, flowsOnMap } from "../data/flows";
 import { parseSnapshot } from "../data/snapshot";
-import { toFlow } from "./Map";
+import { toFlow } from "../components/map/toFlow";
 
 // Plan NC1p5 on the page: pick a flow, walk it with Previous and Next; the map marks its arrows and parts, the
 // address keeps the step, the live region says it. jsdom draws no arrows (React Flow measures the parts' handles

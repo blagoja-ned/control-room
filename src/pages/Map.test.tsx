@@ -8,7 +8,7 @@ import recorded from "../mocks/snapshot.json";
 import { server } from "../test/server";
 import { renderAt } from "../test/render";
 import { partNodeLabel } from "../data/mapKeys";
-import { toFlow } from "./Map";
+import { toFlow } from "../components/map/toFlow";
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
