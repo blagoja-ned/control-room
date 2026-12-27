@@ -84,9 +84,18 @@ describe("createSupabaseAuth", () => {
 });
 
 describe("authFromEnv", () => {
-  it("is null without both values", () => {
-    expect(authFromEnv({})).toBeNull();
-    expect(authFromEnv({ VITE_SUPABASE_URL: "https://x.invalid", VITE_SUPABASE_ANON_KEY: " " })).toBeNull();
-    expect(authFromEnv({ VITE_SUPABASE_URL: "", VITE_SUPABASE_ANON_KEY: "k" })).toBeNull();
+  it("is null without both values", async () => {
+    expect(await authFromEnv({})).toBeNull();
+    expect(await authFromEnv({ VITE_SUPABASE_URL: "https://x.invalid", VITE_SUPABASE_ANON_KEY: " " })).toBeNull();
+    expect(await authFromEnv({ VITE_SUPABASE_URL: "", VITE_SUPABASE_ANON_KEY: "k" })).toBeNull();
+  });
+
+  it("is null, not an error, for an address that is none", async () => {
+    expect(await authFromEnv({ VITE_SUPABASE_URL: "not an address", VITE_SUPABASE_ANON_KEY: "k" })).toBeNull();
+  });
+
+  it("is a client with both values", async () => {
+    const auth = await authFromEnv({ VITE_SUPABASE_URL: "https://x.invalid", VITE_SUPABASE_ANON_KEY: "k" });
+    expect(await auth?.getSession()).toBeNull();
   });
 });
