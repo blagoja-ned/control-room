@@ -35,6 +35,16 @@ describe("the lights", () => {
     expect(c.drifters.map((d) => d.trail.length / 2)).toEqual([6, TRAIL]);
   });
 
+  it("spread over the whole window when it grows, also from nothing", () => {
+    for (const [width, height] of [[300, 200], [0, 0]]) {
+      const c = new Current(many(200), width, height);
+      c.resize(1500, 1000);
+      expect(c.drifters.filter((d) => d.x > 750).length).toBeGreaterThan(60);
+      expect(c.drifters.filter((d) => d.y > 500).length).toBeGreaterThan(60);
+      expect(c.drifters.every((d) => d.trail.length === 0)).toBe(true);
+    }
+  });
+
   it("stay on the window's surroundings, however long it runs, also after a resize", () => {
     const c = new Current(many(60), 1200, 800);
     go(c, 2000);

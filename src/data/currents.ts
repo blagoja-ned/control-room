@@ -119,7 +119,18 @@ export class Current {
     return this.steps * STEP_S;
   }
 
+  /** The lights keep their place in the window, so a larger one does not leave them huddled in a corner. */
   resize(width: number, height: number): void {
+    for (const d of this.drifters) {
+      if (this.width > 0 && this.height > 0) {
+        d.x *= width / this.width;
+        d.y *= height / this.height;
+      } else {
+        d.x = this.random() * width;
+        d.y = this.random() * height;
+      }
+      d.trail = []; // the way behind it was another window's
+    }
     this.width = width;
     this.height = height;
   }
