@@ -2,6 +2,7 @@ import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { renderAt } from "../test/render";
 import { fakeAuth } from "../test/fakeAuth";
+import { snapshotKey } from "../data/useSnapshot";
 
 async function title(): Promise<string | null> {
   return (await screen.findByRole("heading", { level: 1 })).textContent;
@@ -100,6 +101,17 @@ describe("sign-in", () => {
     const { router } = renderAt("/login?next=%2Fplan", undefined, { auth: fakeAuth() });
     await titleBecomes("Plan");
     expect(router.state.location.pathname).toBe("/plan");
+  });
+
+  it("keeps nothing of the system in the page after the session ends", async () => {
+    const auth = fakeAuth();
+    const { client } = renderAt("/plan", undefined, { auth });
+    await titleBecomes("Plan");
+    await screen.findByText(/Every light drifting/);
+    act(() => auth.setSession(null));
+    await titleBecomes("Sign in");
+    expect(client.getQueryData(snapshotKey)).toBeUndefined();
+    expect(screen.queryByText(/Every light drifting/)).toBeNull();
   });
 
   it("signs out from the header", async () => {

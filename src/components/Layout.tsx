@@ -1,10 +1,11 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../auth/session";
 import { Backdrop } from "./backdrop/Backdrop";
 import { useMotion } from "./backdrop/useMotion";
 import { SECTIONS, sectionOf } from "../data/sections";
-import { useKnownSnapshot } from "../data/useSnapshot";
+import { snapshotKey, useKnownSnapshot } from "../data/useSnapshot";
 
 function SignOut() {
   const { status, client } = useAuth();
@@ -41,6 +42,12 @@ export function Layout() {
   const known = useKnownSnapshot();
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
+
+  // When the session ends, its data goes too: nothing of the system stays in the page behind the sign-in form.
+  const queries = useQueryClient();
+  useEffect(() => {
+    if (status === "signed-out") void queries.resetQueries({ queryKey: snapshotKey });
+  }, [status, queries]);
 
   // After a navigation inside the app, focus moves to the new page's content, so a keyboard or screen-reader
   // user starts there instead of at the top of the page. Not on the first load: the browser starts at the top.
