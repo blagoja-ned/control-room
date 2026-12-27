@@ -2,8 +2,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider } from "react-router";
-import { authFromEnv } from "./auth/client";
+import { backendFromEnv } from "./auth/client";
 import { AuthProvider } from "./auth/session";
+import { setSnapshotSource } from "./data/api";
 import { makeQueryClient } from "./data/useSnapshot";
 import { routes } from "./routes";
 import "./styles/index.css";
@@ -20,11 +21,12 @@ const queryClient = makeQueryClient();
 
 async function start(root: HTMLElement): Promise<void> {
   if (mocks) await (await import("./mocks/start")).startMocks();
-  // The sign-in service from the build's environment; without one, a build with mocks runs as a demo.
-  const auth = await authFromEnv(import.meta.env);
+  // Sign-in and database from the build's environment; without them, a build with mocks runs as a demo.
+  const backend = await backendFromEnv(import.meta.env);
+  if (backend) setSnapshotSource(backend.snapshots);
   createRoot(root).render(
     <StrictMode>
-      <AuthProvider client={auth} demo={mocks}>
+      <AuthProvider client={backend?.auth ?? null} demo={mocks}>
         <QueryClientProvider client={queryClient}>
           <RouterProvider router={router} />
         </QueryClientProvider>

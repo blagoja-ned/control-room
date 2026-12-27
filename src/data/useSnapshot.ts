@@ -1,5 +1,5 @@
 import { QueryClient, queryOptions, useQuery } from "@tanstack/react-query";
-import { fetchSnapshot } from "./api";
+import { fetchSnapshot, NoSnapshotError } from "./api";
 import { SnapshotError, type Snapshot } from "./snapshot";
 
 // The system pushes a snapshot several times a day; one older than this is shown with a stale-data notice.
@@ -18,8 +18,9 @@ export function makeQueryClient(): QueryClient {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        // A snapshot out of its form will not mend itself on a second try; a network error might.
-        retry: (failures, error) => !(error instanceof SnapshotError) && failures < 2,
+        // A snapshot out of its form, or none yet, will not mend itself on a second try; a network error might.
+        retry: (failures, error) =>
+          !(error instanceof SnapshotError) && !(error instanceof NoSnapshotError) && failures < 2,
         staleTime: REFRESH_MS,
       },
     },

@@ -2,7 +2,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
-import { HttpError, SNAPSHOT_PATH } from "../data/api";
+import { HttpError, NoSnapshotError, setSnapshotSource, SNAPSHOT_PATH } from "../data/api";
 import { formatTime } from "../data/format";
 import { SnapshotError } from "../data/snapshot";
 import { isOld, makeQueryClient, snapshotKey, STALE_AFTER_MS } from "../data/useSnapshot";
@@ -45,6 +45,22 @@ describe("SnapshotGate", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByText(`parts: ${recorded.parts.length}`)).toBeTruthy();
     expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("says that nothing has arrived yet, not that something failed, and does not ask again at once", async () => {
+    let asked = 0;
+    setSnapshotSource(async () => {
+      asked += 1;
+      throw new NoSnapshotError();
+    });
+    try {
+      renderGate(TAKEN + HOUR, makeQueryClient());
+      expect(await screen.findByText(/has not sent any data yet/)).toBeTruthy();
+      expect(screen.queryByRole("alert")).toBeNull();
+      expect(asked).toBe(1);
+    } finally {
+      setSnapshotSource(null);
+    }
   });
 
   it("says when the server cannot be reached", async () => {

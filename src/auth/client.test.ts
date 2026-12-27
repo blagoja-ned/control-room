@@ -1,6 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { http, HttpResponse } from "msw";
 import { describe, expect, it, vi } from "vitest";
-import { authFromEnv, createSupabaseAuth, INVITE_FUNCTION } from "./client";
+import { server } from "../test/server";
+import { backendFromEnv, createSupabaseAuth, INVITE_FUNCTION } from "./client";
 
 // A stub of the two parts of the Supabase client the adapter uses; each test sets the answers it needs.
 function stub(over: { invoke?: unknown; signIn?: unknown; getSession?: unknown } = {}) {
@@ -83,19 +85,22 @@ describe("createSupabaseAuth", () => {
   });
 });
 
-describe("authFromEnv", () => {
+describe("backendFromEnv", () => {
   it("is null without both values", async () => {
-    expect(await authFromEnv({})).toBeNull();
-    expect(await authFromEnv({ VITE_SUPABASE_URL: "https://x.invalid", VITE_SUPABASE_ANON_KEY: " " })).toBeNull();
-    expect(await authFromEnv({ VITE_SUPABASE_URL: "", VITE_SUPABASE_ANON_KEY: "k" })).toBeNull();
+    expect(await backendFromEnv({})).toBeNull();
+    expect(await backendFromEnv({ VITE_SUPABASE_URL: "https://x.invalid", VITE_SUPABASE_ANON_KEY: " " })).toBeNull();
+    expect(await backendFromEnv({ VITE_SUPABASE_URL: "", VITE_SUPABASE_ANON_KEY: "k" })).toBeNull();
   });
 
   it("is null, not an error, for an address that is none", async () => {
-    expect(await authFromEnv({ VITE_SUPABASE_URL: "not an address", VITE_SUPABASE_ANON_KEY: "k" })).toBeNull();
+    expect(await backendFromEnv({ VITE_SUPABASE_URL: "not an address", VITE_SUPABASE_ANON_KEY: "k" })).toBeNull();
   });
 
   it("is a client with both values", async () => {
-    const auth = await authFromEnv({ VITE_SUPABASE_URL: "https://x.invalid", VITE_SUPABASE_ANON_KEY: "k" });
-    expect(await auth?.getSession()).toBeNull();
+    const backend = await backendFromEnv({ VITE_SUPABASE_URL: "https://x.invalid", VITE_SUPABASE_ANON_KEY: "k" });
+    expect(backend).not.toBeNull();
+    expect(await backend!.auth.getSession()).toBeNull();
+    server.use(http.get("https://x.invalid/rest/v1/snapshots", () => HttpResponse.json([{ body: "the row" }])));
+    expect(await backend!.snapshots()).toBe("the row");
   });
 });

@@ -11,7 +11,8 @@ on each page. The codes stand only in small print on the page of a run or a step
 
 Status: all screens of the proposal are done (Overview, Runs, Plan, Map, Projects and their detail pages), and so is
 sign-in with invite-only registration. The live site is a demo: it shows one real snapshot of the system, recorded on
-27 December 2026. Reading fresh snapshots from the database is a later step.
+27 December 2026. The part that reads the newest snapshot from a database is written (`src/data/database.ts`) and tested
+against a stubbed network only: no database is set up yet, and the system does not send snapshots yet.
 
 ## What to look at first
 - **Overview:** the drawing is made from the snapshot. Rest on a part in the list to light its data flows; press

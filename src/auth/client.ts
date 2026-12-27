@@ -1,4 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { SnapshotSource } from "../data/api";
+import { databaseSource } from "../data/database";
 
 // What the app needs from its sign-in service. The screens see only this interface, so the tests give them a fake
 // and the app gives them Supabase (createSupabaseAuth below). Nothing here holds a key: the project URL and its
@@ -95,22 +97,30 @@ export function createSupabaseAuth(sb: Pick<SupabaseClient, "auth" | "functions"
   };
 }
 
+/** What a build with a Supabase project has: the sign-in, and the snapshots that a signed-in user may read. */
+export interface Backend {
+  auth: AuthClient;
+  snapshots: SnapshotSource;
+}
+
 /**
- * The app's sign-in client from the build's environment, or null when the site was built without one (then the
+ * The app's sign-in client and snapshot source from the build's environment, or null when the site was built without one (then the
  * screens say that sign-in is not set up, or run as a demo with the recorded snapshot; see AuthProvider). Supabase's
  * library is loaded only when there is something to connect to; settings it refuses (an address that is none) count
  * as no sign-in, so the site says so instead of not starting.
  */
-export async function authFromEnv(env: {
+export async function backendFromEnv(env: {
   VITE_SUPABASE_URL?: string;
   VITE_SUPABASE_ANON_KEY?: string;
-}): Promise<AuthClient | null> {
+}): Promise<Backend | null> {
   const url = env.VITE_SUPABASE_URL?.trim();
   const key = env.VITE_SUPABASE_ANON_KEY?.trim();
   if (!url || !key) return null;
   try {
     const { createClient } = await import("@supabase/supabase-js");
-    return createSupabaseAuth(createClient(url, key));
+    // One client for both: the snapshot's request carries the session of the sign-in.
+    const sb = createClient(url, key);
+    return { auth: createSupabaseAuth(sb), snapshots: databaseSource(sb) };
   } catch {
     return null;
   }

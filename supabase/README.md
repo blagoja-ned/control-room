@@ -6,7 +6,7 @@ not read at Supabase's pages: where a name differs, Supabase's own page is right
 
 | File | What it does |
 |---|---|
-| `migrations/0001_snapshots.sql` | The `snapshots` table: row-level security on, read only by signed-in users, written only with the service-role key (the system's exporter, a later step). |
+| `migrations/0001_snapshots.sql` | The `snapshots` table: row-level security on, read only by signed-in users, written only with the service-role key (the system's exporter, a later step). The site reads the newest row (`src/data/database.ts`). |
 | `migrations/0002_invite_keys.sql` | The `invite_keys` table (only each key's SHA-256 is kept; no access through the API) and `make_invite(days)`, which the owner runs in the SQL editor to make one key. |
 | `functions/invite/index.ts` | The Edge Function `invite` (Deno): checks a key (`check`), and spends it to make one account (`redeem`). |
 | `functions/invite/logic.ts` | Its logic, without Deno or Supabase, so the project's tests can run it (`logic.test.ts`). |

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useIsDemo } from "../auth/session";
-import { HttpError } from "../data/api";
+import { HttpError, NoSnapshotError } from "../data/api";
 import { formatTime } from "../data/format";
 import { SnapshotError, type Snapshot } from "../data/snapshot";
 import { isOld, useSnapshot } from "../data/useSnapshot";
@@ -49,7 +49,7 @@ function StaleNotice({ asOf, refreshFailed }: { asOf: string; refreshFailed: boo
 }
 
 /**
- * Loads the snapshot and shows its state: loading, an error with a retry, or the page (with a stale-data notice
+ * Loads the snapshot and shows its state: loading, none yet, an error with a retry, or the page (with a stale-data notice
  * when the snapshot is old or the latest refresh failed, else a line with its time). A demo shows a recorded
  * snapshot, which is old by its nature and has its own notice, so there its age is no warning. `now` is for tests;
  * the page uses the clock.
@@ -64,6 +64,9 @@ export function SnapshotGate({
   const query = useSnapshot();
   const demo = useIsDemo();
   if (query.data === undefined) {
+    if (query.error instanceof NoSnapshotError) {
+      return <Empty>The system has not sent any data yet. This page looks again every few minutes.</Empty>;
+    }
     if (query.isError) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
     return <Loading />;
   }

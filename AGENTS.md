@@ -42,7 +42,8 @@ Vitest and React Testing Library. It shows data; it never sends commands to the 
   test); no colour is written anywhere else but `index.html` and the icon.
 - `src/auth/` the sign-in service's interface and its Supabase side (`client.ts`), the session context
   (`session.tsx`), the guard of the protected routes (`RequireAuth.tsx`) and the `?next=` check (`redirect.ts`).
-- `src/data/` the snapshot's type and check, its fetch and query (`useSnapshot`), formats, and the words: `names.ts` (a
+- `src/data/` the snapshot's type and check, its fetch and query (`useSnapshot`), the database as its source
+  (`database.ts`, only in a build with Supabase settings), formats, and the words: `names.ts` (a
   plain name for each step a run worked on, for each step of this website and for each topic) and `words.ts` (kinds,
   results, states, parts). A new name is true to the step's line in the system's plan, holds no account, site, person or
   money figure, and is read by a second reader before it is pushed. No code of a step or run stands in a page's text but

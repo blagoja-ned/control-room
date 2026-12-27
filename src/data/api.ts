@@ -1,7 +1,7 @@
 import { parseSnapshot, SnapshotError, type Snapshot } from "./snapshot";
 
-// Where the app reads the latest snapshot. MSW answers it with the recorded fixture (in development and tests);
-// the database takes its place in a later step.
+// Where the app reads the latest snapshot. MSW answers this address with the recorded fixture (development, tests and
+// the demo); a build with a database reads its newest row instead (database.ts, set in main.tsx).
 export const SNAPSHOT_PATH = "/api/snapshot";
 
 /** The server answered, but not with 2xx. */
@@ -11,6 +11,14 @@ export class HttpError extends Error {
     super(`the server answered ${status}`);
     this.name = "HttpError";
     this.status = status;
+  }
+}
+
+/** The source answered, and it holds no snapshot yet: nothing is broken, the system has not sent one. */
+export class NoSnapshotError extends Error {
+  constructor() {
+    super("no snapshot has arrived yet");
+    this.name = "NoSnapshotError";
   }
 }
 
@@ -33,7 +41,7 @@ async function fromServer(signal?: AbortSignal): Promise<unknown> {
 
 let source: SnapshotSource = fromServer;
 
-/** Replaces the server as the source (src/mocks/start.ts, when no service worker can run); null puts it back. */
+/** Replaces the server as the source (the database, or the demo when no service worker can run); null puts it back. */
 export function setSnapshotSource(next: SnapshotSource | null): void {
   source = next ?? fromServer;
 }
