@@ -11,6 +11,7 @@ describe("routes", () => {
     ["/runs/20261207T064023Z", "Run 20261207T064023Z"],
     ["/plan", "Plan"],
     ["/plan/NC1d", "Step NC1d"],
+    ["/projects", "Projects"],
     ["/map", "Map"],
     ["/parts/broker-link", "Part broker-link"],
     ["/parts/BAD_id", "Part"],

@@ -7,6 +7,7 @@ const links = [
   { to: "/runs", label: "Runs" },
   { to: "/plan", label: "Plan" },
   { to: "/map", label: "Map" },
+  { to: "/projects", label: "Projects" },
 ];
 
 /** The navigation link an address belongs to: a detail page counts as its list, a part's page as the map. */

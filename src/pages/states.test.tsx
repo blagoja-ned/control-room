@@ -17,6 +17,7 @@ const SCREENS: [path: string, title: string][] = [
   [`/runs/${recorded.runs[0].run_id}`, `Run ${recorded.runs[0].run_id}`],
   ["/plan", "Plan"],
   [`/plan/${recorded.plan[0].step_id}`, `Step ${recorded.plan[0].step_id}`],
+  ["/projects", "Projects"],
   ["/map", "Map"],
   [`/parts/${recorded.parts[0].id}`, `Part ${recorded.parts[0].id}`],
 ];

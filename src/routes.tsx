@@ -8,6 +8,7 @@ import { NotFound } from "./pages/NotFound";
 import { Overview } from "./pages/Overview";
 import { PartDetail } from "./pages/PartDetail";
 import { Plan } from "./pages/Plan";
+import { Projects } from "./pages/Projects";
 import { Register } from "./pages/Register";
 import { RunDetail } from "./pages/RunDetail";
 import { Runs } from "./pages/Runs";
@@ -32,6 +33,7 @@ export const routes: RouteObject[] = [
               { path: "runs/:runId", element: <RunDetail /> },
               { path: "plan", element: <Plan /> },
               { path: "plan/:stepId", element: <StepDetail /> },
+              { path: "projects", element: <Projects /> },
               { path: "map", element: <PartsMap /> },
               { path: "parts/:partId", element: <PartDetail /> },
             ],
