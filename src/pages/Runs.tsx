@@ -91,7 +91,7 @@ function RunsBody({ snapshot }: { snapshot: Snapshot }) {
       <Controls view={view} onChange={(next) => setParams(writeView(next), { preventScrollReset: true })} />
       {view.result === null || view.result === "no step" ? (
         <p className="muted">
-          "No step recorded" means that the record does not say what the run worked on or how it ended. Some of these runs
+          “No step recorded” means that the record does not say what the run worked on or how it ended. Some of these runs
           worked on the plan all the same, others answered a message from the owner.
         </p>
       ) : null}

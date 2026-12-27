@@ -51,7 +51,7 @@ export function MapBody({ snapshot }: { snapshot: Snapshot }) {
             Placing the parts that changed; the map below is the one drawn before.
           </p>
         ) : (
-          <Loading what="the map's layout" />
+          <Loading what="the map’s layout" />
         ))}
       {placed.status === "failed" && (
         <p role="status" className="state state-stale">

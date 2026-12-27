@@ -58,7 +58,7 @@ function RunBody({ snapshot, runId }: { snapshot: Snapshot; runId: string }) {
         <Link to="/runs">All runs</Link>
       </p>
       <p className="small-print">
-        In the system's own records: run {run.run_id}
+        In the system’s own records: run {run.run_id}
         {run.step_id !== null && `, step ${run.step_id}`}.
       </p>
     </>

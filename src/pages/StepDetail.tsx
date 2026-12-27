@@ -14,7 +14,7 @@ function StepBody({ snapshot, stepId }: { snapshot: Snapshot; stepId: string }) 
   if (node === null) {
     return (
       <Empty>
-        No step with this id is in the plan; a finished step leaves the plan for the system's history.{" "}
+        No step with this id is in the plan; a finished step leaves the plan for the system’s history.{" "}
         <Link to="/plan">See the whole plan</Link>.
       </Empty>
     );
@@ -90,7 +90,7 @@ function StepBody({ snapshot, stepId }: { snapshot: Snapshot; stepId: string }) 
       <p>
         <Link to="/plan">The whole plan</Link>
       </p>
-      <p className="small-print">In the system's own plan: step {stepId}.</p>
+      <p className="small-print">In the system’s own plan: step {stepId}.</p>
     </>
   );
 }

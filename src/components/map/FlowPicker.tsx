@@ -65,7 +65,7 @@ export function FlowPicker({
       )}
       {missing > 0 && (
         <p className="muted">
-          {missing} {missing === 1 ? "flow is" : "flows are"} not offered: a step's arrow is not on this map.
+          {missing} {missing === 1 ? "flow is" : "flows are"} not offered: a step’s arrow is not on this map.
         </p>
       )}
       <p aria-live="polite" data-testid="flow-said">

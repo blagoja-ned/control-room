@@ -76,9 +76,9 @@ function Window({ label, window }: { label: string; window: UsageWindow }) {
       <dt>{label}</dt>
       <dd>
         <meter min={0} max={100} low={90} high={95} optimum={0} value={window.pct} aria-label={`${label} used`} />
-        <span>
-          <strong className="figure">{window.pct}%</strong> used; counts from zero again on{" "}
-          {formatTime(window.resets_at)}
+        <span className="reading">
+          <strong className="figure">{window.pct}%</strong>{" "}
+          <span>used; counts from zero again on {formatTime(window.resets_at)}</span>
         </span>
       </dd>
     </>

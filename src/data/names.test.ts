@@ -12,7 +12,7 @@ describe("the names of steps and topics", () => {
     for (const id of worked) expect(stepName(id), id).not.toBeNull();
     const names = Object.values(STEP_NAMES);
     expect(new Set(names).size).toBe(names.length);
-    for (const n of names) expect(n).toMatch(/^[A-Z][A-Za-z0-9 ,.:;'()&+-]{3,79}$/);
+    for (const n of names) expect(n).toMatch(/^[A-Z][A-Za-z0-9 ,.:;’()&+-]{3,79}$/);
   });
 
   it("names every step of this website's own topic", () => {

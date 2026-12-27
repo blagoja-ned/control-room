@@ -188,7 +188,7 @@ export function LivingCore({
         <ReplayBar replay={replay} total={marks.length} moment={formatTime(now.start)} />
       )}
       <figcaption>
-        In the middle, the system's parts, with a line between two that work together. Around them, one mark for each
+        In the middle, the system’s parts, with a line between two that work together. Around them, one mark for each
         run (one work session of the AI agent): the longer the run, the longer its mark. Replay lights the runs one
         after the other, in the order they happened; the orange mark is the run the slider stands on.
         <ResultKey runs={snapshot.runs} />

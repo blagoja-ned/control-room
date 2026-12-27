@@ -133,7 +133,7 @@ export function Plan() {
   return (
     <Page
       title="Plan"
-      lead="The agent does not choose its work freely: it follows this written plan. The page groups the plan's steps by topic and shows what is done and what still waits."
+      lead="The agent does not choose its work freely: it follows this written plan. The page groups the plan’s steps by topic and shows what is done and what still waits."
     >
       <SnapshotGate>{(snapshot) => <PlanBody snapshot={snapshot} />}</SnapshotGate>
     </Page>

@@ -44,7 +44,7 @@ describe("Map page", () => {
     const { router } = renderAt("/map");
     // the text list shows at once; the canvas once ELK has placed the parts
     const list = await screen.findByRole("list", { name: "The parts in text" });
-    expect(screen.getByRole("status").textContent).toBe("Loading the map's layout…");
+    expect(screen.getByRole("status").textContent).toBe("Loading the map’s layout…");
     const canvas = await screen.findByTestId("map-canvas", {}, { timeout: 10000 });
     expect(screen.queryByText(/could not be made/)).toBeNull();
     for (const p of recorded.parts) expect(within(canvas).getByText(p.name)).toBeTruthy();

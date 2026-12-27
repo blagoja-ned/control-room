@@ -17,7 +17,7 @@ const ends = {
 
 // With a route and, when the layout could not be made, without one.
 it.each([[[{ x: 0, y: 0 }, { x: 0, y: 50 }, { x: 80, y: 50 }, { x: 80, y: 100 }]], [undefined]])(
-  "an arrow's light runs on the arrow's own line",
+  "an arrow’s light runs on the arrow’s own line",
   (route) => {
     const { container } = render(
       <svg>

@@ -23,9 +23,9 @@ export const FLOWS: FlowDef[] = [
     id: "approval",
     name: "An approval request to the owner and the answer back",
     steps: [
-      { from: "runner", to: "owner-channel", says: "A run that needs the owner's decision files a request with the owner channel." },
-      { from: "owner-channel", to: "broker-link", says: "The owner channel passes the request through the broker link to the owner's console." },
-      { from: "runner", to: "broker-link", says: "A later run reads the owner's answer through the broker link." },
+      { from: "runner", to: "owner-channel", says: "A run that needs the owner’s decision files a request with the owner channel." },
+      { from: "owner-channel", to: "broker-link", says: "The owner channel passes the request through the broker link to the owner’s console." },
+      { from: "runner", to: "broker-link", says: "A later run reads the owner’s answer through the broker link." },
     ],
   },
   {
@@ -34,7 +34,7 @@ export const FLOWS: FlowDef[] = [
     steps: [
       { from: "runner", to: "usage-guard", says: "Before a run starts, the scheduler asks the usage guard whether enough of the AI limit is left." },
       { from: "runner", to: "knowledge-store", says: "The run reads its plan step and writes its records to the knowledge store." },
-      { from: "runner", to: "owner-channel", says: "At the end, the run queues a short note for the owner's daily digest." },
+      { from: "runner", to: "owner-channel", says: "At the end, the run queues a short note for the owner’s daily digest." },
     ],
   },
   {

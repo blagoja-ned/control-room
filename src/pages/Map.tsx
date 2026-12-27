@@ -10,7 +10,7 @@ export function PartsMap() {
   return (
     <Page
       title="Map"
-      lead="The programs the system is made of and how they work together. Click a part to read what it does, or follow one job through the system below."
+      lead="The programs the system is made of and how they work together. Choose a part to read what it does, or follow one job through the system below."
     >
       <SnapshotGate>
         {(snapshot) => (

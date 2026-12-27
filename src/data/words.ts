@@ -4,7 +4,7 @@ import type { PartKind, PartState, Run, RunKind, RunResult, Stage, StepStatus } 
 
 export const KIND_LABELS: Record<RunKind, string> = {
   work: "Doing the work",
-  check: "Checking another run's work",
+  check: "Checking another run’s work",
   review: "Reviewing recent work",
   answer: "Answering a question",
 };
@@ -55,13 +55,13 @@ export const STAGE_LABELS: Record<Stage, string> = {
 
 /** What each part is for. The names are the snapshot's own; they stand here too for a page's heading. */
 export const PARTS: Readonly<Record<string, { name: string; about: string }>> = {
-  runner: { name: "Run scheduler", about: "Starts the agent's runs and gives each one its step." },
-  tests: { name: "Test watch", about: "Runs the automated tests when the system's code has changed, and at least once a day." },
-  backups: { name: "Backups", about: "Keeps encrypted copies of the system's files." },
+  runner: { name: "Run scheduler", about: "Starts the agent’s runs and gives each one its step." },
+  tests: { name: "Test watch", about: "Runs the automated tests when the system’s code has changed, and at least once a day." },
+  backups: { name: "Backups", about: "Keeps encrypted copies of the system’s files." },
   "backup-copy": { name: "Off-site backup copy", about: "Sends the newest backup to a second place, off the machine." },
   "owner-channel": { name: "Owner channel", about: "Carries messages, requests and reports between the agent and its owner." },
-  "usage-guard": { name: "Usage guard", about: "Stops new work before the AI subscription's limit is used up." },
-  "broker-link": { name: "Broker link", about: "The connection to the approval service on the owner's own computer." },
+  "usage-guard": { name: "Usage guard", about: "Stops new work before the AI subscription’s limit is used up." },
+  "broker-link": { name: "Broker link", about: "The connection to the approval service on the owner’s own computer." },
   "knowledge-store": { name: "Knowledge store", about: "The plan, notes and records the agent reads and writes." },
 };
 
