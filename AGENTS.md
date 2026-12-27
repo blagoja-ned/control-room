@@ -35,6 +35,9 @@ Vitest and React Testing Library. It shows data; it never sends commands to the 
 - `src/components/` shared components (`Page.tsx`: a page's heading and tab title; `states.tsx`: loading, empty, error,
   stale data and `SnapshotGate`); `components/core/` the Overview's drawing and replay; `components/map/` the map,
   loaded when it is first opened. `src/pages/` one file per page.
+- `src/components/backdrop/` the background of every page: the canvas with one drifting light for each recorded run
+  (`src/data/currents.ts` has its mathematics), its places by page (`scenes.ts`) and the visitor's switch
+  (`useMotion.ts`). `Skyline.tsx` and `PlanMosaic.tsx` are the pictures of the Runs and Plan pages.
 - `src/styles/` the styles: `tokens.css` names every colour and measure (a new text colour goes into its contrast
   test); no colour is written anywhere else but `index.html` and the icon.
 - `src/auth/` the sign-in service's interface and its Supabase side (`client.ts`), the session context

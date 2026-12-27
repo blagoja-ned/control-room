@@ -13,7 +13,8 @@ sign-in with invite-only registration. The live site is a demo: it shows one rea
 - **Overview:** the drawing is made from the snapshot. Rest on a part in the list to light its data flows; press
   *Replay*, or drag the slider, to play the 200 recorded runs; click a mark to open its run.
 - **Map** (the hard part, below): pick a flow and walk it, or Tab into the map and use the arrow keys.
-- **Runs** and **Plan:** the filters live in the address, so a filtered view can be shared and Back undoes a change.
+- **The background:** move the mouse through it; each light is one recorded run. The footer has a button to stop it.
+- **Runs** and **Plan:** rest on a bar of the skyline, then filter: the picture follows. The filters live in the address, so a filtered view can be shared and Back undoes a change.
 - **A run, a step or a part:** *Back* above the heading goes one step back, to the list as it was filtered.
 - **`/register`** looks like a server error on purpose; see *Sign-in*.
 
@@ -38,10 +39,16 @@ The map is built from data, not drawn by hand, and has to stay readable when the
 These files are plain functions with their own tests; the components in `src/components/map/` only show the result.
 
 ## Design
-One drawing carries the look; the rest is calm. Colours have one job each: copper is "you are looking at this", and
-green, amber and red are health only, always next to a word. `src/styles/tokens.css` names every value, and a test
-computes the contrast of the palette. The drawing and the opening animation are SVG and CSS, without an animation
-library; motion is off under `prefers-reduced-motion`. The typeface is Archivo (SIL Open Font License), served by the
+The background is the system's own work: a slow current in which every light is one recorded run, its colour the result
+and its trail the length (`src/data/currents.ts` has the mathematics, `src/components/backdrop/` draws it on a canvas).
+Each page has its own light, its own turn of the current and its own picture of the data: the core on the Overview, a
+skyline of all runs, a mosaic of all plan steps. Text stands on dark panels or keeps the ground's colour round it.
+
+Copper is "you are looking at this" or "in work"; green, amber and red say how something went, and the page always says
+the same in words. `src/styles/tokens.css` names every value, and a test computes the contrast of the text on every
+ground and every pool of light. There is no animation library: SVG, CSS and one canvas that draws at most 30 times a
+second and rests in a hidden tab. A button in the footer stops the background, and under `prefers-reduced-motion` it is
+one still picture. The typeface is Archivo (SIL Open Font License), served by the
 site itself.
 
 ## Sign-in
