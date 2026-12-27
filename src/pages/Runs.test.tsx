@@ -134,6 +134,82 @@ describe("Runs", () => {
   });
 });
 
+describe("The tick box for runs with no step recorded", () => {
+  const withStep = recorded.runs.filter((r) => r.step_id !== null);
+  const without = recorded.runs.length - withStep.length;
+  const box = () => screen.findByRole<HTMLInputElement>("checkbox", { name: "Show runs with no step recorded" });
+  const bars = () => document.querySelectorAll(".skyline-bars a").length;
+
+  it("is ticked at first, and all runs are there", async () => {
+    renderAt("/runs");
+    expect((await box()).checked).toBe(true);
+    expect(bars()).toBe(recorded.runs.length);
+    expect(screen.getByText(`Showing ${ROWS} of ${recorded.runs.length} runs.`)).toBeTruthy();
+  });
+
+  it("takes those runs out of the list, the count and the picture, and brings them back", async () => {
+    expect(without).toBeGreaterThan(0); // the recorded snapshot has both kinds
+    const { router } = renderAt("/runs?rows=200");
+    fireEvent.click(await box());
+    expect(router.state.location.search).toBe("?nostep=hide");
+    expect((await box()).checked).toBe(false);
+    expect(
+      screen.getByText(`Showing ${ROWS} of ${withStep.length} runs. Hidden: ${without} with no step recorded.`),
+    ).toBeTruthy();
+    expect(bars()).toBe(withStep.length);
+    expect(document.querySelector('.skyline-bars [data-lit="false"]')).toBeNull();
+    expect(screen.queryByText(/means that the record does not say/)).toBeNull();
+    await act(() => router.navigate("/runs?nostep=hide&rows=200"));
+    expect(new Set(await shownRunIds())).toEqual(new Set(withStep.map((r) => r.run_id)));
+
+    fireEvent.click(await box());
+    expect(router.state.location.search).toBe("");
+    expect(bars()).toBe(recorded.runs.length);
+  });
+
+  it("is reached with Tab and keeps the focus when it changes", async () => {
+    renderAt("/runs");
+    const tick = await box();
+    expect(tick.type).toBe("checkbox"); // a native one: the browser itself gives it the space bar
+    expect(tick.tabIndex).toBe(0);
+    tick.focus();
+    fireEvent.click(tick); // what the browser sends for the space bar
+    expect((await box()).checked).toBe(false);
+    expect(document.activeElement).toBe(await box());
+  });
+
+  it("works together with the other filters, and is cleared with them", async () => {
+    const { router } = renderAt("/runs?nostep=hide");
+    await box();
+    fireEvent.change(screen.getByRole("combobox", { name: "Kind of run" }), { target: { value: "check" } });
+    expect(router.state.location.search).toBe("?kind=check&nostep=hide");
+    const checks = withStep.filter((r) => r.kind === "check").length;
+    expect(checks).toBeGreaterThan(0);
+    expect(await shownRunIds()).toHaveLength(Math.min(checks, ROWS));
+    expect(document.querySelectorAll('.skyline-bars [data-lit="true"]')).toHaveLength(checks);
+    fireEvent.click(screen.getByRole("link", { name: "Clear filters and sort" }));
+    expect((await box()).checked).toBe(true);
+  });
+
+  it("says so when only hidden runs would match, and when nothing matches at all", async () => {
+    const { router } = renderAt("/runs?result=no+step&nostep=hide");
+    expect(await screen.findByText(/no step recorded, and those are hidden/)).toBeTruthy();
+    expect(screen.queryByRole("table")).toBeNull();
+    await act(() => router.navigate("/runs?kind=answer&nostep=hide"));
+    expect(await screen.findByText("No run matches these filters.")).toBeTruthy();
+  });
+
+  it("stays on the page when every run is hidden", async () => {
+    const runs = recorded.runs.filter((r) => r.step_id === null);
+    server.use(http.get(SNAPSHOT_PATH, () => HttpResponse.json({ ...recorded, runs })));
+    renderAt("/runs?nostep=hide");
+    expect(await screen.findByText(/no step recorded, and those are hidden/)).toBeTruthy();
+    expect(document.querySelector(".skyline")).toBeNull();
+    fireEvent.click(await box());
+    expect((await shownRunIds()).length).toBeGreaterThan(0);
+  });
+});
+
 describe("Run detail", () => {
   it("shows one run's fields", async () => {
     const r = recorded.runs.find((x) => x.step_id !== null && planIds.has(x.step_id)) as Run;

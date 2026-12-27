@@ -46,6 +46,7 @@ export const STEP_NAMES: Readonly<Record<string, string>> = {
   NC1w4a: "Design guides checked before use",
   NC1w4b: "Polishing this website with the design guides",
   NC1w5: "This website in plain words",
+  NC1w6: "A tick box on the page of runs",
   NC1r: "The final version of this website",
   NC1t: "How the owner’s own changes join this website’s code",
   NC1u: "A tool that takes in the owner’s own changes",

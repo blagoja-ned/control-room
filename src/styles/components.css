@@ -107,6 +107,24 @@
 .controls select {
   color: var(--text);
 }
+/* The tick box: its words beside it, as high as the lists it stands next to */
+.controls .tick {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  color: var(--text);
+  cursor: pointer;
+}
+.controls .tick input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--copper);
+  cursor: pointer;
+}
 .controls > a {
   padding: 0.6rem 0;
 }

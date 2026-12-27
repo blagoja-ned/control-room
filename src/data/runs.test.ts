@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyView, DEFAULT_VIEW, readView, ROWS, writeView, type RunsView } from "./runs";
+import { applyView, countedRuns, DEFAULT_VIEW, readView, ROWS, writeView, type RunsView } from "./runs";
 import type { Run } from "./snapshot";
 
 function run(id: string, over: Partial<Run> = {}): Run {
@@ -41,6 +41,11 @@ describe("the runs view", () => {
     expect(applyView(runs, { ...DEFAULT_VIEW, kind: "answer" })).toEqual([]);
   });
 
+  it("counts every run, or only those with a recorded step", () => {
+    expect(countedRuns(runs, true)).toBe(runs);
+    expect(ids(countedRuns(runs, false))).toEqual(["080000", "090000", "100000", "060000"]);
+  });
+
   it("leaves the snapshot's own list as it was", () => {
     const before = ids(runs);
     applyView(runs, { ...DEFAULT_VIEW, sort: "duration", dir: "asc" });
@@ -51,7 +56,7 @@ describe("the runs view", () => {
 describe("the view in the URL", () => {
   it("reads the parameters it knows", () => {
     const view = readView(new URLSearchParams("kind=check&result=no+step&sort=duration&dir=asc"));
-    expect(view).toEqual<RunsView>({ kind: "check", result: "no step", sort: "duration", dir: "asc", rows: ROWS });
+    expect(view).toEqual<RunsView>({ kind: "check", result: "no step", noStep: true, sort: "duration", dir: "asc", rows: ROWS });
   });
 
   it("reads the rows as whole pages, and nonsense as one page", () => {
@@ -64,10 +69,15 @@ describe("the view in the URL", () => {
     expect(readView(new URLSearchParams("kind=Work&result=<b>&sort=name&dir=up&x=1"))).toEqual(DEFAULT_VIEW);
   });
 
+  it("reads the tick box as off only from its own word", () => {
+    expect(readView(new URLSearchParams("nostep=hide")).noStep).toBe(false);
+    for (const v of ["", "nostep=", "nostep=0", "nostep=Hide"]) expect(readView(new URLSearchParams(v)).noStep).toBe(true);
+  });
+
   it("writes only what differs from the default, and reads back what it wrote", () => {
     expect(writeView(DEFAULT_VIEW).toString()).toBe("");
-    const view: RunsView = { kind: "review", result: "no step", sort: "duration", dir: "asc", rows: 150 };
-    expect(writeView(view).toString()).toBe("kind=review&result=no+step&sort=duration&dir=asc&rows=150");
+    const view: RunsView = { kind: "review", result: "no step", noStep: false, sort: "duration", dir: "asc", rows: 150 };
+    expect(writeView(view).toString()).toBe("kind=review&result=no+step&nostep=hide&sort=duration&dir=asc&rows=150");
     expect(readView(writeView(view))).toEqual(view);
   });
 });

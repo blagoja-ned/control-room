@@ -20,6 +20,7 @@ against a stubbed network only: no database is set up yet, and the system does n
 - **Map** (the hard part, below): pick a flow and walk it, or Tab into the map and use the arrow keys.
 - **The background:** move the mouse through it; each light is one recorded run. The footer has a button to stop it.
 - **Runs** and **Plan:** rest on a bar of the skyline, then filter: the picture follows. The filters live in the address, so a filtered view can be shared and Back undoes a change.
+  On Runs, untick the box to leave out the runs with no step recorded: list, count and picture go without them.
 - **Plan:** the steps are grouped by topic; unfold *This website* to see how this project was built, step by step.
 - **A run, a step or a part:** *Back* above the heading goes one step back, to the list as it was filtered.
 - **`/register`** looks like a server error on purpose; see *Sign-in*.

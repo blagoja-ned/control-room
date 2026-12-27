@@ -13,6 +13,7 @@ export type SortDir = (typeof SORT_DIRS)[number];
 export interface RunsView {
   kind: RunKind | null; // null: every kind
   result: RunResult | null; // null: every result
+  noStep: boolean; // whether the runs without a recorded step are on the page at all
   sort: SortKey;
   dir: SortDir;
   rows: number; // how many rows of the list are drawn at most; a multiple of ROWS
@@ -22,7 +23,7 @@ export interface RunsView {
 export const ROWS = 50;
 
 /** The view with no parameters: every run, newest first. */
-export const DEFAULT_VIEW: RunsView = { kind: null, result: null, sort: "start", dir: "desc", rows: ROWS };
+export const DEFAULT_VIEW: RunsView = { kind: null, result: null, noStep: true, sort: "start", dir: "desc", rows: ROWS };
 
 function pick<T extends string>(value: string | null, allowed: readonly T[]): T | null {
   return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : null;
@@ -38,6 +39,7 @@ export function readView(params: URLSearchParams): RunsView {
   return {
     kind: pick(params.get("kind"), RUN_KINDS),
     result: pick(params.get("result"), RUN_RESULTS),
+    noStep: params.get("nostep") !== "hide",
     sort: pick(params.get("sort"), SORT_KEYS) ?? DEFAULT_VIEW.sort,
     dir: pick(params.get("dir"), SORT_DIRS) ?? DEFAULT_VIEW.dir,
     rows: readRows(params.get("rows")),
@@ -49,6 +51,7 @@ export function writeView(view: RunsView): URLSearchParams {
   const params = new URLSearchParams();
   if (view.kind !== null) params.set("kind", view.kind);
   if (view.result !== null) params.set("result", view.result);
+  if (!view.noStep) params.set("nostep", "hide");
   if (view.sort !== DEFAULT_VIEW.sort) params.set("sort", view.sort);
   if (view.dir !== DEFAULT_VIEW.dir) params.set("dir", view.dir);
   if (view.rows !== DEFAULT_VIEW.rows) params.set("rows", String(view.rows));
@@ -63,7 +66,12 @@ function compare(a: Run, b: Run, sort: SortKey): number {
   return a.start.localeCompare(b.start); // the same fixed UTC form everywhere, so text order is time order
 }
 
-/** The runs the view shows, in its order. Ties keep a fixed order (by run id, in the same direction). */
+/** The runs the page counts and draws: all of them, or only those with a recorded step. */
+export function countedRuns(runs: Run[], noStep: boolean): Run[] {
+  return noStep ? runs : runs.filter((r) => r.step_id !== null);
+}
+
+/** The runs the view's kind and result leave, in its order; `runs` are the counted ones. Ties keep a fixed order (by run id, in the same direction). */
 export function applyView(runs: readonly Run[], view: RunsView): Run[] {
   const sign = view.dir === "asc" ? 1 : -1;
   return runs

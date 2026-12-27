@@ -1,4 +1,4 @@
-import type { ChangeEvent, CSSProperties } from "react";
+import { useMemo, type ChangeEvent, type CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Page } from "../components/Page";
 import { Result } from "../components/Result";
@@ -7,7 +7,7 @@ import { Skyline } from "../components/Skyline";
 import { SubjectLink } from "../components/SubjectLink";
 import { formatDuration, formatMoment } from "../data/format";
 import { runWork } from "../data/names";
-import { applyView, DEFAULT_VIEW, readView, ROWS, writeView, type RunsView } from "../data/runs";
+import { applyView, countedRuns, DEFAULT_VIEW, readView, ROWS, writeView, type RunsView } from "../data/runs";
 import { planStepOf, RUN_KINDS, RUN_RESULTS, type Snapshot } from "../data/snapshot";
 import { KIND_LABELS, RESULT_LABELS } from "../data/words";
 
@@ -18,7 +18,9 @@ const DIR_LABELS = {
 } as const;
 
 function sameView(a: RunsView, b: RunsView): boolean {
-  return a.kind === b.kind && a.result === b.result && a.sort === b.sort && a.dir === b.dir;
+  return (
+    a.kind === b.kind && a.result === b.result && a.noStep === b.noStep && a.sort === b.sort && a.dir === b.dir
+  );
 }
 
 function Controls({ view, onChange }: { view: RunsView; onChange: (next: RunsView) => void }) {
@@ -71,6 +73,14 @@ function Controls({ view, onChange }: { view: RunsView; onChange: (next: RunsVie
           ))}
         </select>
       </label>
+      <label className="tick">
+        <input
+          type="checkbox"
+          checked={view.noStep}
+          onChange={(event) => onChange({ ...view, rows: ROWS, noStep: event.target.checked })}
+        />
+        Show runs with no step recorded
+      </label>
       {!sameView(view, DEFAULT_VIEW) && <Link to="/runs">Clear filters and sort</Link>}
     </form>
   );
@@ -79,17 +89,22 @@ function Controls({ view, onChange }: { view: RunsView; onChange: (next: RunsVie
 function RunsBody({ snapshot }: { snapshot: Snapshot }) {
   const [params, setParams] = useSearchParams();
   const view = readView(params);
-  const total = snapshot.runs.length;
-  if (total === 0) return <Empty>No runs in this snapshot.</Empty>;
-  const shown = applyView(snapshot.runs, view);
+  // The same list between two drawings, so the memoized skyline is not drawn again when only the rows grow.
+  const counted = useMemo(() => countedRuns(snapshot.runs, view.noStep), [snapshot.runs, view.noStep]);
+  const total = counted.length;
+  const hidden = snapshot.runs.length - total;
+  if (snapshot.runs.length === 0) return <Empty>No runs in this snapshot.</Empty>;
+  const shown = applyView(counted, view);
   const drawn = shown.slice(0, view.rows);
   const more = drawn.length < shown.length;
-  const longest = Math.max(1, ...snapshot.runs.map((r) => r.duration_s ?? 0));
+  const longest = Math.max(1, ...counted.map((r) => r.duration_s ?? 0));
   return (
     <>
-      <Skyline runs={snapshot.runs} lit={shown.length === total ? undefined : new Set(shown.map((r) => r.run_id))} />
+      {total > 0 && (
+        <Skyline runs={counted} lit={shown.length === total ? undefined : new Set(shown.map((r) => r.run_id))} />
+      )}
       <Controls view={view} onChange={(next) => setParams(writeView(next), { preventScrollReset: true })} />
-      {view.result === null || view.result === "no step" ? (
+      {view.noStep && (view.result === null || view.result === "no step") ? (
         <p className="muted">
           “No step recorded” means that the record does not say what the run worked on or how it ended. Some of these runs
           worked on the plan all the same, others answered a message from the owner.
@@ -99,9 +114,14 @@ function RunsBody({ snapshot }: { snapshot: Snapshot }) {
         {shown.length === total
           ? `Showing ${drawn.length} of ${total} runs.`
           : `Showing ${drawn.length} of ${shown.length} matching runs, out of ${total}.`}
+        {hidden > 0 && ` Hidden: ${hidden} with no step recorded.`}
       </p>
       {shown.length === 0 ? (
-        <Empty>No run matches these filters.</Empty>
+        <Empty>
+          {applyView(snapshot.runs, view).length > 0
+            ? "The runs left here have no step recorded, and those are hidden. Tick the box above to show them."
+            : "No run matches these filters."}
+        </Empty>
       ) : (
         <table>
           <caption className="visually-hidden">
