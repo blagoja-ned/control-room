@@ -43,7 +43,7 @@ function RunBody({ snapshot, runId }: { snapshot: Snapshot; runId: string }) {
         <dd>{formatDuration(run.duration_s)}</dd>
         <dt>Result</dt>
         <dd>
-          <Result result={run.result} />
+          <Result run={run} />
         </dd>
       </dl>
       <p>

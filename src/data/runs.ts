@@ -15,13 +15,22 @@ export interface RunsView {
   result: RunResult | null; // null: every result
   sort: SortKey;
   dir: SortDir;
+  rows: number; // how many rows of the list are drawn at most; a multiple of ROWS
 }
 
+/** The list grows by this many rows at a time: two hundred at once make a page of forty phone screens. */
+export const ROWS = 50;
+
 /** The view with no parameters: every run, newest first. */
-export const DEFAULT_VIEW: RunsView = { kind: null, result: null, sort: "start", dir: "desc" };
+export const DEFAULT_VIEW: RunsView = { kind: null, result: null, sort: "start", dir: "desc", rows: ROWS };
 
 function pick<T extends string>(value: string | null, allowed: readonly T[]): T | null {
   return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : null;
+}
+
+function readRows(value: string | null): number {
+  const n = value !== null && /^\d{1,5}$/.test(value) ? Number(value) : ROWS;
+  return Math.max(1, Math.ceil(n / ROWS)) * ROWS;
 }
 
 /** Reads the view from the search parameters; a missing or unknown value takes the default. */
@@ -31,6 +40,7 @@ export function readView(params: URLSearchParams): RunsView {
     result: pick(params.get("result"), RUN_RESULTS),
     sort: pick(params.get("sort"), SORT_KEYS) ?? DEFAULT_VIEW.sort,
     dir: pick(params.get("dir"), SORT_DIRS) ?? DEFAULT_VIEW.dir,
+    rows: readRows(params.get("rows")),
   };
 }
 
@@ -41,6 +51,7 @@ export function writeView(view: RunsView): URLSearchParams {
   if (view.result !== null) params.set("result", view.result);
   if (view.sort !== DEFAULT_VIEW.sort) params.set("sort", view.sort);
   if (view.dir !== DEFAULT_VIEW.dir) params.set("dir", view.dir);
+  if (view.rows !== DEFAULT_VIEW.rows) params.set("rows", String(view.rows));
   return params;
 }
 

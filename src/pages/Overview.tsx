@@ -108,7 +108,7 @@ function LatestRuns({ runs }: { runs: Run[] }) {
             <td data-label="Kind">{r.kind}</td>
             <td data-label="Step">{r.step_id ?? "none"}</td>
             <td data-label="Result">
-              <Result result={r.result} />
+              <Result run={r} />
             </td>
             <td data-label="Length">{formatDuration(r.duration_s)}</td>
           </tr>
@@ -139,7 +139,7 @@ function PlanCounts({ plan }: { plan: PlanStep[] }) {
   );
 }
 
-export function OverviewBody({ snapshot }: { snapshot: Snapshot }) {
+function OverviewBody({ snapshot }: { snapshot: Snapshot }) {
   const graph = useMemo(() => buildGraph(snapshot), [snapshot]);
   const [active, setActive] = useState<string | null>(null);
   return (

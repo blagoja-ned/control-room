@@ -83,6 +83,9 @@
 .result[data-result="stopped"] {
   --state: var(--warning);
 }
+.result[data-result="running"] {
+  --state: var(--copper);
+}
 .result[data-result="no step"] {
   --state: var(--control);
 }

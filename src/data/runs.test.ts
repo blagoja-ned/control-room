@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyView, DEFAULT_VIEW, readView, writeView, type RunsView } from "./runs";
+import { applyView, DEFAULT_VIEW, readView, ROWS, writeView, type RunsView } from "./runs";
 import type { Run } from "./snapshot";
 
 function run(id: string, over: Partial<Run> = {}): Run {
@@ -51,7 +51,12 @@ describe("the runs view", () => {
 describe("the view in the URL", () => {
   it("reads the parameters it knows", () => {
     const view = readView(new URLSearchParams("kind=check&result=no+step&sort=duration&dir=asc"));
-    expect(view).toEqual<RunsView>({ kind: "check", result: "no step", sort: "duration", dir: "asc" });
+    expect(view).toEqual<RunsView>({ kind: "check", result: "no step", sort: "duration", dir: "asc", rows: ROWS });
+  });
+
+  it("reads the rows as whole pages, and nonsense as one page", () => {
+    const rows = ["100", "101", "0", "-5", "1e9", "ten", ""].map((v) => readView(new URLSearchParams({ rows: v })).rows);
+    expect(rows).toEqual([100, 150, 50, 50, 50, 50, 50]);
   });
 
   it("reads a missing or unknown value as the default", () => {
@@ -61,8 +66,8 @@ describe("the view in the URL", () => {
 
   it("writes only what differs from the default, and reads back what it wrote", () => {
     expect(writeView(DEFAULT_VIEW).toString()).toBe("");
-    const view: RunsView = { kind: "review", result: "no step", sort: "duration", dir: "asc" };
-    expect(writeView(view).toString()).toBe("kind=review&result=no+step&sort=duration&dir=asc");
+    const view: RunsView = { kind: "review", result: "no step", sort: "duration", dir: "asc", rows: 150 };
+    expect(writeView(view).toString()).toBe("kind=review&result=no+step&sort=duration&dir=asc&rows=150");
     expect(readView(writeView(view))).toEqual(view);
   });
 });

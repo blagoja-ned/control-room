@@ -3,6 +3,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SNAPSHOT_PATH } from "../data/api";
 import { formatDuration } from "../data/format";
+import { ROWS } from "../data/runs";
 import recorded from "../mocks/snapshot.json";
 import { server } from "../test/server";
 import { renderAt } from "../test/render";
@@ -27,16 +28,22 @@ async function shownRunIds(): Promise<string[]> {
 const planIds = new Set(recorded.plan.map((s) => s.step_id));
 
 describe("Runs", () => {
-  it("lists every run of the snapshot, newest first, by default", async () => {
+  it("lists the newest runs first by default, a page of them at a time, and all of them in the end", async () => {
     renderAt("/runs");
     const newest = [...recorded.runs].sort((a, b) => b.start.localeCompare(a.start)).map((r) => r.run_id);
-    expect(await shownRunIds()).toEqual(newest);
-    expect(screen.getByText(`Showing ${recorded.runs.length} of ${recorded.runs.length} runs.`)).toBeTruthy();
+    const total = newest.length;
+    expect(await shownRunIds()).toEqual(newest.slice(0, ROWS));
+    expect(screen.getByText(`Showing ${ROWS} of ${total} runs.`)).toBeTruthy();
+    for (let rows = 2 * ROWS; rows < total + ROWS; rows += ROWS) {
+      fireEvent.click(screen.getByRole("button", { name: /^Show \d+ more$/ }));
+      expect(await shownRunIds()).toEqual(newest.slice(0, rows));
+    }
+    expect(screen.getByRole("button", { name: "All of them are shown" }).getAttribute("aria-disabled")).toBe("true");
     expect(screen.queryByRole("link", { name: "Clear filters and sort" })).toBeNull();
   });
 
   it("reads the filter and the sort from the address", async () => {
-    renderAt("/runs?kind=check&sort=duration&dir=asc");
+    renderAt("/runs?kind=check&sort=duration&dir=asc&rows=200");
     const checks = recorded.runs.filter((r) => r.kind === "check");
     const ids = await shownRunIds();
     expect(ids).toHaveLength(checks.length);
@@ -53,11 +60,11 @@ describe("Runs", () => {
     expect(router.state.location.search).toBe("?result=no+step");
     const noStep = recorded.runs.filter((r) => r.result === "no step").length;
     expect(await shownRunIds()).toHaveLength(noStep);
-    expect(screen.getByText(`Showing ${noStep} of ${recorded.runs.length} runs.`)).toBeTruthy();
+    expect(screen.getByText(`Showing ${noStep} of ${noStep} matching runs, out of ${recorded.runs.length}.`)).toBeTruthy();
 
     fireEvent.click(screen.getByRole("link", { name: "Clear filters and sort" }));
     expect(router.state.location.search).toBe("");
-    expect(await shownRunIds()).toHaveLength(recorded.runs.length);
+    expect(await shownRunIds()).toHaveLength(ROWS);
   });
 
   it("goes back to the earlier filter with the browser's back button", async () => {
@@ -72,7 +79,7 @@ describe("Runs", () => {
 
   it("ignores an unknown value in the address and shows the default list", async () => {
     renderAt("/runs?kind=nonsense&sort=name");
-    expect(await shownRunIds()).toHaveLength(recorded.runs.length);
+    expect(await shownRunIds()).toHaveLength(ROWS);
   });
 
   it("says so when no run matches the filters", async () => {
@@ -89,8 +96,26 @@ describe("Runs", () => {
     expect(await screen.findByText("No runs in this snapshot.")).toBeTruthy();
   });
 
-  it("links a run's step only while it is still in the plan", async () => {
+  it("goes back to the first page when a filter changes", async () => {
+    const { router } = renderAt("/runs?rows=150");
+    expect(await shownRunIds()).toHaveLength(150);
+    fireEvent.change(screen.getByRole("combobox", { name: "Kind" }), { target: { value: "work" } });
+    expect(router.state.location.search).toBe("?kind=work");
+    expect(await shownRunIds()).toHaveLength(ROWS);
+  });
+
+  it("calls a run that has not ended running, whatever its result says", async () => {
+    const [first] = recorded.runs;
+    server.use(
+      http.get(SNAPSHOT_PATH, () => HttpResponse.json({ ...recorded, runs: [{ ...first, end: null, duration_s: null }] })),
+    );
     renderAt("/runs");
+    const row = within(await screen.findByRole("table")).getAllByRole("row")[1];
+    expect(row.querySelector(".result")!.textContent).toBe("running");
+  });
+
+  it("links a run's step only while it is still in the plan", async () => {
+    renderAt("/runs?rows=200");
     const table = await screen.findByRole("table");
     const inPlan = recorded.runs.find((r) => r.step_id !== null && planIds.has(r.step_id));
     const gone = recorded.runs.find((r) => r.step_id !== null && !planIds.has(r.step_id));
