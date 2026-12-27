@@ -26,7 +26,7 @@ export function describeError(error: unknown): string {
   return "The server could not be reached.";
 }
 
-export function ErrorState({ error, onRetry }: { error: unknown; onRetry: () => void }) {
+function ErrorState({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   return (
     <div role="alert" className="state state-error">
       <p>
@@ -39,7 +39,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry: () => 
   );
 }
 
-export function StaleNotice({ asOf, refreshFailed }: { asOf: string; refreshFailed: boolean }) {
+function StaleNotice({ asOf, refreshFailed }: { asOf: string; refreshFailed: boolean }) {
   return (
     <p role="status" className="state state-stale">
       {refreshFailed ? "The latest refresh failed. " : ""}

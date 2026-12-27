@@ -6,7 +6,7 @@ import recorded from "../mocks/snapshot.json";
 import { server } from "../test/server";
 import { renderAt } from "../test/render";
 
-// Plan NC1p3 on the page: a second snapshot arrives while the map is open. The canvas stays (the reader's zoom and
+// A second snapshot arrives while the map is open. The canvas stays (the reader's zoom and
 // pan with it), and every part whose flows are the same stays where it was drawn.
 
 beforeEach(() => {

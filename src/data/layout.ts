@@ -1,12 +1,12 @@
 import type { ElkNode } from "elkjs/lib/elk-api";
-import { NODE_HEIGHT, NODE_WIDTH, type MapNode, type PartGraph } from "./graph";
+import { NODE_HEIGHT, NODE_WIDTH, type MapEdge, type MapNode, type PartGraph } from "./graph";
 
-// The architecture map, part 2 (plan NC1p2, proposal section 4): the automatic layout with ELK's layered algorithm.
-// The graph stays as `buildGraph` made it (nodes, edges, layers, the count of flows left off); only each node's
-// x and y are replaced by ELK's. ELK (elkjs, about 1.6 MB) is loaded on first use, so it is a chunk of its own and
+// The architecture map's automatic layout with ELK's layered algorithm.
+// The graph stays as `buildGraph` made it (nodes, edges, layers, the count of flows left off); each node's x
+// and y are replaced by ELK's, and each edge gets the route ELK found for it round the other parts. ELK (elkjs, about 1.6 MB) is loaded on first use, so it is a chunk of its own and
 // the other pages never fetch it.
 
-/** ELK's options: flows point down, the same gaps as part 1's grid, and the snapshot's order kept where it can be. */
+/** ELK's options: flows point down, the same gaps as the simple grid of graph.ts, and the snapshot's order kept where it can be. */
 export const LAYOUT_OPTIONS: Record<string, string> = {
   "elk.algorithm": "layered",
   "elk.direction": "DOWN",
@@ -53,7 +53,7 @@ export function toElk(graph: PartGraph): ElkNode {
 
 /**
  * The graph with ELK's positions. It rejects with a LayoutError when ELK's answer leaves a node out or gives a
- * position that is not a finite number, so the page never draws half a layout; the page then keeps part 1's grid.
+ * position that is not a finite number, so the page never draws half a layout; the page then keeps the simple grid.
  */
 export async function layoutGraph(graph: PartGraph, elk?: Layouter): Promise<PartGraph> {
   if (graph.nodes.length === 0) return graph;
@@ -67,5 +67,10 @@ export async function layoutGraph(graph: PartGraph, elk?: Layouter): Promise<Par
       throw new LayoutError(`the layout gave no position for the part ${n.id}`);
     return { ...n, x: Math.round(x), y: Math.round(y) };
   });
-  return { ...graph, nodes };
+  const sections = new Map((result.edges ?? []).map((e) => [e.id, e.sections?.[0]]));
+  const edges = graph.edges.map((e): MapEdge => {
+    const s = sections.get(e.id);
+    return s ? { ...e, route: [s.startPoint, ...(s.bendPoints ?? []), s.endPoint] } : e;
+  });
+  return { ...graph, nodes, edges };
 }

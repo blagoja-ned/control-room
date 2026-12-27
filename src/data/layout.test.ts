@@ -49,14 +49,16 @@ describe("the automatic layout of the recorded snapshot", () => {
     expect(overlaps(laidOut)).toEqual([]);
   });
 
-  it("is ELK's own placing, not part 1's grid", async () => {
+  it("is ELK's own placing, not the simple grid", async () => {
     const laidOut = await layoutGraph(graph);
     expect(positions(laidOut)).not.toEqual(positions(graph));
   });
 
   it("keeps the graph: the parts' data and layers, the flows and the count left off", async () => {
     const laidOut = await layoutGraph(graph);
-    expect(laidOut.edges).toEqual(graph.edges);
+    // the same flows, each now with a route
+    expect(laidOut.edges.map(({ route, ...e }) => e)).toEqual(graph.edges);
+    expect(laidOut.edges.every((e) => e.route !== undefined)).toBe(true);
     expect(laidOut.skipped).toBe(graph.skipped);
     expect(laidOut.nodes.map(({ x: _x, y: _y, ...rest }) => rest)).toEqual(
       graph.nodes.map(({ x: _x, y: _y, ...rest }) => rest),

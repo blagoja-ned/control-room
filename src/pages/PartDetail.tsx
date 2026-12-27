@@ -38,13 +38,13 @@ function PartBody({ snapshot, partId }: { snapshot: Snapshot; partId: string }) 
         <dd data-state={part.state}>
           <span className="health">{part.state}</span>
         </dd>
-        <dt>Read</dt>
-        <dd>{part.read_at === null ? "not read in this snapshot" : formatTime(part.read_at)}</dd>
+        <dt>Last checked</dt>
+        <dd>{part.read_at === null ? "not checked in this snapshot" : formatTime(part.read_at)}</dd>
       </dl>
-      <h2>Sends data to</h2>
-      <PartLinks parts={sendsTo} none="It sends data to no other part." />
-      <h2>Gets data from</h2>
-      <PartLinks parts={getsFrom} none="It gets data from no other part." />
+      <h2>Uses</h2>
+      <PartLinks parts={sendsTo} none="It uses no other part." />
+      <h2>Used by</h2>
+      <PartLinks parts={getsFrom} none="No other part uses it." />
       <p>
         <Link to="/map">The whole map</Link>
       </p>

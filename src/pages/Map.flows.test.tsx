@@ -7,7 +7,7 @@ import { FLOWS, flowMarks, flowsOnMap } from "../data/flows";
 import { parseSnapshot } from "../data/snapshot";
 import { toFlow } from "../components/map/toFlow";
 
-// Plan NC1p5 on the page: pick a flow, walk it with Previous and Next; the map marks its arrows and parts, the
+// Pick a flow, walk it with Previous and Next; the map marks its arrows and parts, the
 // address keeps the step, the live region says it. jsdom draws no arrows (React Flow measures the parts' handles
 // first, and jsdom has no layout), so the arrows' marks are checked on React Flow's input, the parts' in the page.
 
@@ -76,7 +76,8 @@ describe("flows on the Map page", () => {
     expect(screen.getByTestId("flow-said").textContent).toBe(
       "Step 1 of 3, Run scheduler to Owner channel: " + FLOWS[0].steps[0].says,
     );
-    expect((screen.getByRole("button", { name: "Previous step" }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByRole("button", { name: "Previous step" }).getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Previous step" })); // does nothing
 
     fireEvent.click(screen.getByRole("button", { name: "Next step" }));
     await waitFor(() => expect(router.state.location.search).toBe("?flow=approval&step=2"));
@@ -87,7 +88,8 @@ describe("flows on the Map page", () => {
     await waitFor(() => expect(router.state.location.search).toBe("?flow=approval&step=3"));
     expect(marked(canvas, nodes, "flow-current")).toEqual(["broker-link", "runner"]);
     expect(marked(canvas, nodes, "flow-done")).toEqual(["owner-channel"]);
-    expect((screen.getByRole("button", { name: "Next step" }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByRole("button", { name: "Next step" }).getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Next step" })); // does nothing
     const steps = screen.getByRole("list", { name: /^Steps of the flow/ });
     const items = within(steps).getAllByRole("listitem");
     expect(items.map((li) => li.getAttribute("aria-current"))).toEqual([null, null, "step"]);

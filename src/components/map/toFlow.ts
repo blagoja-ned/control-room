@@ -1,8 +1,9 @@
-import { MarkerType, type Edge } from "@xyflow/react";
+import { MarkerType } from "@xyflow/react";
 import type { FlowMarks } from "../../data/flows";
 import { NODE_HEIGHT, NODE_WIDTH, type PartGraph } from "../../data/graph";
 import { partNodeLabel } from "../../data/mapKeys";
 import type { PartFlowNode } from "./PartNode";
+import type { RoutedFlowEdge } from "./RoutedEdge";
 
 // An arrow's head takes the colour of its line (map.css). It is drawn apart from the line, so it needs its own.
 const HEAD_COLOURS = { current: "var(--copper)", done: "var(--text)", other: "var(--control)" } as const;
@@ -18,7 +19,7 @@ export function toFlow(
   active?: string,
   helpId?: string,
   marks?: FlowMarks,
-): { nodes: PartFlowNode[]; edges: Edge[] } {
+): { nodes: PartFlowNode[]; edges: RoutedFlowEdge[] } {
   const names = new Map(graph.nodes.map((n) => [n.id, n.name]));
   const nodes = graph.nodes.map(
     (n): PartFlowNode => ({
@@ -39,8 +40,10 @@ export function toFlow(
     }),
   );
   const edges = graph.edges.map(
-    (e): Edge => ({
+    (e): RoutedFlowEdge => ({
       id: e.id,
+      type: "routed",
+      data: { route: e.route },
       source: e.source,
       target: e.target,
       markerEnd: {

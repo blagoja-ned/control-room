@@ -2,7 +2,7 @@
 // windows as two arcs inside it, and the recorded runs as marks around it. Pure functions in the drawing's own
 // units (a square of CORE.size); the drawing itself is src/components/core/.
 
-import type { PartGraph } from "./graph";
+import type { PartGraph, Point } from "./graph";
 import type { Run } from "./snapshot";
 
 export const CORE = {
@@ -19,11 +19,6 @@ export const CORE = {
 
 /** The part of the circle left open at the top, between the newest and the oldest run. */
 const RUN_GAP = 10;
-
-export interface Point {
-  x: number;
-  y: number;
-}
 
 /** A point `radius` from the centre, `angle` degrees clockwise from the top. */
 export function polar(radius: number, angle: number): Point {

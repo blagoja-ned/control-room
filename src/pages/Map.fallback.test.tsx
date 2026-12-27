@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import recorded from "../mocks/snapshot.json";
 import { renderAt } from "../test/render";
 
-// Plan NC1p2: when ELK fails, the map still draws every part, on part 1's grid, and says so.
+// When ELK fails, the map still draws every part, on the simple grid, and says so.
 // ELK is replaced for this file only (vitest keeps each test file's modules apart).
 
 vi.mock("elkjs/lib/elk.bundled.js", () => ({

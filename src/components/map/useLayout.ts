@@ -7,8 +7,7 @@ type Placed = { status: "pending" } | { status: "done" | "failed"; graph: PartGr
 type Made = { from: PartGraph; placed: Placed };
 
 /**
- * The graph with ELK's positions once they are made; on a failure, the graph with part 1's grid. Part 3 (plan
- * NC1p3): the places of the last map ELK made are kept for every part whose flows did not change. A new snapshot
+ * The graph with ELK's positions once they are made; on a failure, the graph on its simple grid. The places of the last map ELK made are kept for every part whose flows did not change. A new snapshot
  * with the same parts and flows (only health or names changed) needs no new layout at all; one with other parts or
  * flows is laid out again and its unchanged parts put back where they were. `previous` is that last map, drawn
  * while the new one is being made.

@@ -5,8 +5,9 @@ import { EMAIL_FORM, EMAIL_MAX, INVITE_KEY_FORM, PASSWORD_MAX_BYTES, PASSWORD_MI
 import { useAuth } from "../auth/session";
 
 // Registration is by invitation only. The page looks like a server error; its one field takes a one-time invite
-// key, which the server checks (single use, an end date). A demo build says so, since nobody has a key there. Only a valid key opens the sign-up form, and the server
+// key, which the server checks (single use, an end date). Only a valid key opens the sign-up form, and the server
 // checks the key again when it makes the account. The key lives in this page's state only, never in the address.
+// A demo build explains itself on the page, since nobody has a key there.
 
 const KEY_MESSAGES = {
   form: "Error: malformed key.",

@@ -58,7 +58,8 @@ describe("two snapshots in a row", () => {
     expect(after.nodes.find((n) => n.id === "broker-link")!.state).toBe("down");
 
     expect(after.nodes.map((n) => n.id)).toEqual(fresh.nodes.map((n) => n.id));
-    expect(after.edges).toEqual(fresh.edges);
+    // the same flows; their routes were made for other places, so they are gone
+    expect(after.edges).toEqual(fresh.edges.map((e) => ({ ...e, route: undefined })));
     for (const n of after.nodes) expect(Number.isInteger(n.x) && Number.isInteger(n.y)).toBe(true);
     expect(overlaps(after)).toEqual([]);
   });

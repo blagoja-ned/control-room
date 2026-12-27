@@ -3,7 +3,7 @@ import { flowSay, type FlowOnMap, type FlowView } from "../../data/flows";
 import type { PartGraph } from "../../data/graph";
 
 /**
- * The flow picker (part 5): a flow is chosen from a list and walked with Previous and Next; the choice and the step
+ * The flow picker: a flow is chosen from a list and walked with Previous and Next; the choice and the step
  * live in the address (`?flow=..&step=..`), so a step can be linked to and the Back button goes back a step. The
  * steps are also listed in text, the current one marked, and each new step is said in a polite live region.
  */
@@ -41,19 +41,20 @@ export function FlowPicker({
               </option>
             ))}
           </select>{" "}
+          {/* at either end a button is switched off with aria-disabled, which leaves the keyboard's focus on it */}
           {view && (
             <>
               <button
                 type="button"
-                disabled={view.step <= 1}
-                onClick={() => onChange({ flow: view.flow.id, step: view.step - 1 })}
+                aria-disabled={view.step <= 1}
+                onClick={() => view.step > 1 && onChange({ flow: view.flow.id, step: view.step - 1 })}
               >
                 Previous step
               </button>{" "}
               <button
                 type="button"
-                disabled={view.step >= view.flow.steps.length}
-                onClick={() => onChange({ flow: view.flow.id, step: view.step + 1 })}
+                aria-disabled={view.step >= view.flow.steps.length}
+                onClick={() => view.step < view.flow.steps.length && onChange({ flow: view.flow.id, step: view.step + 1 })}
               >
                 Next step
               </button>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import recorded from "../mocks/snapshot.json";
-import { CORE, dayLabels, flowCurve, nameLines, partPlaces, polar, runMarks, type Point } from "./core";
-import { buildGraph } from "./graph";
+import { CORE, dayLabels, flowCurve, nameLines, partPlaces, polar, runMarks } from "./core";
+import { buildGraph, type Point } from "./graph";
 import { parseSnapshot, type Run } from "./snapshot";
 
 const snapshot = parseSnapshot(recorded);

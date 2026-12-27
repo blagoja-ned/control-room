@@ -53,10 +53,10 @@ describe("Map page", () => {
     const runner = within(list).getByRole("link", { name: "Run scheduler" });
     expect(runner.getAttribute("href")).toBe("/parts/runner");
     expect(runner.closest("li")?.textContent).toContain(
-      "sends to Usage guard, Knowledge store, Broker link, Owner channel",
+      "uses Usage guard, Knowledge store, Broker link, Owner channel",
     );
     expect(within(list).getByRole("link", { name: "Broker link" }).closest("li")?.textContent).toContain(
-      "sends to no other part",
+      "uses no other part",
     );
 
     // a click on a part on the map opens its page
@@ -95,16 +95,16 @@ describe("a part's page", () => {
     expect(details.textContent).toContain("ok");
     expect(details.textContent).toContain("2026-12-07 07:16 UTC");
 
-    const sends = screen.getByRole("heading", { name: "Sends data to" }).nextElementSibling as HTMLElement;
+    const sends = screen.getByRole("heading", { name: "Uses" }).nextElementSibling as HTMLElement;
     expect(within(sends).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/parts/broker-link"]);
-    const gets = screen.getByRole("heading", { name: "Gets data from" }).nextElementSibling as HTMLElement;
+    const gets = screen.getByRole("heading", { name: "Used by" }).nextElementSibling as HTMLElement;
     expect(within(gets).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/parts/runner"]);
   });
 
   it("says when a part was not read and when it has no neighbour on one side", async () => {
     renderAt("/parts/broker-link");
-    expect(await screen.findByText("not read in this snapshot")).toBeTruthy();
-    expect(screen.getByText("It sends data to no other part.")).toBeTruthy();
+    expect(await screen.findByText("not checked in this snapshot")).toBeTruthy();
+    expect(screen.getByText("It uses no other part.")).toBeTruthy();
   });
 
   it("says so for an id that is not in the snapshot, and links to the map", async () => {

@@ -68,7 +68,7 @@ function Branch({ nodes }: { nodes: ShownNode[] }) {
   );
 }
 
-export function PlanBody({ snapshot }: { snapshot: Snapshot }) {
+function PlanBody({ snapshot }: { snapshot: Snapshot }) {
   const [params, setParams] = useSearchParams();
   const filter = readFilter(params);
   const total = snapshot.plan.length;
@@ -99,7 +99,8 @@ export function PlanBody({ snapshot }: { snapshot: Snapshot }) {
         {filter !== null && <Link to="/plan">Show every step</Link>}
       </form>
       <p className="lead">
-        The system names its steps by short ids. A title appears only where it was cleared for this public page.
+        The system names its steps by short ids. A title appears only where it was cleared for this
+        public page. A milestone's bar counts the steps below it; its own status stands beside its name.
       </p>
       <p aria-live="polite">
         Showing {count} of {total} steps

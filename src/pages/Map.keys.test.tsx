@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import recorded from "../mocks/snapshot.json";
 import { renderAt } from "../test/render";
 
-// Plan NC1p4 on the page: the drawn map with the keyboard. One part is a Tab stop; the arrow keys move the focus
+// The drawn map with the keyboard. One part is a Tab stop; the arrow keys move the focus
 // along the flows and the tab stop with it; Enter opens the part; the live region says where the focus is.
 
 beforeEach(() => {
@@ -53,7 +53,7 @@ describe("the map with the keyboard", () => {
     const { canvas } = await openMap();
     expect(tabStops(canvas)).toHaveLength(1);
     const runner = within(canvas).getByRole("link", {
-      name: "Run scheduler: scheduled job, ok; sends to 4 parts, gets from 0 parts",
+      name: "Run scheduler: scheduled job, ok; uses 4 parts, is used by 0 parts",
     });
     expect(runner.dataset.id).toBe("runner");
     const help = document.getElementById(runner.getAttribute("aria-describedby")!);
@@ -74,7 +74,7 @@ describe("the map with the keyboard", () => {
     const first = focused()!;
     expect(targets).toContain(first);
     expect(tabStops(canvas)).toEqual([first]);
-    expect(said.textContent).toBe("1 of 4 parts that Run scheduler sends to.");
+    expect(said.textContent).toBe("1 of 4 parts that Run scheduler uses.");
 
     const visited = [first];
     for (let i = 0; i < 3; i++) {
@@ -82,23 +82,23 @@ describe("the map with the keyboard", () => {
       visited.push(focused()!);
     }
     expect(new Set(visited)).toEqual(new Set(targets));
-    expect(said.textContent).toBe("4 of 4 parts that Run scheduler sends to.");
+    expect(said.textContent).toBe("4 of 4 parts that Run scheduler uses.");
     key("ArrowRight");
     expect(focused()).toBe(first);
 
-    // from the knowledge store, Up goes to the parts that send to it
+    // from the knowledge store, Up goes to the parts that use it
     focusPart(canvas, "knowledge-store");
     key("ArrowUp");
     expect(["runner", "tests", "backups"]).toContain(focused());
-    expect(said.textContent).toBe("1 of 3 parts that send to Knowledge store.");
+    expect(said.textContent).toBe("1 of 3 parts that use Knowledge store.");
   });
 
-  it("stays and says why at a part that sends to nothing", async () => {
+  it("stays and says why at a part that uses nothing", async () => {
     const { canvas, said } = await openMap();
     focusPart(canvas, "broker-link");
     key("ArrowDown");
     expect(focused()).toBe("broker-link");
-    expect(said.textContent).toBe("Broker link sends to no other part.");
+    expect(said.textContent).toBe("Broker link uses no other part.");
   });
 
   it("goes to the first and last part with Home and End", async () => {

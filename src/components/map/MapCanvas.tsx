@@ -1,15 +1,33 @@
 import "@xyflow/react/dist/style.css";
 import "../../styles/map.css";
-import { Background, Controls, ReactFlow } from "@xyflow/react";
-import { useId, useMemo, useState, type FocusEvent, type KeyboardEvent } from "react";
+import { Background, Controls, ReactFlow, useReactFlow, useStore } from "@xyflow/react";
+import { useEffect, useId, useMemo, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
 import type { FlowMarks } from "../../data/flows";
 import type { PartGraph } from "../../data/graph";
 import { cursorFor, focusCursor, isMapKey, moveCursor, type Cursor } from "../../data/mapKeys";
 import { PartNode } from "./PartNode";
+import { RoutedEdge } from "./RoutedEdge";
 import { toFlow } from "./toFlow";
 
 const nodeTypes = { part: PartNode };
+const edgeTypes = { routed: RoutedEdge };
+
+// On a narrow screen the whole map would be too small to read: it opens larger, and is moved by touch.
+const READABLE = 0.7;
+const NARROW = 640;
+
+/** On a narrow screen, brings the parts of the flow's current step into view. */
+function FollowFlow({ marks }: { marks?: FlowMarks }) {
+  const { fitView } = useReactFlow();
+  const narrow = useStore((s) => s.width > 0 && s.width < NARROW);
+  useEffect(() => {
+    if (!marks || !narrow) return;
+    const nodes = [...marks.nodes].filter(([, mark]) => mark === "current").map(([id]) => ({ id }));
+    void fitView({ nodes, minZoom: READABLE, maxZoom: 1 });
+  }, [marks, narrow, fitView]);
+  return null;
+}
 
 /** The part a key or focus event came from: React Flow's wrapper of a part, which is what takes the focus. */
 function partIdOf(target: EventTarget): string | undefined {
@@ -65,23 +83,28 @@ export function MapCanvas({ graph, marks }: { graph: PartGraph; marks?: FlowMark
           nodes={flow.nodes}
           edges={flow.edges}
           nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
           nodesDraggable={false}
           nodesConnectable={false}
           elementsSelectable={false}
           edgesFocusable={false}
           onNodeClick={(_, node) => void navigate(`/parts/${node.id}`)}
           fitView
+          fitViewOptions={{ minZoom: READABLE }}
+          zoomOnScroll={false} // the wheel scrolls the page; the buttons and a pinch zoom the map
+          preventScrolling={false}
           colorMode="dark"
           minZoom={0.3}
           maxZoom={2}
         >
           <Background />
           <Controls showInteractive={false} />
+          <FollowFlow marks={marks} />
         </ReactFlow>
       </div>
       <p id={helpId} className="muted map-keys-help">
-        With the keyboard: Tab goes to one part of the map; the Down arrow follows a flow to a part it sends to, the
-        Up arrow to a part that sends to it; the Left and Right arrows go to the other parts of that same step; Home
+        With the keyboard: Tab goes to one part of the map; the Down arrow follows a flow to a part it uses, the
+        Up arrow to a part that uses it; the Left and Right arrows go to the other parts of that same step; Home
         and End go to the first and last part; Enter opens the part.
       </p>
     </>

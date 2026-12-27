@@ -42,7 +42,7 @@ describe("the repository", () => {
     const names = all.map((f) => inRepo(f));
     expect(names).toContain("src/auth/client.ts");
     expect(names).toContain("package.json");
-    // The system's build box copies supabase/ in too (plan NC1k2), so its files are read there as well.
+    // The system's build box copies supabase/ in too, so its files are read there as well.
     expect(names).toContain("supabase/migrations/0001_snapshots.sql");
     expect(names).toContain("supabase/functions/invite/logic.ts");
   });

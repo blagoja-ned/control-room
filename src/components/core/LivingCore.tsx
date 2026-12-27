@@ -68,7 +68,7 @@ function Readout({ snapshot, graph, part, run }: { snapshot: Snapshot; graph: Pa
           {node.state}
         </span>
         <span>
-          {sendsTo.length} out, {getsFrom.length} in
+          uses {sendsTo.length}, used by {getsFrom.length}
         </span>
       </>
     );
@@ -187,7 +187,7 @@ export function LivingCore({
         <ReplayBar replay={replay} total={marks.length} moment={formatTime(now.start)} />
       )}
       <figcaption>
-        Inside, the system's parts and the data that flows between them. Around them, one mark for each of the{" "}
+        Inside, the system's parts and which of them use each other. Around them, one mark for each of the{" "}
         {marks.length} recorded runs: the longer the run, the longer its mark.
       </figcaption>
     </figure>

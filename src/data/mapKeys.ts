@@ -1,8 +1,8 @@
 import type { MapNode, PartGraph } from "./graph";
 
-// The map with the keyboard (plan NC1p4). One part of the map is a Tab stop; from it the arrow keys follow the
-// flows: Down goes to a part this part sends to, Up to a part that sends to it, Left and Right to the other parts of
-// that same step (the other parts it sends to, or the other parts that send to it), Home and End to the first and
+// The map with the keyboard. One part of the map is a Tab stop; from it the arrow keys follow the
+// flows: Down goes to a part this part uses, Up to a part that uses it, Left and Right to the other parts of
+// that same step (the other parts it uses, or the other parts that use it), Home and End to the first and
 // last part on the map. The page opens the part with Enter. Everything here is pure: the page keeps the cursor and
 // moves the focus.
 
@@ -19,7 +19,7 @@ export interface Cursor {
   active: string;
   /** The parts Left and Right move among, in reading order; `active` is one of them. */
   group: string[];
-  /** What the group is, for the screen reader: "parts on the map", "parts that Backups sends to", ... */
+  /** What the group is, for the screen reader: "parts on the map", "parts that Backups uses", ... */
   groupName: string;
 }
 
@@ -79,13 +79,13 @@ export function moveCursor(graph: PartGraph, cursor: Cursor, key: MapKey): Move 
           .map((e) => (down ? e.target : e.source)),
       );
       if (ends.size === 0) {
-        return { cursor, say: down ? `${here.name} sends to no other part.` : `No part sends to ${here.name}.` };
+        return { cursor, say: down ? `${here.name} uses no other part.` : `No part uses ${here.name}.` };
       }
       const group = inOrder(graph, ends);
       const next: Cursor = {
         active: group[0],
         group,
-        groupName: down ? `parts that ${here.name} sends to` : `parts that send to ${here.name}`,
+        groupName: down ? `parts that ${here.name} uses` : `parts that use ${here.name}`,
       };
       return { cursor: next, say: place(next) };
     }
@@ -105,12 +105,12 @@ export function moveCursor(graph: PartGraph, cursor: Cursor, key: MapKey): Move 
   }
 }
 
-/** A part's name for a screen reader: its name, kind and health, and how many parts it sends to and gets from. */
+/** A part's name for a screen reader: its name, kind and health, and how many parts it uses and is used by. */
 export function partNodeLabel(graph: PartGraph, node: Pick<MapNode, "id" | "name" | "kind" | "state">): string {
   const out = graph.edges.filter((e) => e.source === node.id).length;
   const into = graph.edges.filter((e) => e.target === node.id).length;
   const count = (k: number) => (k === 1 ? "1 part" : `${k} parts`);
-  return `${node.name}: ${node.kind}, ${node.state}; sends to ${count(out)}, gets from ${count(into)}`;
+  return `${node.name}: ${node.kind}, ${node.state}; uses ${count(out)}, is used by ${count(into)}`;
 }
 
 /**

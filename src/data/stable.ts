@@ -1,6 +1,6 @@
 import { NODE_HEIGHT, NODE_WIDTH, type MapNode, type PartGraph } from "./graph";
 
-// The architecture map, part 3 (plan NC1p3): stable places between snapshots. The system sends a new snapshot
+// Stable places on the architecture map between snapshots. The system sends a new snapshot
 // several times a day; most only change a part's health. A part whose flows are the same as on the map drawn
 // before keeps its place there, so the reader's picture of the map holds; only a new part, or one whose flows
 // changed, takes a new place, near its neighbours and clear of every part already placed.
@@ -75,5 +75,11 @@ export function keepPlaces(previous: PartGraph | undefined, fresh: PartGraph): P
     placed.push(moved);
     byId.set(n.id, moved);
   }
-  return { ...fresh, nodes: fresh.nodes.map((n) => byId.get(n.id)!) };
+  // A route fits only the places it was made for: the old ones hold when no part moved, else none does.
+  const routes = kept.size === fresh.nodes.length ? new Map(previous.edges.map((e) => [e.id, e.route])) : undefined;
+  return {
+    ...fresh,
+    nodes: fresh.nodes.map((n) => byId.get(n.id)!),
+    edges: fresh.edges.map((e) => ({ ...e, route: routes?.get(e.id) })),
+  };
 }

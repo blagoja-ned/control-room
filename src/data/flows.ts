@@ -1,8 +1,8 @@
 import type { PartGraph } from "./graph";
 
-// Flows on the architecture map (plan NC1p5, proposal section 4 "Flows"): a flow is a named path through the
+// Flows on the architecture map : a flow is a named path through the
 // system, one step per arrow of the map, each with a sentence that says what happens there. The flows are a fixed
-// table in the app's code, like the parts and arrows in the exporter's (decision 0025 point 3); a flow is offered
+// table in the app's code, like the parts and arrows in the exporter's; a flow is offered
 // only when every one of its arrows is on the map drawn now, so a snapshot without one of them never shows half
 // a path. Steps need not join end to end: a later step may start again from an earlier part (an answer read back).
 

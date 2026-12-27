@@ -1,21 +1,26 @@
 import type { Part, PartKind, PartState, Snapshot } from "./snapshot";
 
-// The architecture map's graph, built from the snapshot alone (plan NC1p1, proposal section 4): one node per
-// part, one edge per data flow between two parts that are both in the snapshot. Part 1 places the nodes on a fixed
+// The architecture map's graph, built from the snapshot alone: one node per
+// part, one edge per data flow between two parts that are both in the snapshot. Here the nodes stand on a fixed
 // grid of layers (a flow points down, from a layer to a later one); the automatic layout with ELK replaces the
-// positions in part 2, and the graph itself stays as built here.
+// positions (layout.ts), and the graph itself stays as built here.
 
 export const NODE_WIDTH = 180;
 export const NODE_HEIGHT = 64;
 const GAP_X = 40;
 const GAP_Y = 80;
 
+export interface Point {
+  x: number;
+  y: number;
+}
+
 export interface MapNode {
   id: string;
   name: string;
   kind: PartKind;
   state: PartState;
-  layer: number; // 0 for a part no flow reaches; else one more than the deepest part that sends to it
+  layer: number; // 0 for a part no flow reaches; else one more than the deepest part that uses it
   order: number; // its place in its layer, in the snapshot's order
   x: number; // top-left corner
   y: number;
@@ -25,6 +30,8 @@ export interface MapEdge {
   id: string; // "<from>-><to>"
   source: string;
   target: string;
+  /** The way the layout found for it round the other parts, from edge to edge; without one it is a plain curve. */
+  route?: Point[];
 }
 
 export interface PartGraph {
@@ -113,7 +120,7 @@ export function buildGraph(snapshot: Snapshot): PartGraph {
   return { nodes, edges, skipped };
 }
 
-/** The parts a part sends to and gets from, by the map's edges, in the snapshot's order. */
+/** The parts a part uses and is used by, by the map's edges, in the snapshot's order. */
 export function neighbours(graph: PartGraph, partId: string): { sendsTo: MapNode[]; getsFrom: MapNode[] } {
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const sendsTo = graph.edges.filter((e) => e.source === partId).map((e) => byId.get(e.target)!);

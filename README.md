@@ -27,8 +27,9 @@ the public `main` branch with `npm run build` and serves `dist/`, with `VITE_MOC
 The map is built from data, not drawn by hand, and has to stay readable when the data changes.
 - `src/data/graph.ts` turns the snapshot into a graph and leaves out what cannot be drawn (repeats, loops to itself,
   flows to a part that is not there), and the page says how many.
-- `src/data/layout.ts` places it with ELK, loaded only when the map opens. If ELK fails, a simple grid takes over and
-  the page says so.
+- `src/data/layout.ts` places it with ELK, loaded only when the map opens, and keeps the route ELK finds for each
+  arrow, so no arrow runs under a part it does not join (a test checks this on the recorded map). If ELK fails, a
+  simple grid takes over and the page says so.
 - `src/data/stable.ts` keeps every part whose flows did not change where it was when a new snapshot arrives.
 - `src/data/mapKeys.ts` moves the focus along the flows with the arrow keys and says in words where it is.
 - `src/data/flows.ts` walks a named flow step by step.
