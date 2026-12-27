@@ -22,8 +22,8 @@
 .hero {
   display: grid;
   gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
-  align-items: center;
-  margin-bottom: clamp(3rem, 8vw, 7rem);
+  align-items: start;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
 }
 .hero-words {
   min-width: 0;
@@ -45,11 +45,22 @@
     grid-template-columns: minmax(0, 1.75fr) minmax(18rem, 1fr);
   }
 }
+/* The list beside the drawing is longer than it: the drawing stays in sight, since looking at a part lights it there. */
+@media (min-width: 62rem) and (min-height: 54rem) {
+  .hero > .core {
+    position: sticky;
+    top: 1rem;
+  }
+}
 .pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: clamp(1rem, 2vw, 1.75rem);
   margin-bottom: clamp(1rem, 2vw, 1.75rem);
+}
+.pair > .panel {
+  display: flex;
+  flex-direction: column;
 }
 ul.parts {
   margin: 0 0 1.5rem;
@@ -119,8 +130,12 @@ ul.parts {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.usage .reading {
+  display: flex;
+  align-items: end;
+  gap: 0.75rem;
+}
 .usage .figure {
-  margin-right: 0.3rem;
   color: var(--text);
   font-size: clamp(2.5rem, 1.8rem + 2vw, 4rem);
   font-stretch: var(--wide);
@@ -134,7 +149,8 @@ ul.parts {
 .plan-bar {
   display: flex;
   gap: 3px;
-  height: clamp(3rem, 6vw, 5rem);
+  flex: 1; /* beside a longer panel it fills the room that is left */
+  min-height: clamp(3rem, 6vw, 5rem);
   margin-bottom: 1.25rem;
 }
 .plan-bar span {
@@ -297,12 +313,12 @@ ul.parts {
   opacity: 0.18;
 }
 
-/* Runs: behind each length, its share of the longest run */
+/* Runs: under each length, its share of the longest run */
 .length {
   display: block;
   min-width: 7rem;
-  padding: 0 0.4rem;
-  background: linear-gradient(var(--lifted) 0 0) 0 / calc(var(--share) * 100%) 100% no-repeat;
+  padding-bottom: 0.3rem;
+  background: linear-gradient(var(--control) 0 0) 0 100% / calc(var(--share) * 100%) 3px no-repeat;
 }
 
 /* What a run did, under what it worked on */
@@ -366,9 +382,12 @@ ul.parts {
 }
 .milestone summary {
   width: fit-content;
-  padding: 0.35rem 0;
+  padding: 0.6rem 0.75rem 0.6rem 0;
   color: var(--copper);
   cursor: pointer;
+}
+.milestone summary:hover {
+  text-decoration: underline;
 }
 .cells {
   display: flex;
@@ -403,21 +422,28 @@ ul.parts {
 
 /* A step's page: its lists in as many columns as fit */
 .detail > ul:not(.parts) {
-  columns: 18rem;
-  max-width: 60rem;
-  margin: 0 0 2.5rem;
+  columns: 22rem;
+  max-width: 56rem;
+  margin: 0 0 3rem;
   padding: 1.25rem 2.25rem;
   background: var(--panel);
 }
 .detail > ul:not(.parts) li {
+  break-inside: avoid; /* a run's result stays with its run */
   padding: 0.2rem 0;
 }
-.detail > .parts {
-  max-width: 40rem;
+.detail > .state {
+  max-width: 56rem;
+  margin-bottom: 3rem;
 }
 .detail > ul.parts {
-  padding: 1rem 1.5rem;
+  max-width: 56rem;
+  margin-bottom: 3rem;
+  padding: 1rem clamp(1.1rem, 2.5vw, 2rem);
   background: var(--panel);
+}
+.parts:not(.part-rows, dl) .health {
+  margin-left: 0.3rem;
 }
 .detail > ul.parts li {
   padding: 0.4rem 0;
@@ -491,6 +517,7 @@ ul.parts {
   font-family: ui-monospace, monospace;
 }
 .fake-500 h1 {
+  text-indent: 0;
   font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
   letter-spacing: 0;
 }
@@ -498,7 +525,8 @@ ul.parts {
   max-width: 68ch;
   margin-bottom: 1.5rem;
   padding: 0.75rem 1rem;
-  border-left: 4px solid var(--control);
+  border: 1px solid var(--control);
+  border-radius: 3px;
   background: var(--raised);
   color: var(--text);
   font-family: "Archivo", system-ui, sans-serif;

@@ -12,6 +12,11 @@ html {
   line-height: 1.55;
   scrollbar-color: var(--line) var(--ground);
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--copper) 25%, transparent);
+}
+::selection {
+  background: var(--copper);
+  color: var(--deep);
 }
 body {
   margin: 0;
@@ -29,7 +34,8 @@ h1 {
   font-size: clamp(3.1rem, 1.4rem + 8vw, 8.5rem);
   font-weight: 760;
   line-height: 0.92;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
+  text-indent: -0.05em; /* large letters bring their own room on the left: this puts them on the text's edge */
   overflow-wrap: anywhere; /* a run's id is one long word */
 }
 h2 {
@@ -41,6 +47,7 @@ h2 {
 p {
   margin: 0 0 1rem;
   max-width: 68ch;
+  text-wrap: pretty;
 }
 a {
   color: inherit;
@@ -76,11 +83,15 @@ input:not([type="range"]) {
   border: 1px solid var(--control);
   border-radius: 3px;
   background: var(--raised);
+  caret-color: var(--copper);
 }
 button {
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--quick);
+  touch-action: manipulation;
+  transition:
+    background-color var(--quick),
+    border-color var(--quick);
 }
 button:hover:not(:disabled, [aria-disabled="true"]) {
   border-color: var(--copper);

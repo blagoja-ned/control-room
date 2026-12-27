@@ -61,11 +61,13 @@ export function Layout() {
       </a>
       <header className="site-header">
         <p className="brand">
-          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-            <circle className="brand-ring" cx="16" cy="16" r="12.5" pathLength="24" />
-            <circle className="brand-core" cx="16" cy="16" r="4.5" />
-          </svg>
-          Control Room
+          <Link to="/">
+            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+              <circle className="brand-ring" cx="16" cy="16" r="12.5" pathLength="24" />
+              <circle className="brand-core" cx="16" cy="16" r="4.5" />
+            </svg>
+            Control Room
+          </Link>
         </p>
         <nav aria-label="Main">
           <ul>

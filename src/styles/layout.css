@@ -15,12 +15,16 @@ main,
   padding-bottom: 1rem;
 }
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
   margin: 0;
   font-stretch: var(--wide);
   font-weight: 700;
+}
+.brand a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  text-decoration: none;
 }
 .brand-ring {
   fill: none;
@@ -90,6 +94,9 @@ main {
   background: var(--lifted);
 }
 @media (max-width: 40rem) {
+  .site-header {
+    padding-top: 0.5rem;
+  }
   .site-header nav {
     width: 100%;
   }

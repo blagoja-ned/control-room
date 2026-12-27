@@ -4,17 +4,18 @@
 .state {
   max-width: none;
   padding: 0.75rem 1rem;
-  border-left: 4px solid var(--control);
+  border: 1px solid var(--state-edge, var(--edge));
+  border-radius: 3px;
   background: var(--raised);
 }
 .state > :last-child {
   margin-bottom: 0;
 }
 .state-error {
-  border-color: var(--down);
+  --state-edge: var(--down);
 }
 .state-stale {
-  border-color: var(--warning);
+  --state-edge: var(--warning);
 }
 .state-loading {
   color: var(--muted);
@@ -126,6 +127,16 @@ dl.details {
   border-top: 1px solid var(--edge);
   background: var(--panel);
   font-size: 1.125rem;
+}
+@media (max-width: 40rem) {
+  dl.details {
+    gap: 0.6rem 1.25rem;
+    font-size: 1rem;
+  }
+}
+.details .step-status {
+  color: var(--status, var(--text));
+  font-size: 1em;
 }
 .details dt {
   color: var(--muted);

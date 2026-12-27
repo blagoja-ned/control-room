@@ -215,7 +215,17 @@
 }
 .map-keys-help {
   color: var(--muted);
-  margin-bottom: 2.5rem;
+}
+
+#map-list-title {
+  margin-top: 2.5rem;
+}
+
+/* a phone has no keyboard; a screen reader still has the text as the map's description */
+@media (max-width: 40rem) {
+  .map-keys-help {
+    display: none;
+  }
 }
 
 /* the map is larger than a phone: only there it has to be moved */
