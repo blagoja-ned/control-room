@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import { flowMarks, flowsOnMap, readFlowView, writeFlowView } from "../../data/flows";
 import { buildGraph } from "../../data/graph";
 import { PART_STATES, type Snapshot } from "../../data/snapshot";
+import { STATE_LABELS } from "../../data/words";
 import { Empty, Loading } from "../states";
 import { FlowPicker } from "./FlowPicker";
 import { MapCanvas } from "./MapCanvas";
@@ -30,10 +31,10 @@ export function MapBody({ snapshot }: { snapshot: Snapshot }) {
   return (
     <>
       <p className="map-legend">
-        <span>Health:</span>
+        <span>The ring of a part shows whether it is</span>
         {PART_STATES.map((s) => (
           <span key={s} className="map-key" data-state={s}>
-            {s}
+            {STATE_LABELS[s]}
           </span>
         ))}
       </p>

@@ -1,9 +1,10 @@
 import { memo, useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
-import { dayText } from "../data/core";
-import { formatDuration } from "../data/format";
+import { formatDuration, formatMoment } from "../data/format";
+import { runWork } from "../data/names";
 import { dayMarks, skylineOf } from "../data/skyline";
 import type { Run } from "../data/snapshot";
+import { ResultKey } from "./Result";
 
 /** A day with less of the width than this has no room for its name on a phone (styles: `data-tight`). */
 const TIGHT = 0.15;
@@ -52,12 +53,12 @@ export const Skyline = memo(function Skyline({
       <figcaption>
         {run ? (
           <>
-            <strong>{run.step_id ?? "No step"}</strong> {run.kind}, {formatDuration(run.duration_s)},{" "}
-            {dayText(run.start)} at {run.start.slice(11, 16)}
+            {formatMoment(run.start)}: <strong>{runWork(run)}</strong>, {formatDuration(run.duration_s)}
           </>
         ) : (
-          "Each bar is one run, from the oldest to the newest: the longer the run, the higher the bar."
+          "Each bar is one run, the oldest on the left: the longer the run, the higher the bar."
         )}
+        <ResultKey runs={runs} />
       </figcaption>
     </figure>
   );

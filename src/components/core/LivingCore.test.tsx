@@ -1,5 +1,7 @@
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { formatTime } from "../../data/format";
+import { runWork } from "../../data/names";
 import recorded from "../../mocks/snapshot.json";
 import { renderAt } from "../../test/render";
 
@@ -43,7 +45,7 @@ describe("the living core", () => {
     expect(drawing.querySelector(".core-readout")!.textContent).toContain("Owner channel");
     act(() => link.blur());
     expect(drawing.querySelectorAll('.core-flow[data-on="true"]')).toHaveLength(0);
-    expect(drawing.querySelector(".core-readout")!.textContent).toContain("parts report ok");
+    expect(drawing.querySelector(".core-readout")!.textContent).toContain("parts are working");
   });
 
   it("opens a run by its mark", async () => {
@@ -63,8 +65,8 @@ describe("the replay", () => {
       const run = recorded.runs[at];
       fireEvent.change(slider, { target: { value: String(at + 1) } });
       expect(later(drawing)).toBe(total - at - 1);
-      expect(slider.getAttribute("aria-valuetext")).toMatch(new RegExp(`^run ${at + 1} of ${total}, ${run.start.slice(0, 10)} `));
-      expect(drawing.querySelector(".core-readout")!.textContent).toContain(run.step_id ?? "No step");
+      expect(slider.getAttribute("aria-valuetext")).toMatch(new RegExp(`^run ${at + 1} of ${total}, ${formatTime(run.start)}$`));
+      expect(drawing.querySelector(".core-readout")!.textContent).toContain(runWork(run));
     }
   });
 

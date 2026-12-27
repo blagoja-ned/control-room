@@ -28,7 +28,7 @@ export function toFlow(
       position: { x: n.x, y: n.y },
       width: NODE_WIDTH,
       height: NODE_HEIGHT,
-      data: { name: n.name, kind: n.kind, state: n.state },
+      data: { name: n.name, state: n.state },
       ...(marks && { className: `flow-${marks.nodes.get(n.id) ?? "other"}` }),
       ariaLabel: partNodeLabel(graph, n),
       ariaRole: "link",

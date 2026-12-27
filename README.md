@@ -3,6 +3,10 @@
 A read-only web dashboard of an AI agent system: what the system is doing now, its plan, its work sessions
 ("runs") and how its parts fit together. It shows the system; it never controls it.
 
+The pages speak in plain words. The system names its plan steps and runs by codes; `src/data/names.ts` gives the steps and
+topics their names and `src/data/words.ts` holds every other word for the data's own terms, so a thing is called the same
+on each page. The codes stand only in small print on the page of a run or a step.
+
 **Live site:** https://control-room-9mr.pages.dev/ (a demo on a recorded snapshot; it opens without signing in)
 
 Status: all screens of the proposal are done (Overview, Runs, Plan, Map, Projects and their detail pages), and so is
@@ -15,6 +19,7 @@ sign-in with invite-only registration. The live site is a demo: it shows one rea
 - **Map** (the hard part, below): pick a flow and walk it, or Tab into the map and use the arrow keys.
 - **The background:** move the mouse through it; each light is one recorded run. The footer has a button to stop it.
 - **Runs** and **Plan:** rest on a bar of the skyline, then filter: the picture follows. The filters live in the address, so a filtered view can be shared and Back undoes a change.
+- **Plan:** the steps are grouped by topic; unfold *This website* to see how this project was built, step by step.
 - **A run, a step or a part:** *Back* above the heading goes one step back, to the list as it was filtered.
 - **`/register`** looks like a server error on purpose; see *Sign-in*.
 

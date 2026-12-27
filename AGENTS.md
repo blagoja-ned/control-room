@@ -42,7 +42,11 @@ Vitest and React Testing Library. It shows data; it never sends commands to the 
   test); no colour is written anywhere else but `index.html` and the icon.
 - `src/auth/` the sign-in service's interface and its Supabase side (`client.ts`), the session context
   (`session.tsx`), the guard of the protected routes (`RequireAuth.tsx`) and the `?next=` check (`redirect.ts`).
-- `src/data/` the snapshot's type and check, its fetch and query (`useSnapshot`), formats.
+- `src/data/` the snapshot's type and check, its fetch and query (`useSnapshot`), formats, and the words: `names.ts` (a
+  plain name for each step a run worked on, for each step of this website and for each topic) and `words.ts` (kinds,
+  results, states, parts). A new name is true to the step's line in the system's plan, holds no account, site, person or
+  money figure, and is read by a second reader before it is pushed. No code of a step or run stands in a page's text but
+  in the small print of its own page.
 - `src/mocks/` the recorded snapshot, its start (`start.ts`, with a way round a refused service worker) and MSW's
   handlers (the browser's worker: `public/mockServiceWorker.js`, a copy of the installed msw's own file); `src/test/`
   the tests' server, setup and render helper.

@@ -1,5 +1,7 @@
 import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { formatTime } from "../data/format";
+import { stepHeading } from "../data/names";
 import recorded from "../mocks/snapshot.json";
 import { renderAt } from "../test/render";
 
@@ -18,11 +20,11 @@ describe("the Back button", () => {
     const { router } = renderAt(list, undefined, { browser: true });
     await heading("Runs");
     await router.navigate(`/runs/${run.run_id}`);
-    await heading(`Run ${run.run_id}`);
-    fireEvent.click(await screen.findByRole("link", { name: step }));
-    await heading(`Step ${step}`);
+    await heading(`Run of ${formatTime(run.start)}`);
+    fireEvent.click(await screen.findByRole("link", { name: stepHeading(step) }));
+    await heading(stepHeading(step));
     back();
-    await heading(`Run ${run.run_id}`);
+    await heading(`Run of ${formatTime(run.start)}`);
     back();
     await heading("Runs");
     expect(address()).toBe(list);
@@ -33,11 +35,11 @@ describe("the Back button", () => {
     const before = renderAt("/projects", undefined, { browser: true });
     await heading("Projects");
     await before.router.navigate(`/plan/${step}`);
-    await heading(`Step ${step}`);
+    await heading(stepHeading(step));
     before.router.dispose();
     cleanup();
     const again = renderAt(`/plan/${step}`, undefined, { browser: "reload" });
-    await heading(`Step ${step}`);
+    await heading(stepHeading(step));
     back();
     await heading("Projects");
     again.router.dispose();

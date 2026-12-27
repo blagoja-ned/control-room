@@ -29,21 +29,21 @@ describe("Overview", () => {
     const parts = section("Parts");
     expect(within(parts).getAllByRole("listitem")).toHaveLength(recorded.parts.length);
     const ok = recorded.parts.filter((p) => p.state === "ok").length;
-    expect(parts.textContent).toContain(`${ok} ok`);
+    expect(parts.textContent).toContain(`${ok} working`);
     const first = recorded.parts[0];
     expect(within(parts).getByRole("link", { name: first.name }).getAttribute("href")).toBe(`/parts/${first.id}`);
 
     const usage = section("Usage limit");
-    expect(usage.textContent).toContain(`${recorded.usage.five_hour.pct}% used, resets ${formatTime(recorded.usage.five_hour.resets_at)}`);
+    expect(usage.textContent).toContain(`${recorded.usage.five_hour.pct}% used; counts from zero again on ${formatTime(recorded.usage.five_hour.resets_at)}`);
     expect(within(usage).getAllByRole("meter")).toHaveLength(2);
 
     const newest = [...recorded.runs].sort((a, b) => b.start.localeCompare(a.start)).slice(0, 5);
     const rows = within(section("Latest runs")).getAllByRole("row").slice(1);
-    expect(rows.map((r) => within(r).getAllByRole("link")[0].textContent)).toEqual(newest.map((r) => r.run_id));
+    expect(rows.map((r) => within(r).getAllByRole("link")[0].getAttribute("href"))).toEqual(newest.map((r) => `/runs/${r.run_id}`));
 
     const plan = section("Plan");
     const done = recorded.plan.filter((s) => s.status === "done").length;
-    expect(within(plan).getByText(`done: ${done}`)).toBeTruthy();
+    expect(within(plan).getByText(`Done: ${done}`)).toBeTruthy();
   });
 
   it("says so for each empty part of a snapshot", async () => {

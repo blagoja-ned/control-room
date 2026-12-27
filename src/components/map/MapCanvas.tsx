@@ -105,6 +105,7 @@ export function MapCanvas({ graph, marks }: { graph: PartGraph; marks?: FlowMark
           <FollowFlow marks={marks} />
         </ReactFlow>
       </div>
+      <p className="muted map-drag-help">On a small screen, drag the map with a finger to see the rest of it.</p>
       <p id={helpId} className="muted map-keys-help">
         With the keyboard: Tab goes to one part of the map; the Down arrow follows a flow to a part it uses, the
         Up arrow to a part that uses it; the Left and Right arrows go to the other parts of that same step; Home

@@ -1,4 +1,5 @@
 import type { MapNode, PartGraph } from "./graph";
+import { PART_KIND_LABELS, STATE_LABELS } from "./words";
 
 // The map with the keyboard. One part of the map is a Tab stop; from it the arrow keys follow the
 // flows: Down goes to a part this part uses, Up to a part that uses it, Left and Right to the other parts of
@@ -110,7 +111,7 @@ export function partNodeLabel(graph: PartGraph, node: Pick<MapNode, "id" | "name
   const out = graph.edges.filter((e) => e.source === node.id).length;
   const into = graph.edges.filter((e) => e.target === node.id).length;
   const count = (k: number) => (k === 1 ? "1 part" : `${k} parts`);
-  return `${node.name}: ${node.kind}, ${node.state}; uses ${count(out)}, is used by ${count(into)}`;
+  return `${node.name}: ${PART_KIND_LABELS[node.kind]}, ${STATE_LABELS[node.state]}; uses ${count(out)}, is used by ${count(into)}`;
 }
 
 /**

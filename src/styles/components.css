@@ -216,6 +216,9 @@ progress::-moz-progress-bar {
     grid-column: 1 / -1;
     font-size: 1.0625rem;
   }
+  tbody td.wide {
+    grid-column: 1 / -1;
+  }
   tbody td::before {
     content: attr(data-label);
     display: block;

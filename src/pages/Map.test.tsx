@@ -3,6 +3,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SNAPSHOT_PATH } from "../data/api";
 import { formatTime } from "../data/format";
+import { STATE_LABELS } from "../data/words";
 import { buildGraph } from "../data/graph";
 import { parseSnapshot } from "../data/snapshot";
 import recorded from "../mocks/snapshot.json";
@@ -27,7 +28,7 @@ describe("the map's React Flow input", () => {
     for (const [i, n] of flow.nodes.entries()) {
       expect(n.position).toEqual({ x: graph.nodes[i].x, y: graph.nodes[i].y });
       expect(n.ariaLabel).toBe(partNodeLabel(graph, graph.nodes[i]));
-      expect(n.ariaLabel).toContain(recorded.parts[i].state);
+      expect(n.ariaLabel).toContain(STATE_LABELS[graph.nodes[i].state]);
       // a link, described by the keyboard help; only the active part is a Tab stop
       expect(n.ariaRole).toBe("link");
       expect(n.domAttributes?.["aria-describedby"]).toBe("help");
@@ -63,7 +64,7 @@ describe("Map page", () => {
     // a click on a part on the map opens its page
     fireEvent.click(within(canvas).getByText("Backups"));
     expect(router.state.location.pathname).toBe("/parts/backups");
-    expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("Part backups");
+    expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("Backups");
   });
 
   it("tells the drawing to be still once the visitor stops the movement", async () => {
@@ -100,21 +101,22 @@ describe("Map page", () => {
 describe("a part's page", () => {
   it("shows the part's kind, health, reading time and both kinds of neighbours", async () => {
     renderAt("/parts/owner-channel");
-    expect(await screen.findByText("Owner channel")).toBeTruthy();
+    expect(await screen.findByText("Last checked")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Owner channel");
     const details = document.querySelector("dl.details") as HTMLElement;
-    expect(details.textContent).toContain("service");
-    expect(details.textContent).toContain("ok");
+    expect(details.textContent).toContain("always on");
+    expect(details.textContent).toContain("working");
     expect(details.textContent).toContain(formatTime(recorded.parts.find((p) => p.id === "owner-channel")!.read_at!));
 
-    const sends = screen.getByRole("heading", { name: "Uses" }).nextElementSibling as HTMLElement;
+    const sends = screen.getByRole("heading", { name: "Uses these parts" }).nextElementSibling as HTMLElement;
     expect(within(sends).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/parts/broker-link"]);
-    const gets = screen.getByRole("heading", { name: "Used by" }).nextElementSibling as HTMLElement;
+    const gets = screen.getByRole("heading", { name: "Is used by these parts" }).nextElementSibling as HTMLElement;
     expect(within(gets).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/parts/runner"]);
   });
 
   it("says when a part was not read and when it has no neighbour on one side", async () => {
     renderAt("/parts/broker-link");
-    expect(await screen.findByText("not checked in this snapshot")).toBeTruthy();
+    expect(await screen.findByText("the site has no reading for this part")).toBeTruthy();
     expect(screen.getByText("It uses no other part.")).toBeTruthy();
   });
 

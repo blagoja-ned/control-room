@@ -2,8 +2,11 @@ import { act, fireEvent, screen, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SNAPSHOT_PATH } from "../data/api";
-import { formatDuration } from "../data/format";
+import { formatDuration, formatTime } from "../data/format";
+import { runWork } from "../data/names";
 import { ROWS } from "../data/runs";
+import { KIND_LABELS, RESULT_LABELS } from "../data/words";
+import type { Run } from "../data/snapshot";
 import recorded from "../mocks/snapshot.json";
 import { server } from "../test/server";
 import { renderAt } from "../test/render";
@@ -22,7 +25,7 @@ async function shownRunIds(): Promise<string[]> {
   return within(table)
     .getAllByRole("row")
     .slice(1)
-    .map((row) => within(row).getAllByRole("link")[0].textContent ?? "");
+    .map((row) => within(row).getAllByRole("link")[0].getAttribute("href")!.replace("/runs/", ""));
 }
 
 const planIds = new Set(recorded.plan.map((s) => s.step_id));
@@ -49,14 +52,14 @@ describe("Runs", () => {
     expect(ids).toHaveLength(checks.length);
     const lengths = ids.map((id) => checks.find((r) => r.run_id === id)!.duration_s!);
     expect(lengths).toEqual([...lengths].sort((a, b) => a - b));
-    expect((screen.getByRole("combobox", { name: "Kind" }) as HTMLSelectElement).value).toBe("check");
+    expect((screen.getByRole("combobox", { name: "Kind of run" }) as HTMLSelectElement).value).toBe("check");
     expect((screen.getByRole("combobox", { name: "Sort by" }) as HTMLSelectElement).value).toBe("duration");
   });
 
   it("writes a changed filter into the address, and clears it again", async () => {
     const { router } = renderAt("/runs");
     await screen.findByRole("table");
-    fireEvent.change(screen.getByRole("combobox", { name: "Result" }), { target: { value: "no step" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "How it ended" }), { target: { value: "no step" } });
     expect(router.state.location.search).toBe("?result=no+step");
     const noStep = recorded.runs.filter((r) => r.result === "no step").length;
     const shown = Math.min(noStep, ROWS); // a page of them at a time
@@ -72,7 +75,7 @@ describe("Runs", () => {
   it("goes back to the earlier filter with the browser's back button", async () => {
     const { router } = renderAt("/runs?kind=review");
     await screen.findByRole("table");
-    fireEvent.change(screen.getByRole("combobox", { name: "Kind" }), { target: { value: "work" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Kind of run" }), { target: { value: "work" } });
     expect(router.state.location.search).toBe("?kind=work");
     await act(() => router.navigate(-1));
     expect(router.state.location.search).toBe("?kind=review");
@@ -101,7 +104,7 @@ describe("Runs", () => {
   it("goes back to the first page when a filter changes", async () => {
     const { router } = renderAt("/runs?rows=150");
     expect(await shownRunIds()).toHaveLength(150);
-    fireEvent.change(screen.getByRole("combobox", { name: "Kind" }), { target: { value: "work" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Kind of run" }), { target: { value: "work" } });
     expect(router.state.location.search).toBe("?kind=work");
     expect(await shownRunIds()).toHaveLength(ROWS);
   });
@@ -113,7 +116,7 @@ describe("Runs", () => {
     );
     renderAt("/runs");
     const row = within(await screen.findByRole("table")).getAllByRole("row")[1];
-    expect(row.querySelector(".result")!.textContent).toBe("running");
+    expect(row.querySelector(".result")!.textContent).toBe("Still running");
   });
 
   it("links a run's step only while it is still in the plan", async () => {
@@ -122,33 +125,33 @@ describe("Runs", () => {
     const inPlan = recorded.runs.find((r) => r.step_id !== null && planIds.has(r.step_id));
     const gone = recorded.runs.find((r) => r.step_id !== null && !planIds.has(r.step_id));
     expect(inPlan && gone).toBeTruthy(); // the recorded snapshot has both kinds
-    const rowOf = (id: string) => within(table).getByRole("link", { name: id }).closest("tr")!;
-    expect(within(rowOf(inPlan!.run_id)).getByRole("link", { name: inPlan!.step_id! }).getAttribute("href")).toBe(
+    const rowOf = (id: string) => table.querySelector(`a[href="/runs/${id}"]`)!.closest("tr")!;
+    expect(within(rowOf(inPlan!.run_id)).getByRole("link", { name: runWork(inPlan!) }).getAttribute("href")).toBe(
       `/plan/${inPlan!.step_id}`,
     );
-    expect(within(rowOf(gone!.run_id)).queryByRole("link", { name: gone!.step_id! })).toBeNull();
-    expect(rowOf(gone!.run_id).textContent).toContain(gone!.step_id!);
+    expect(within(rowOf(gone!.run_id)).queryByRole("link", { name: runWork(gone!) })).toBeNull();
+    expect(rowOf(gone!.run_id).textContent).toContain(runWork(gone!));
   });
 });
 
 describe("Run detail", () => {
   it("shows one run's fields", async () => {
-    const r = recorded.runs.find((x) => x.step_id !== null && planIds.has(x.step_id))!;
+    const r = recorded.runs.find((x) => x.step_id !== null && planIds.has(x.step_id)) as Run;
     renderAt(`/runs/${r.run_id}`);
-    await screen.findByText(r.result);
+    await screen.findByText("Worked on");
     const list = document.querySelector("dl.details")!;
-    expect(list.textContent).toContain(r.kind);
-    expect(list.textContent).toContain(r.result);
+    expect(list.textContent).toContain(KIND_LABELS[r.kind]);
+    expect(list.textContent).toContain(RESULT_LABELS[r.result]);
     expect(list.textContent).toContain(formatDuration(r.duration_s));
-    expect(screen.getByRole("link", { name: r.step_id! }).getAttribute("href")).toBe(`/plan/${r.step_id}`);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`Run ${r.run_id}`);
+    expect(screen.getByRole("link", { name: runWork(r) }).getAttribute("href")).toBe(`/plan/${r.step_id}`);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`Run of ${formatTime(r.start)}`);
   });
 
   it("says a run's step has left the plan, without a link", async () => {
     const r = recorded.runs.find((x) => x.step_id !== null && !planIds.has(x.step_id))!;
     renderAt(`/runs/${r.run_id}`);
-    expect(await screen.findByText("(no longer in the plan)")).toBeTruthy();
-    expect(screen.queryByRole("link", { name: r.step_id! })).toBeNull();
+    expect(await screen.findByText("(finished since, and no longer in the plan)")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: runWork(r) })).toBeNull();
   });
 
   it("says so for a run id that is not in the snapshot, with a way back to the list", async () => {

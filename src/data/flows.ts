@@ -32,7 +32,7 @@ export const FLOWS: FlowDef[] = [
     id: "run",
     name: "A scheduled run",
     steps: [
-      { from: "runner", to: "usage-guard", says: "Before a run starts, the scheduler checks the usage guard's floors." },
+      { from: "runner", to: "usage-guard", says: "Before a run starts, the scheduler asks the usage guard whether enough of the AI limit is left." },
       { from: "runner", to: "knowledge-store", says: "The run reads its plan step and writes its records to the knowledge store." },
       { from: "runner", to: "owner-channel", says: "At the end, the run queues a short note for the owner's daily digest." },
     ],

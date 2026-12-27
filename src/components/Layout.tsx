@@ -86,7 +86,7 @@ export function Layout() {
       <footer className="site-footer">
         <p>Read-only: this site shows the system and sends it nothing.</p>
         {known && (
-          <p>Every light drifting behind the pages is one recorded run: its colour is the result, its trail the length.</p>
+          <p>Every light drifting behind the pages is one run of the AI agent: its colour shows how the run ended, its trail how long it took.</p>
         )}
         {status === "demo" && (
           <p>

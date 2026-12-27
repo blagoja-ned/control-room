@@ -1,9 +1,9 @@
 import { STAGES, type Project, type Stage } from "./snapshot";
 
-/** "control-room" -> "Control room": the snapshot has ids only, by its allow-list. */
+/** "control-room" -> "Control Room": the snapshot has ids only, by its allow-list. */
 export function projectName(project: Project): string {
-  const words = project.id.replaceAll("-", " ").trim();
-  return words.charAt(0).toUpperCase() + words.slice(1);
+  const words = project.id.split("-").filter((w) => w !== "");
+  return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 
 /** Where a stage lies for a project: behind it, where it stands, or still ahead. */

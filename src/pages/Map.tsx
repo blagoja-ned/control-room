@@ -8,7 +8,10 @@ const MapBody = lazy(() => import("../components/map/MapBody").then((m) => ({ de
 
 export function PartsMap() {
   return (
-    <Page title="Map">
+    <Page
+      title="Map"
+      lead="The programs the system is made of and how they work together. Click a part to read what it does, or follow one job through the system below."
+    >
       <SnapshotGate>
         {(snapshot) => (
           <Suspense fallback={<Loading what="the map" />}>

@@ -1,9 +1,12 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { CORE, dayLabels, dayText, flowCurve, nameLines, partPlaces, runMarks, type RunMark } from "../../data/core";
-import { formatDuration, formatTime } from "../../data/format";
-import { neighbours, type PartGraph } from "../../data/graph";
+import { CORE, dayLabels, flowCurve, nameLines, partPlaces, runMarks, type RunMark } from "../../data/core";
+import { formatDuration, formatMoment, formatTime } from "../../data/format";
+import type { PartGraph } from "../../data/graph";
+import { runWork } from "../../data/names";
 import type { Run, Snapshot, UsageWindow } from "../../data/snapshot";
+import { KIND_LABELS, partAbout, STATE_LABELS } from "../../data/words";
+import { ResultKey } from "../Result";
 import { ReplayBar } from "./ReplayBar";
 import { useFirstVisit } from "./useFirstVisit";
 import { useReplay } from "./useReplay";
@@ -12,7 +15,7 @@ import { useReplay } from "./useReplay";
 // middle, the usage windows round the readout, every recorded run on the outside. It is for the eye: the drawing is
 // hidden from screen readers and takes no Tab stop, because the page says all of it in text beside and below it.
 
-const VIEW = `-30 12 ${CORE.size + 60} ${CORE.size - 24}`; // room for the day labels at the sides
+const VIEW = `-60 12 ${CORE.size + 120} ${CORE.size - 24}`; // room for the day labels at the sides
 
 function UsageArc({ radius, window, name }: { radius: number; window: UsageWindow; name: string }) {
   return (
@@ -60,40 +63,38 @@ function RunRing({ marks, count, onHover }: { marks: RunMark[]; count: number; o
 function Readout({ snapshot, graph, part, run }: { snapshot: Snapshot; graph: PartGraph; part?: string; run?: Run }) {
   const node = graph.nodes.find((n) => n.id === part);
   if (node) {
-    const { sendsTo, getsFrom } = neighbours(graph, node.id);
     return (
       <>
         <strong>{node.name}</strong>
         <span className="health" data-state={node.state}>
-          {node.state}
+          {STATE_LABELS[node.state]}
         </span>
-        <span>
-          uses {sendsTo.length}, used by {getsFrom.length}
-        </span>
+        <span className="core-more">{partAbout(node.id)}</span>
       </>
     );
   }
   if (run) {
     return (
       <>
-        <strong>{run.step_id ?? "No step"}</strong>
+        <strong className="core-work">{runWork(run)}</strong>
         <span>
-          {run.kind}, {formatDuration(run.duration_s)}
+          {run.step_id !== null && `${KIND_LABELS[run.kind]}, `}
+          {formatDuration(run.duration_s)}
         </span>
-        <span>
-          {dayText(run.start)}, {run.start.slice(11, 16)}
-        </span>
+        <span>{formatMoment(run.start)}</span>
       </>
     );
   }
   const ok = snapshot.parts.filter((p) => p.state === "ok").length;
+  const unmeasured = snapshot.parts.filter((p) => p.state === "unknown").length;
   return (
     <>
       <strong className="core-figure">
         {ok}
         <small>/{snapshot.parts.length}</small>
       </strong>
-      <span>parts report ok</span>
+      <span>parts are working</span>
+      {unmeasured > 0 && <span className="core-more">{unmeasured} not measured</span>}
     </>
   );
 }
@@ -129,8 +130,8 @@ export function LivingCore({
         <svg viewBox={VIEW}>
           {snapshot.usage && (
             <>
-              <UsageArc radius={CORE.usage[0]} window={snapshot.usage.five_hour} name="5-hour window" />
-              <UsageArc radius={CORE.usage[1]} window={snapshot.usage.seven_day} name="7-day window" />
+              <UsageArc radius={CORE.usage[0]} window={snapshot.usage.five_hour} name="Five-hour limit" />
+              <UsageArc radius={CORE.usage[1]} window={snapshot.usage.seven_day} name="Weekly limit" />
             </>
           )}
           <circle cx={CORE.centre} cy={CORE.centre} r={CORE.parts} className="core-orbit" />
@@ -187,8 +188,10 @@ export function LivingCore({
         <ReplayBar replay={replay} total={marks.length} moment={formatTime(now.start)} />
       )}
       <figcaption>
-        Inside, the system's parts and which of them use each other. Around them, one mark for each of the{" "}
-        {marks.length} recorded runs: the longer the run, the longer its mark.
+        In the middle, the system's parts, with a line between two that work together. Around them, one mark for each
+        run (one work session of the AI agent): the longer the run, the longer its mark. Replay lights the runs one
+        after the other, in the order they happened; the orange mark is the run the slider stands on.
+        <ResultKey runs={snapshot.runs} />
       </figcaption>
     </figure>
   );

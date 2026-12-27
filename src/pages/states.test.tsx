@@ -3,6 +3,7 @@ import { delay, http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SNAPSHOT_PATH } from "../data/api";
 import { formatTime } from "../data/format";
+import { stepHeading } from "../data/names";
 import { snapshotKey, STALE_AFTER_MS } from "../data/useSnapshot";
 import recorded from "../mocks/snapshot.json";
 import { renderAt } from "../test/render";
@@ -15,12 +16,12 @@ const TAKEN = Date.parse(recorded.as_of);
 const SCREENS: [path: string, title: string][] = [
   ["/", "Overview"],
   ["/runs", "Runs"],
-  [`/runs/${recorded.runs[0].run_id}`, `Run ${recorded.runs[0].run_id}`],
+  [`/runs/${recorded.runs[0].run_id}`, `Run of ${formatTime(recorded.runs[0].start)}`],
   ["/plan", "Plan"],
-  [`/plan/${recorded.plan[0].step_id}`, `Step ${recorded.plan[0].step_id}`],
+  [`/plan/${recorded.plan[0].step_id}`, stepHeading(recorded.plan[0].step_id)],
   ["/projects", "Projects"],
   ["/map", "Map"],
-  [`/parts/${recorded.parts[0].id}`, `Part ${recorded.parts[0].id}`],
+  [`/parts/${recorded.parts[0].id}`, recorded.parts[0].name],
 ];
 const STALE = /may be out of date/;
 

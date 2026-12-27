@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   ancestorsOf,
   buildTree,
+  byTopic,
   countMatching,
   filterTree,
   findNode,
@@ -110,23 +111,33 @@ describe("the plan's filters", () => {
   });
 });
 
-describe("a milestone's progress", () => {
-  const tree = buildTree(steps);
+describe("the plan by topic", () => {
+  const plan = [
+    step("NC1", null, "waiting"),
+    step("NC1a", "NC1", "done"),
+    step("NC1a1", "NC1a", "done"),
+    step("ZZ9", null, "open"),
+    step("NC10x", null, "open"),
+  ];
+  const topics = byTopic(buildTree(plan));
 
-  it("counts the done steps of every depth below it", () => {
-    expect(progressOf(tree[0])).toEqual({ done: 2, total: 5 });
+  it("puts every step in one topic, with the steps below it, and leaves empty topics out", () => {
+    expect(topics.map((t) => [t.topic.name, t.steps.map((s) => s.step_id)])).toEqual([
+      ["This website", ["NC1", "NC1a", "NC1a1", "NC10x"]],
+      ["Other work", ["ZZ9"]],
+    ]);
   });
 
-  it("counts a milestone with no steps below it as itself", () => {
-    expect(progressOf(tree[1])).toEqual({ done: 0, total: 1 });
-    expect(progressOf(buildTree([step("Z", null, "done")])[0])).toEqual({ done: 1, total: 1 });
+  it("counts the done steps of every depth", () => {
+    expect(progressOf(topics[0].steps)).toEqual({ done: 2, total: 4 });
+    expect(progressOf(topics[1].steps)).toEqual({ done: 0, total: 1 });
   });
 });
 
 describe("a step's status as text", () => {
-  it("names what a waiting step waits on", () => {
-    expect(statusText(step("A", null, "waiting", { waiting: "owner" }))).toBe("waiting (on the owner)");
-    expect(statusText(step("A", null, "waiting", { waiting: "runner" }))).toBe("waiting (on the runner)");
-    expect(statusText(step("A", null, "in work"))).toBe("in work");
+  it("names what a waiting step waits for", () => {
+    expect(statusText(step("A", null, "waiting", { waiting: "owner" }))).toBe("Waiting for the owner");
+    expect(statusText(step("A", null, "waiting", { waiting: "runner" }))).toBe("Waiting for its turn");
+    expect(statusText(step("A", null, "in work"))).toBe("In progress");
   });
 });

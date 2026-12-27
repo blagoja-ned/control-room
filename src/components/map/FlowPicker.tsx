@@ -25,7 +25,8 @@ export function FlowPicker({
   if (shown.length === 0 && missing === 0) return null;
   return (
     <div className="map-flows">
-      <h2 id="map-flows-title">Flows</h2>
+      <h2 id="map-flows-title">Follow one job through the system</h2>
+      <p className="muted">A flow is the way one job takes from part to part. Choose one and walk it step by step.</p>
       {shown.length > 0 && (
         <p>
           <label htmlFor={selectId}>Show a flow </label>

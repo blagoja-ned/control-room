@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import type { PlanStep } from "../data/snapshot";
+import { STEP_STATUSES, type PlanStep } from "../data/snapshot";
+import { STATUS_LABELS } from "../data/words";
 
 /** The whole plan as tiles, one for each step in the plan's order. For the eye: the page says the same in text. */
 export function PlanMosaic({ plan, lit }: { plan: PlanStep[]; lit?: (step: PlanStep) => boolean }) {
@@ -8,7 +9,14 @@ export function PlanMosaic({ plan, lit }: { plan: PlanStep[]; lit?: (step: PlanS
     <figure className="mosaic" aria-hidden="true">
       <p className="mosaic-figure">
         <strong>{done}</strong>
-        <span>of {plan.length} steps are done</span>
+        <span>of {plan.length} steps are done. Each tile is one step.</span>
+        <span className="counts">
+          {STEP_STATUSES.filter((st) => plan.some((s) => s.status === st)).map((st) => (
+            <span key={st} data-status={st}>
+              {STATUS_LABELS[st]}
+            </span>
+          ))}
+        </span>
       </p>
       <div className="mosaic-tiles">
         {plan.map((s, i) => (

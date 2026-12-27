@@ -1,8 +1,10 @@
 // The Plan tree: the snapshot's flat list of steps built into a tree (a step's parent is always listed before it),
-// filtered by status, with the progress of each milestone. The filter is read from and written to the URL's search
+// filtered by status, and grouped by topic with each topic's progress. The filter is read from and written to the URL's search
 // parameter `show`, so a filtered tree can be bookmarked; a value outside the list is read as absent.
 
+import { TOPICS, OTHER_TOPIC, topicOf, type Topic } from "./names";
 import type { PlanStep, StepStatus, WaitKind } from "./snapshot";
+import { STATUS_LABELS } from "./words";
 
 export const PLAN_FILTERS = ["open", "waiting", "done"] as const;
 export type PlanFilter = (typeof PLAN_FILTERS)[number];
@@ -15,15 +17,16 @@ const FILTER_STATUSES: Record<PlanFilter, readonly StepStatus[]> = {
 };
 
 export const WAIT_LABELS: Record<WaitKind, string> = {
-  owner: "on the owner",
-  date: "on a date",
-  step: "on another step",
-  runner: "on the runner",
+  owner: "for the owner",
+  date: "for a date",
+  step: "for another step",
+  runner: "for its turn",
 };
 
-/** "waiting (on the owner)", "in work", ... */
+/** "Waiting for the owner", "In progress", ... */
 export function statusText(step: PlanStep): string {
-  return step.waiting === null ? step.status : `${step.status} (${WAIT_LABELS[step.waiting]})`;
+  const label = STATUS_LABELS[step.status];
+  return step.waiting === null ? label : `${label} ${WAIT_LABELS[step.waiting]}`;
 }
 
 /** Reads the filter from the search parameters; a missing or unknown value means every step (null). */
@@ -99,13 +102,25 @@ export function stepsBelow(node: PlanNode): PlanStep[] {
   return node.children.flatMap((child) => [child.step, ...stepsBelow(child)]);
 }
 
-/**
- * A milestone's progress: of all the steps below it (at every depth), how many are done. A milestone with no steps
- * below it counts itself, so its progress is 0 of 1 or 1 of 1.
- */
-export function progressOf(node: PlanNode): Progress {
-  const steps = node.children.length === 0 ? [node.step] : stepsBelow(node);
+/** How many of these steps are done. */
+export function progressOf(steps: readonly PlanStep[]): Progress {
   return { done: steps.filter((s) => s.status === "done").length, total: steps.length };
+}
+
+export interface TopicTree {
+  topic: Topic;
+  steps: PlanStep[]; // every step of the topic, in the plan's order
+  roots: PlanNode[];
+}
+
+/** The plan by topic, in the topics' own order; a topic without steps is left out. A step stays with its root's topic. */
+export function byTopic(tree: readonly PlanNode[]): TopicTree[] {
+  return [...TOPICS, OTHER_TOPIC]
+    .map((topic) => {
+      const roots = tree.filter((n) => topicOf(n.step.step_id) === topic);
+      return { topic, roots, steps: roots.flatMap((n) => [n.step, ...stepsBelow(n)]) };
+    })
+    .filter((t) => t.roots.length > 0);
 }
 
 /** The steps above a step, its milestone first; empty for a milestone or an id not in the list. */

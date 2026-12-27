@@ -144,8 +144,8 @@ describe("the arrow keys follow the flows", () => {
 
 describe("a part's label for a screen reader", () => {
   it("says its name, kind, health and how many parts it uses and is used by", () => {
-    expect(partNodeLabel(small, small.nodes[0])).toBe("Part a: service, ok; uses 2 parts, is used by 0 parts");
-    expect(partNodeLabel(small, small.nodes[3])).toBe("Part d: service, ok; uses 1 part, is used by 0 parts");
-    expect(partNodeLabel(small, small.nodes[1])).toBe("Part b: service, ok; uses 0 parts, is used by 2 parts");
+    expect(partNodeLabel(small, small.nodes[0])).toBe("Part a: always on, working; uses 2 parts, is used by 0 parts");
+    expect(partNodeLabel(small, small.nodes[3])).toBe("Part d: always on, working; uses 1 part, is used by 0 parts");
+    expect(partNodeLabel(small, small.nodes[1])).toBe("Part b: always on, working; uses 0 parts, is used by 2 parts");
   });
 });

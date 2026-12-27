@@ -2,8 +2,10 @@ import { Link, useSearchParams } from "react-router";
 import { Page } from "../components/Page";
 import { PlanMosaic } from "../components/PlanMosaic";
 import { Empty, SnapshotGate } from "../components/states";
+import { planNames } from "../data/names";
 import {
   buildTree,
+  byTopic,
   countMatching,
   filterTree,
   matchesFilter,
@@ -11,25 +13,22 @@ import {
   progressOf,
   readFilter,
   statusText,
-  stepsBelow,
   writeFilter,
   type PlanFilter,
-  type PlanNode,
   type ShownNode,
 } from "../data/plan";
 import type { PlanStep, Snapshot } from "../data/snapshot";
 
 const FILTER_LABELS: Record<PlanFilter, string> = {
-  open: "open and in work",
+  open: "not started or in progress",
   waiting: "waiting",
   done: "done",
 };
 
-export function StepLabel({ step }: { step: PlanStep }) {
+export function StepLabel({ step, name }: { step: PlanStep; name: string }) {
   return (
     <>
-      <Link to={`/plan/${step.step_id}`}>{step.step_id}</Link>
-      {step.title !== null && `: ${step.title}`}{" "}
+      <Link to={`/plan/${step.step_id}`}>{name}</Link>{" "}
       <span className="step-status" data-status={step.status}>
         {statusText(step)}
       </span>
@@ -37,33 +36,34 @@ export function StepLabel({ step }: { step: PlanStep }) {
   );
 }
 
-export function ProgressBar({ node }: { node: PlanNode }) {
-  const { done, total } = progressOf(node);
+export function ProgressBar({ steps, label }: { steps: PlanStep[]; label: string }) {
+  const { done, total } = progressOf(steps);
   return (
     <span className="progress">
-      <progress max={total} value={done} aria-label={`${node.step.step_id} progress`} /> {done} of {total} done
+      <progress max={total} value={done} aria-label={`${label}: progress`} /> {done} of {total}{" "}
+      {total === 1 ? "step" : "steps"} done
     </span>
   );
 }
 
-/** One cell for each step below a milestone, in its status' colour: the milestone's shape at a glance. */
-function StepCells({ node }: { node: PlanNode }) {
+/** One cell for each step of a topic, in its status' colour: the topic's shape at a glance. */
+function StepCells({ steps }: { steps: PlanStep[] }) {
   return (
     <span className="cells" aria-hidden="true">
-      {stepsBelow(node).map((s) => (
+      {steps.map((s) => (
         <span key={s.step_id} data-status={s.status} />
       ))}
     </span>
   );
 }
 
-function Branch({ nodes }: { nodes: ShownNode[] }) {
+function Branch({ nodes, names, label }: { nodes: ShownNode[]; names: Map<string, string>; label?: string }) {
   return (
-    <ul>
+    <ul aria-label={label}>
       {nodes.map((n) => (
         <li key={n.step.step_id} data-matches={n.matches} className={n.matches ? undefined : "muted"}>
-          <StepLabel step={n.step} />
-          {n.children.length > 0 && <Branch nodes={n.children} />}
+          <StepLabel step={n.step} name={names.get(n.step.step_id)!} />
+          {n.children.length > 0 && <Branch nodes={n.children} names={names} />}
         </li>
       ))}
     </ul>
@@ -75,9 +75,10 @@ function PlanBody({ snapshot }: { snapshot: Snapshot }) {
   const filter = readFilter(params);
   const total = snapshot.plan.length;
   if (total === 0) return <Empty>No plan steps in this snapshot.</Empty>;
-  const tree = buildTree(snapshot.plan);
-  const progress = new Map(tree.map((n) => [n.step.step_id, n]));
-  const shown = filterTree(tree, filter);
+  const names = planNames(snapshot.plan);
+  const topics = byTopic(buildTree(snapshot.plan))
+    .map((t) => ({ ...t, shown: filterTree(t.roots, filter) }))
+    .filter((t) => t.shown.length > 0);
   const count = countMatching(snapshot.plan, filter);
   return (
     <>
@@ -101,35 +102,27 @@ function PlanBody({ snapshot }: { snapshot: Snapshot }) {
         </label>
         {filter !== null && <Link to="/plan">Show every step</Link>}
       </form>
-      <p className="lead">
-        The system names its steps by short ids. A title appears only where it was cleared for this
-        public page. A milestone's bar counts the steps below it; its own status stands beside its name.
-      </p>
       <p aria-live="polite">
         Showing {count} of {total} steps
-        {filter !== null && count > 0 && "; the steps above them are shown dimmed, for their place in the plan"}.
+        {filter !== null && count > 0 && "; the larger steps they belong to are shown dimmed"}.
       </p>
-      {shown.length === 0 ? (
+      {topics.length === 0 ? (
         <Empty>No step matches this filter.</Empty>
       ) : (
-        <ul className="plan-tree" aria-label="Milestones">
-          {shown.map((m) => {
-            const whole = progress.get(m.step.step_id)!; // with every step below it, whatever the filter shows
-            return (
-              <li key={m.step.step_id} data-matches={m.matches} className="milestone">
-                <span className={m.matches ? "milestone-name" : "milestone-name muted"}>
-                  <StepLabel step={m.step} />
-                </span>{" "}
-                {whole.children.length > 0 && (
-                  <>
-                    <ProgressBar node={whole} />
-                    <StepCells node={whole} />
-                  </>
-                )}
-                {m.children.length > 0 && <Branch nodes={m.children} />}
-              </li>
-            );
-          })}
+        <ul className="plan-tree" aria-label="Topics of the plan">
+          {topics.map(({ topic, steps, shown }) => (
+            <li key={topic.name} className="milestone">
+              <h2>{topic.name}</h2>
+              <p>{topic.about}</p>
+              <ProgressBar steps={steps} label={topic.name} />
+              <StepCells steps={steps} />
+              {/* a new filter makes a new element, so it starts open or closed as the filter asks */}
+              <details key={filter ?? "all"} open={filter !== null}>
+                <summary>{filter === null ? "See its steps" : `Its steps: ${FILTER_LABELS[filter]}`}</summary>
+                <Branch nodes={shown} names={names} label={`Steps: ${topic.name}`} />
+              </details>
+            </li>
+          ))}
         </ul>
       )}
     </>
@@ -138,7 +131,10 @@ function PlanBody({ snapshot }: { snapshot: Snapshot }) {
 
 export function Plan() {
   return (
-    <Page title="Plan">
+    <Page
+      title="Plan"
+      lead="The agent does not choose its work freely: it follows this written plan. The page groups the plan's steps by topic and shows what is done and what still waits."
+    >
       <SnapshotGate>{(snapshot) => <PlanBody snapshot={snapshot} />}</SnapshotGate>
     </Page>
   );

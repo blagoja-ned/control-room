@@ -5,9 +5,11 @@ import { Result } from "../components/Result";
 import { Empty, SnapshotGate } from "../components/states";
 import { Skyline } from "../components/Skyline";
 import { SubjectLink } from "../components/SubjectLink";
-import { formatDuration, formatTime } from "../data/format";
+import { formatDuration, formatMoment } from "../data/format";
+import { runWork } from "../data/names";
 import { applyView, DEFAULT_VIEW, readView, ROWS, writeView, type RunsView } from "../data/runs";
 import { planStepOf, RUN_KINDS, RUN_RESULTS, type Snapshot } from "../data/snapshot";
+import { KIND_LABELS, RESULT_LABELS } from "../data/words";
 
 const SORT_LABELS = { start: "Start time", duration: "Length" } as const;
 const DIR_LABELS = {
@@ -28,23 +30,23 @@ function Controls({ view, onChange }: { view: RunsView; onChange: (next: RunsVie
   return (
     <form className="controls" aria-label="Filter and sort the runs" onSubmit={(e) => e.preventDefault()}>
       <label>
-        Kind{" "}
+        Kind of run{" "}
         <select value={view.kind ?? ""} onChange={set("kind")}>
           <option value="">every kind</option>
           {RUN_KINDS.map((k) => (
             <option key={k} value={k}>
-              {k}
+              {KIND_LABELS[k]}
             </option>
           ))}
         </select>
       </label>
       <label>
-        Result{" "}
+        How it ended{" "}
         <select value={view.result ?? ""} onChange={set("result")}>
-          <option value="">every result</option>
+          <option value="">every way</option>
           {RUN_RESULTS.map((r) => (
             <option key={r} value={r}>
-              {r}
+              {RESULT_LABELS[r]}
             </option>
           ))}
         </select>
@@ -87,6 +89,12 @@ function RunsBody({ snapshot }: { snapshot: Snapshot }) {
     <>
       <Skyline runs={snapshot.runs} lit={shown.length === total ? undefined : new Set(shown.map((r) => r.run_id))} />
       <Controls view={view} onChange={(next) => setParams(writeView(next), { preventScrollReset: true })} />
+      {view.result === null || view.result === "no step" ? (
+        <p className="muted">
+          "No step recorded" means that the record does not say what the run worked on or how it ended. Some of these runs
+          worked on the plan all the same, others answered a message from the owner.
+        </p>
+      ) : null}
       <p aria-live="polite">
         {shown.length === total
           ? `Showing ${drawn.length} of ${total} runs.`
@@ -101,11 +109,9 @@ function RunsBody({ snapshot }: { snapshot: Snapshot }) {
           </caption>
           <thead>
             <tr>
-              <th scope="col">Run</th>
-              <th scope="col">Kind</th>
-              <th scope="col">Step</th>
-              <th scope="col">Started</th>
-              <th scope="col">Result</th>
+              <th scope="col">Started (UTC)</th>
+              <th scope="col">Worked on</th>
+              <th scope="col">How it ended</th>
               <th scope="col">Length</th>
             </tr>
           </thead>
@@ -113,20 +119,13 @@ function RunsBody({ snapshot }: { snapshot: Snapshot }) {
             {drawn.map((r) => (
               <tr key={r.run_id}>
                 <th scope="row">
-                  <SubjectLink to={`/runs/${r.run_id}`}>{r.run_id}</SubjectLink>
+                  <SubjectLink to={`/runs/${r.run_id}`}>{formatMoment(r.start)}</SubjectLink>
                 </th>
-                <td data-label="Kind">{r.kind}</td>
-                <td data-label="Step">
-                  {r.step_id === null ? (
-                    "none"
-                  ) : planStepOf(snapshot, r) ? (
-                    <Link to={`/plan/${r.step_id}`}>{r.step_id}</Link>
-                  ) : (
-                    r.step_id
-                  )}
+                <td data-label="Worked on" className="wide">
+                  {planStepOf(snapshot, r) ? <Link to={`/plan/${r.step_id}`}>{runWork(r)}</Link> : runWork(r)}
+                  {r.step_id !== null && <span className="muted run-kind">{KIND_LABELS[r.kind]}</span>}
                 </td>
-                <td data-label="Started">{formatTime(r.start)}</td>
-                <td data-label="Result">
+                <td data-label="How it ended">
                   <Result run={r} />
                 </td>
                 <td data-label="Length">
@@ -158,7 +157,10 @@ function RunsBody({ snapshot }: { snapshot: Snapshot }) {
 
 export function Runs() {
   return (
-    <Page title="Runs">
+    <Page
+      title="Runs"
+      lead="A run is one work session of the AI agent. This page lists the latest ones, so you can see when the agent worked, on what, for how long, and how each run ended."
+    >
       <SnapshotGate>{(snapshot) => <RunsBody snapshot={snapshot} />}</SnapshotGate>
     </Page>
   );

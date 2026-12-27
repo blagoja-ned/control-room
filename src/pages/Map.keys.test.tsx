@@ -53,7 +53,7 @@ describe("the map with the keyboard", () => {
     const { canvas } = await openMap();
     expect(tabStops(canvas)).toHaveLength(1);
     const runner = within(canvas).getByRole("link", {
-      name: "Run scheduler: scheduled job, ok; uses 4 parts, is used by 0 parts",
+      name: "Run scheduler: runs on a timer, working; uses 4 parts, is used by 0 parts",
     });
     expect(runner.dataset.id).toBe("runner");
     const help = document.getElementById(runner.getAttribute("aria-describedby")!);
@@ -130,6 +130,6 @@ describe("the map with the keyboard", () => {
     expect(focused()).toBe("broker-link");
     key("Enter");
     expect(router.state.location.pathname).toBe("/parts/broker-link");
-    expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("Part broker-link");
+    expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("Broker link");
   });
 });

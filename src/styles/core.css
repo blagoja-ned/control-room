@@ -241,6 +241,9 @@
   .core-readout {
     font-size: 0.6875rem;
   }
+  .core-more {
+    display: none; /* no room in the middle; the list below the drawing says it */
+  }
 }
 
 /* The opening, once in a browser tab: the marks light up round the ring and one light runs along each flow. */

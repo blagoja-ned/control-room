@@ -2,6 +2,9 @@ import { screen, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { SNAPSHOT_PATH } from "../data/api";
+import { runWork } from "../data/names";
+import type { Stage } from "../data/snapshot";
+import { STAGE_LABELS } from "../data/words";
 import recorded from "../mocks/snapshot.json";
 import { renderAt } from "../test/render";
 import { server } from "../test/server";
@@ -16,11 +19,11 @@ describe("Projects", () => {
     const list = await screen.findByRole("list", { name: "Projects" });
     const [project] = recorded.projects;
     expect(within(list).getAllByRole("heading", { level: 2 })).toHaveLength(recorded.projects.length);
-    const stages = within(list).getByRole("list", { name: "Stages of Control room" });
+    const stages = within(list).getByRole("list", { name: "Stages of Control Room" });
     const current = within(stages)
       .getAllByRole("listitem")
       .filter((li) => li.getAttribute("aria-current") === "step");
-    expect(current.map((li) => li.textContent)).toEqual([project.stage]);
+    expect(current.map((li) => li.textContent)).toEqual([STAGE_LABELS[project.stage as Stage]]);
   });
 
   it("marks the stages behind and ahead, and links the latest step only while it is in the plan", async () => {
@@ -39,9 +42,9 @@ describe("Projects", () => {
       "ahead",
       "ahead",
     ]);
-    expect(screen.getByRole("link", { name: inPlan }).getAttribute("href")).toBe(`/plan/${inPlan}`);
-    expect(screen.queryByRole("link", { name: "NZ9" })).toBeNull();
-    expect(screen.getByText(/NZ9/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: runWork({ step_id: inPlan }) }).getAttribute("href")).toBe(`/plan/${inPlan}`);
+    expect(screen.queryByRole("link", { name: "Other work" })).toBeNull();
+    expect(screen.getByText(/Other work/)).toBeTruthy();
     expect(screen.getByText(/none yet/)).toBeTruthy();
   });
 

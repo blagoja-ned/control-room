@@ -217,3 +217,10 @@
   color: var(--muted);
   margin-bottom: 2.5rem;
 }
+
+/* the map is larger than a phone: only there it has to be moved */
+@media (min-width: 40.01rem) {
+  .map-drag-help {
+    display: none;
+  }
+}
