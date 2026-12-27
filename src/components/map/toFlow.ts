@@ -40,10 +40,10 @@ export function toFlow(
     }),
   );
   const edges = graph.edges.map(
-    (e): RoutedFlowEdge => ({
+    (e, order): RoutedFlowEdge => ({
       id: e.id,
       type: "routed",
-      data: { route: e.route },
+      data: { route: e.route, order },
       source: e.source,
       target: e.target,
       markerEnd: {

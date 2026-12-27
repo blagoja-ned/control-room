@@ -5,9 +5,9 @@ import type { Part, PartKind, PartState, Snapshot } from "./snapshot";
 // grid of layers (a flow points down, from a layer to a later one); the automatic layout with ELK replaces the
 // positions (layout.ts), and the graph itself stays as built here.
 
-export const NODE_WIDTH = 180;
+export const NODE_WIDTH = 224;
 export const NODE_HEIGHT = 64;
-const GAP_X = 40;
+export const GAP_X = 64;
 const GAP_Y = 80;
 
 export interface Point {

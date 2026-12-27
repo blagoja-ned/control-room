@@ -5,32 +5,60 @@
   gap: 0.35rem 1.25rem;
   max-width: none;
 }
+/* No frame: the map lies on the page's own background, from one side of the window to the other, and fades out at
+   its edges, where a part that is moved away leaves it. */
 .map-canvas {
-  height: clamp(26rem, 70vh, 40rem);
-  margin: 1.5rem 0 1rem;
-  border: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  height: clamp(28rem, min(84vh, 64vw), 50rem);
+  margin: 0.5rem calc(50% - 50vw) 1rem;
 }
-@media (max-width: 40rem) {
-  .map-canvas {
-    height: 20rem; /* the map is wide and low; a taller box would only be empty */
-  }
+/* wide rings round the middle, as round the Overview's drawing */
+.map-canvas::before {
+  content: "";
+  position: absolute;
+  inset: -9rem 0 -5rem;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    ellipse var(--rings, 62% 78%) at center,
+    transparent 0 calc(12.5% - 1px),
+    var(--edge) calc(12.5% - 1px) 12.5%
+  );
+  mask-image: radial-gradient(farthest-side, #000 20%, transparent);
+  opacity: 0.55;
+  pointer-events: none;
 }
 .map-canvas .react-flow {
-  --xy-background-color: var(--ground);
-  --xy-background-pattern-color: var(--lifted);
+  --side: 6vw;
+  --xy-background-color: transparent;
   --xy-edge-stroke: var(--control);
-  --xy-controls-button-background-color: var(--raised);
+  --xy-controls-button-background-color: var(--panel);
   --xy-controls-button-background-color-hover: var(--lifted);
   --xy-controls-button-color: var(--text);
-  --xy-controls-button-border-color: var(--line);
+  --xy-controls-button-border-color: var(--edge);
   --xy-attribution-background-color: transparent;
+}
+.map-canvas .react-flow__renderer {
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--side), #000 calc(100% - var(--side)), transparent),
+    linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+  mask-composite: intersect;
+}
+/* the buttons and the credit keep to the page's column */
+.map-canvas .react-flow__panel {
+  margin-inline: max(var(--gutter), calc(50vw - var(--page) / 2));
+}
+.map-canvas .react-flow__controls {
+  gap: 0.5rem;
+  box-shadow: none;
 }
 .map-canvas .react-flow__controls-button {
   min-height: 0;
-  width: 2rem;
-  height: 2rem;
-  border-width: 0 0 1px;
-  border-radius: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
 }
 .map-canvas .react-flow__attribution a {
   color: var(--muted);
@@ -38,28 +66,58 @@
 .map-canvas .react-flow__handle {
   visibility: hidden; /* where the lines meet a part; there is nothing to connect by hand */
 }
+@media (max-width: 40rem) {
+  .map-canvas {
+    height: 25rem; /* leaves room above and below to scroll the page by touch */
+  }
+  .map-canvas .react-flow {
+    --side: 0.75rem;
+  }
+  .map-canvas::before {
+    --rings: 90vw 85vw; /* else they would stand tall and narrow */
+  }
+}
 .map-node {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 180px;
+  align-items: center;
+  gap: 0.75rem;
+  width: 224px;
   height: 64px;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--state);
-  background: var(--raised);
+  padding: 0 1.25rem 0 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--state) 45%, transparent);
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 32px 50%, color-mix(in srgb, var(--state) 26%, transparent), transparent 5.5rem),
+    var(--panel);
+  box-shadow: 0 0 2.75rem color-mix(in srgb, var(--state) 20%, transparent);
   font-size: 0.875rem;
   line-height: 1.3;
   cursor: pointer;
   transition:
-    background-color var(--quick),
+    box-shadow var(--quick),
     border-color var(--quick);
 }
 .map-node:hover {
-  background: var(--lifted);
+  border-color: var(--state);
+  box-shadow: 0 0 3.25rem color-mix(in srgb, var(--state) 45%, transparent);
 }
-.map-node[data-state="unknown"] {
-  border-left-style: dashed;
+/* the part as the Overview draws it: a ring with a dot; broken and empty when its health is not known */
+.map-node-ring {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 2.5px solid var(--state);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--state) 0 0.4rem, var(--ground) calc(0.4rem + 1px));
+}
+.map-node[data-state="unknown"] .map-node-ring {
+  border-style: dashed;
+  background: var(--ground);
+}
+.map-node-text {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
 }
 .map-node-name {
   font-weight: 650;
@@ -71,14 +129,34 @@
   display: inline;
 }
 .map-node .health::before {
-  content: none; /* the part's own edge has the colour */
+  content: none; /* the part's own ring has the colour */
+}
+/* a small light runs along each arrow, the way it points */
+.map-light {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 3 200;
+  stroke-dashoffset: 5; /* before the line's start: not seen at rest */
+  pointer-events: none;
+  animation: map-travel 7s linear infinite;
+}
+@keyframes map-travel {
+  60%,
+  to {
+    stroke-dashoffset: -101;
+  }
+}
+.map-canvas[data-still="true"] .map-light {
+  display: none;
 }
 .react-flow__node:focus-visible {
   outline: none;
 }
 .react-flow__node:focus-visible .map-node {
   outline: 3px solid var(--copper);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 /* Walking a flow: this step in copper with a light on its line, the steps before it pale, the rest faded. */
 .react-flow__node.flow-other .map-node {
@@ -86,14 +164,25 @@
 }
 .react-flow__node.flow-current .map-node {
   border-color: var(--copper);
-  background: var(--lifted);
+  box-shadow: 0 0 3.5rem color-mix(in srgb, var(--copper) 45%, transparent);
 }
 .react-flow__node.flow-done .map-node {
   border-color: var(--text);
 }
-.react-flow__edge.flow-current .react-flow__edge-path {
+.react-flow__edge.animated.flow-current .react-flow__edge-path {
   stroke: var(--copper);
   stroke-width: 3;
+  stroke-dasharray: none; /* the light shows the way, not React Flow's moving dashes */
+  animation: none;
+}
+.react-flow__edge.animated.flow-current .map-light {
+  stroke-width: 7;
+  stroke-dasharray: 3 200;
+  animation: map-travel 2.4s linear infinite;
+  animation-delay: 0s !important; /* over the arrow's own place in the round */
+}
+.react-flow__edge:is(.flow-done, .flow-other) .map-light {
+  display: none;
 }
 .react-flow__edge.flow-done .react-flow__edge-path {
   stroke: var(--text);

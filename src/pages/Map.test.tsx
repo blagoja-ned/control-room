@@ -65,6 +65,16 @@ describe("Map page", () => {
     expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe("Part backups");
   });
 
+  it("tells the drawing to be still once the visitor stops the movement", async () => {
+    renderAt("/map");
+    const canvas = await screen.findByTestId("map-canvas", {}, { timeout: 10000 });
+    expect(canvas.dataset.still).toBe("false");
+    fireEvent.click(screen.getByRole("button", { name: "Stop the background" }));
+    expect(canvas.dataset.still).toBe("true"); // map.css hides the arrows' lights then
+    fireEvent.click(screen.getByRole("button", { name: "Let the background move" }));
+    expect(canvas.dataset.still).toBe("false");
+  });
+
   it("says so for a snapshot without parts", async () => {
     server.use(http.get(SNAPSHOT_PATH, () => HttpResponse.json({ ...recorded, parts: [], edges: [] })));
     renderAt("/map");

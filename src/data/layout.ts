@@ -1,5 +1,5 @@
 import type { ElkNode } from "elkjs/lib/elk-api";
-import { NODE_HEIGHT, NODE_WIDTH, type MapEdge, type MapNode, type PartGraph } from "./graph";
+import { GAP_X, NODE_HEIGHT, NODE_WIDTH, type MapEdge, type MapNode, type PartGraph } from "./graph";
 
 // The architecture map's automatic layout with ELK's layered algorithm.
 // The graph stays as `buildGraph` made it (nodes, edges, layers, the count of flows left off); each node's x
@@ -10,7 +10,9 @@ import { NODE_HEIGHT, NODE_WIDTH, type MapEdge, type MapNode, type PartGraph } f
 export const LAYOUT_OPTIONS: Record<string, string> = {
   "elk.algorithm": "layered",
   "elk.direction": "DOWN",
-  "elk.spacing.nodeNode": "40",
+  "elk.spacing.nodeNode": String(GAP_X),
+  "elk.spacing.edgeNode": "24", // room for a wide bend beside a part
+  "elk.layered.spacing.edgeNodeBetweenLayers": "24",
   "elk.layered.spacing.nodeNodeBetweenLayers": "80",
   "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
   "elk.randomSeed": "1",

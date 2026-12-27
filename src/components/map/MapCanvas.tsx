@@ -1,11 +1,12 @@
 import "@xyflow/react/dist/style.css";
 import "../../styles/map.css";
-import { Background, Controls, ReactFlow, useReactFlow, useStore } from "@xyflow/react";
+import { Controls, ReactFlow, useReactFlow, useStore } from "@xyflow/react";
 import { useEffect, useId, useMemo, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
 import type { FlowMarks } from "../../data/flows";
 import type { PartGraph } from "../../data/graph";
 import { cursorFor, focusCursor, isMapKey, moveCursor, type Cursor } from "../../data/mapKeys";
+import { useMotion } from "../backdrop/useMotion";
 import { PartNode } from "./PartNode";
 import { RoutedEdge } from "./RoutedEdge";
 import { toFlow } from "./toFlow";
@@ -16,6 +17,8 @@ const edgeTypes = { routed: RoutedEdge };
 // On a narrow screen the whole map would be too small to read: it opens larger, and is moved by touch.
 const READABLE = 0.7;
 const NARROW = 640;
+// The buttons stand under the parts, not on them.
+const FIT = { minZoom: READABLE, maxZoom: 1.4, padding: { x: "5%", top: "24px", bottom: "72px" } } as const;
 
 /** On a narrow screen, brings the parts of the flow's current step into view. */
 function FollowFlow({ marks }: { marks?: FlowMarks }) {
@@ -38,6 +41,7 @@ function partIdOf(target: EventTarget): string | undefined {
 export function MapCanvas({ graph, marks }: { graph: PartGraph; marks?: FlowMarks }) {
   const navigate = useNavigate();
   const helpId = useId();
+  const { still } = useMotion();
   // the cursor as last set; `cursorFor` fits it to the graph drawn now (a part that left the map gives way)
   const [kept, setKept] = useState<Cursor>();
   const [said, setSaid] = useState("");
@@ -77,7 +81,7 @@ export function MapCanvas({ graph, marks }: { graph: PartGraph; marks?: FlowMark
       <p className="visually-hidden" aria-live="polite" data-testid="map-said">
         {said}
       </p>
-      <div className="map-canvas" data-testid="map-canvas" onKeyDown={onKeyDown} onFocus={onFocus}>
+      <div className="map-canvas" data-testid="map-canvas" data-still={still} onKeyDown={onKeyDown} onFocus={onFocus}>
         <ReactFlow
           aria-label="Map of the parts"
           nodes={flow.nodes}
@@ -90,15 +94,14 @@ export function MapCanvas({ graph, marks }: { graph: PartGraph; marks?: FlowMark
           edgesFocusable={false}
           onNodeClick={(_, node) => void navigate(`/parts/${node.id}`)}
           fitView
-          fitViewOptions={{ minZoom: READABLE }}
+          fitViewOptions={FIT}
           zoomOnScroll={false} // the wheel scrolls the page; the buttons and a pinch zoom the map
           preventScrolling={false}
           colorMode="dark"
           minZoom={0.3}
           maxZoom={2}
         >
-          <Background />
-          <Controls showInteractive={false} />
+          <Controls showInteractive={false} orientation="horizontal" fitViewOptions={FIT} />
           <FollowFlow marks={marks} />
         </ReactFlow>
       </div>

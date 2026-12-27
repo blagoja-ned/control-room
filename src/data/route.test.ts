@@ -1,10 +1,30 @@
 import { describe, expect, it } from "vitest";
 import recorded from "../mocks/snapshot.json";
-import { buildGraph, NODE_HEIGHT, NODE_WIDTH } from "./graph";
+import { buildGraph, NODE_HEIGHT, NODE_WIDTH, type Point } from "./graph";
 import { layoutGraph } from "./layout";
 import { routePath } from "./route";
 import { parseSnapshot } from "./snapshot";
 import { keepPlaces } from "./stable";
+
+/** Points along a path of routePath's: its M, L and Q commands, each stretch in 40 steps. */
+function pointsOn(path: string): Point[] {
+  const out: Point[] = [];
+  let at: Point = { x: 0, y: 0 };
+  for (const [, command, numbers] of path.matchAll(/([MLQ]) ([^MLQ]+)/g)) {
+    const n = numbers.trim().split(" ").map(Number);
+    const end = { x: n[n.length - 2], y: n[n.length - 1] };
+    const bend = command === "Q" ? { x: n[0], y: n[1] } : { x: (at.x + end.x) / 2, y: (at.y + end.y) / 2 };
+    if (command === "M") out.push(end);
+    else
+      for (let t = 0.025; t <= 1.0001; t += 0.025)
+        out.push({
+          x: (1 - t) ** 2 * at.x + 2 * (1 - t) * t * bend.x + t ** 2 * end.x,
+          y: (1 - t) ** 2 * at.y + 2 * (1 - t) * t * bend.y + t ** 2 * end.y,
+        });
+    at = end;
+  }
+  return out;
+}
 
 describe("routePath", () => {
   it("rounds a corner and goes straight without one", () => {
@@ -36,6 +56,22 @@ describe("the layout's routes", () => {
         }
       }
     }
+  });
+
+  it("stay clear of those parts when drawn, with their bends cut round", async () => {
+    const graph = await layoutGraph(buildGraph(parseSnapshot(recorded)));
+    let bends = 0;
+    for (const e of graph.edges) {
+      const drawn = pointsOn(routePath(e.route!));
+      bends += e.route!.length - 2;
+      for (const n of graph.nodes.filter((p) => p.id !== e.source && p.id !== e.target)) {
+        const under = drawn.filter(
+          (p) => p.x > n.x && p.x < n.x + NODE_WIDTH && p.y > n.y && p.y < n.y + NODE_HEIGHT,
+        );
+        expect(under, `${e.id} is drawn under ${n.id}`).toEqual([]);
+      }
+    }
+    expect(bends).toBeGreaterThan(0);
   });
 
   it("stay while no part moves, and are dropped when one does", async () => {

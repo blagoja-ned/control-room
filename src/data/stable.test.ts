@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import recorded from "../mocks/snapshot.json";
-import { buildGraph, NODE_HEIGHT, NODE_WIDTH, type PartGraph } from "./graph";
+import { buildGraph, GAP_X, NODE_HEIGHT, NODE_WIDTH, type PartGraph } from "./graph";
 import { layoutGraph } from "./layout";
 import { parseSnapshot, type Edge, type Part, type Snapshot } from "./snapshot";
 import { keepPlaces, keptIds, sameShape } from "./stable";
@@ -94,13 +94,14 @@ describe("two snapshots in a row", () => {
     const g = (ids: string[], edges: [string, string][]): PartGraph =>
       buildGraph({ ...first, parts: ids.map(part), edges: edges.map(([from, to]) => ({ from, to })) });
     const before = g(["aa", "bb"], []);
-    // fresh: aa 0, zz 220, bb 440; the kept parts were shifted by 0 and -220, so zz first lands at 110, on aa and
+    // one place is a part and its gap wide. fresh: aa 0, zz 1, bb 2; the kept parts were shifted by 0 and -1, so zz
+    // first lands at a half, on aa and
     // bb, and steps right twice
     const fresh = g(["aa", "zz", "bb"], []);
     const after = keepPlaces(before, fresh);
     expect(at(after, "aa")).toEqual(at(before, "aa"));
     expect(at(after, "bb")).toEqual(at(before, "bb"));
-    expect(at(after, "zz")).toEqual([110 + 2 * (NODE_WIDTH + 40), at(fresh, "zz")[1]]);
+    expect(at(after, "zz")).toEqual([2.5 * (NODE_WIDTH + GAP_X), at(fresh, "zz")[1]]);
     expect(overlaps(after)).toEqual([]);
   });
 

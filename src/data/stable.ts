@@ -1,11 +1,9 @@
-import { NODE_HEIGHT, NODE_WIDTH, type MapNode, type PartGraph } from "./graph";
+import { GAP_X, NODE_HEIGHT, NODE_WIDTH, type MapNode, type PartGraph } from "./graph";
 
 // Stable places on the architecture map between snapshots. The system sends a new snapshot
 // several times a day; most only change a part's health. A part whose flows are the same as on the map drawn
 // before keeps its place there, so the reader's picture of the map holds; only a new part, or one whose flows
 // changed, takes a new place, near its neighbours and clear of every part already placed.
-
-const GAP_X = 40;
 
 /** A part's flows, in and out, as one text; two parts with the same text have the same neighbours. */
 function flowsKey(graph: PartGraph): Map<string, string> {

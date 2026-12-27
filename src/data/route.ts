@@ -1,7 +1,7 @@
 import type { Point } from "./graph";
 
 /** An SVG path along the points with its corners rounded; a short stretch gets a smaller radius, so none overlap. */
-export function routePath(points: readonly Point[], radius = 12): string {
+export function routePath(points: readonly Point[], radius = 22): string {
   const [first, ...rest] = points;
   if (first === undefined) return "";
   const parts = [`M ${first.x} ${first.y}`];

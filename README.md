@@ -37,6 +37,8 @@ The map is built from data, not drawn by hand, and has to stay readable when the
 - `src/data/flows.ts` walks a named flow step by step.
 
 These files are plain functions with their own tests; the components in `src/components/map/` only show the result.
+The map has no frame: it lies on the page's moving background across the whole window (`src/styles/map.css`), and a
+small light runs along each arrow the way it points.
 
 ## Design
 The background is the system's own work: a slow current in which every light is one recorded run, its colour the result
