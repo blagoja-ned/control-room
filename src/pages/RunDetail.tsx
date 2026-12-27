@@ -58,7 +58,7 @@ export function RunDetail() {
   // Only a run id's own form is repeated in the heading; any other text in the address is not shown.
   const title = RUN_ID_RE.test(runId) ? `Run ${runId}` : "Run";
   return (
-    <Page title={title} className="detail">
+    <Page title={title} detail>
       <SnapshotGate>{(snapshot) => <RunBody snapshot={snapshot} runId={runId} />}</SnapshotGate>
     </Page>
   );

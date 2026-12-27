@@ -90,7 +90,7 @@ export function StepDetail() {
   // Only a step id's own form is repeated in the heading; any other text in the address is not shown.
   const title = STEP_ID_RE.test(stepId) ? `Step ${stepId}` : "Step";
   return (
-    <Page title={title} className="detail">
+    <Page title={title} detail>
       <SnapshotGate>{(snapshot) => <StepBody snapshot={snapshot} stepId={stepId} />}</SnapshotGate>
     </Page>
   );

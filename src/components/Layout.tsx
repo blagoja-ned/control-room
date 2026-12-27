@@ -1,21 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../auth/session";
-
-const links = [
-  { to: "/", label: "Overview" },
-  { to: "/runs", label: "Runs" },
-  { to: "/plan", label: "Plan" },
-  { to: "/map", label: "Map" },
-  { to: "/projects", label: "Projects" },
-];
-
-/** The navigation link an address belongs to: a detail page counts as its list, a part's page as the map. */
-export function sectionOf(pathname: string): string | null {
-  const first = pathname.split("/")[1] ?? "";
-  const path = first === "parts" ? "/map" : `/${first}`;
-  return links.some((l) => l.to === path) ? path : null;
-}
+import { SECTIONS, sectionOf } from "../data/sections";
 
 function SignOut() {
   const { status, client } = useAuth();
@@ -67,7 +53,7 @@ export function Layout() {
         </p>
         <nav aria-label="Main">
           <ul>
-            {links.map((l) => (
+            {SECTIONS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} aria-current={l.to === current ? "page" : undefined}>
                   {l.label}

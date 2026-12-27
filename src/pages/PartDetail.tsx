@@ -57,7 +57,7 @@ export function PartDetail() {
   // Only a part id's own form is repeated in the heading; any other text in the address is not shown.
   const title = PART_ID_RE.test(partId) ? `Part ${partId}` : "Part";
   return (
-    <Page title={title} className="detail">
+    <Page title={title} detail>
       <SnapshotGate>{(snapshot) => <PartBody snapshot={snapshot} partId={partId} />}</SnapshotGate>
     </Page>
   );

@@ -1,6 +1,6 @@
 import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { sectionOf } from "./components/Layout";
+import { sectionOf } from "./data/sections";
 import { fakeAuth } from "./test/fakeAuth";
 import { renderAt } from "./test/render";
 

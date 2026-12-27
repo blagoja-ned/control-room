@@ -14,6 +14,7 @@ sign-in with invite-only registration. The live site is a demo: it shows one rea
   *Replay*, or drag the slider, to play the 200 recorded runs; click a mark to open its run.
 - **Map** (the hard part, below): pick a flow and walk it, or Tab into the map and use the arrow keys.
 - **Runs** and **Plan:** the filters live in the address, so a filtered view can be shared and Back undoes a change.
+- **A run, a step or a part:** *Back* above the heading goes one step back, to the list as it was filtered.
 - **`/register`** looks like a server error on purpose; see *Sign-in*.
 
 ## Stack
