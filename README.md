@@ -28,8 +28,8 @@ against a stubbed network only: no database is set up yet, and the system does n
 React + TypeScript, built with Vite; React Router for the routes; TanStack Query for server data (caching,
 loading, error and refetch states); MSW for the recorded snapshot in the browser (development) and in the tests;
 Vitest and React Testing Library for the tests; Supabase for sign-in (supabase-js), with one read-only table of
-snapshots and one function for invite keys (`supabase/`, see its README). Cloudflare Pages hosts the site: it builds
-the public `main` branch with `npm run build` and serves `dist/`, with `VITE_MOCKS=on` and no Supabase settings.
+snapshots and two functions, for invite keys and for receiving a snapshot (`supabase/`, see its README). Cloudflare
+Pages hosts the site: it builds the public `main` branch with `npm run build` and serves `dist/`, with `VITE_MOCKS=on` and no Supabase settings.
 
 ## The hard part: the architecture map
 The map is built from data, not drawn by hand, and has to stay readable when the data changes.
