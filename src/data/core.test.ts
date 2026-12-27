@@ -29,7 +29,9 @@ describe("the runs' ring", () => {
     const length = (m: (typeof marks)[number]) => fromCentre(m.to) - fromCentre(m.from);
     const byDuration = [...marks].sort((a, b) => a.run.duration_s! - b.run.duration_s!);
     expect(length(byDuration.at(-1)!)).toBeCloseTo(CORE.longest, 0);
-    expect(length(byDuration[0])).toBeCloseTo(CORE.shortest, 0);
+    for (const m of marks) expect(length(m)).toBeGreaterThan(CORE.shortest - 0.05);
+    const [none] = runMarks([run("2026-12-01T00:00:00Z", 0), run("2026-12-01T01:00:00Z", 900)]);
+    expect(length(none)).toBeCloseTo(CORE.shortest, 0);
     expect(length(byDuration[150])).toBeGreaterThan(length(byDuration[50]));
   });
 
@@ -41,11 +43,14 @@ describe("the runs' ring", () => {
   });
 
   it("labels a day at its first run, and leaves out a day too short for its label", () => {
+    const day = (date: string, n: number) =>
+      Array.from({ length: n }, (_, i) => run(`${date}T08:${String(i).padStart(2, "0")}:00Z`, 60));
+    // one run only on 30 November: the label there is the busy 4 December's
+    const known = runMarks([...day("2026-11-29", 40), ...day("2026-11-30", 1), ...day("2026-12-04", 40), ...day("2026-12-05", 40)]);
+    expect(dayLabels(known).map((l) => l.text)).toEqual(["29 Nov", "4 Dec", "5 Dec"]);
+    // the recorded runs: labels far enough apart, each a day that has runs, the newest day among them
     const labels = dayLabels(marks);
-    expect(labels[0].text).toBe("29 Nov");
-    const days = new Set(snapshot.runs.map((r) => r.start.slice(0, 10)));
-    expect(days.has("2026-11-30")).toBe(true); // one run only: the label there is the busy 4 December's
-    expect(labels.map((l) => l.text)).toEqual(["29 Nov", "4 Dec", "5 Dec", "6 Dec", "7 Dec"]);
+    expect(labels.at(-1)!.day).toBe(marks.at(-1)!.run.start.slice(0, 10));
     const angles = labels.map((l) => marks.find((m) => m.run.start.startsWith(l.day))!.angle);
     for (let i = 1; i < angles.length; i++) expect(angles[i] - angles[i - 1]).toBeGreaterThanOrEqual(9);
   });

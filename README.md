@@ -7,7 +7,7 @@ A read-only web dashboard of an AI agent system: what the system is doing now, i
 
 Status: all screens of the proposal are done (Overview, Runs, Plan, Map, Projects and their detail pages), and so is
 sign-in with invite-only registration. The live site is a demo: it shows one real snapshot of the system, recorded on
-7 December 2026. Reading fresh snapshots from the database is a later step.
+27 December 2026. Reading fresh snapshots from the database is a later step.
 
 ## What to look at first
 - **Overview:** the drawing is made from the snapshot. Rest on a part in the list to light its data flows; press

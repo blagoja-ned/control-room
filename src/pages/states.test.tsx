@@ -2,6 +2,7 @@ import { act, fireEvent, screen } from "@testing-library/react";
 import { delay, http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SNAPSHOT_PATH } from "../data/api";
+import { formatTime } from "../data/format";
 import { snapshotKey, STALE_AFTER_MS } from "../data/useSnapshot";
 import recorded from "../mocks/snapshot.json";
 import { renderAt } from "../test/render";
@@ -90,7 +91,7 @@ describe("a demo build", () => {
   it("shows the recorded snapshot's time without calling it out of date", async () => {
     vi.setSystemTime(TAKEN + 30 * 24 * 60 * 60 * 1000);
     renderAt("/runs", undefined, { auth: null, demo: true });
-    expect(await screen.findByText("Data as of 2026-12-07 07:23 UTC")).toBeTruthy();
+    expect(await screen.findByText(`Data as of ${formatTime(recorded.as_of)}`)).toBeTruthy();
     expect(screen.queryByText(STALE)).toBeNull();
     expect(screen.getByRole("note").textContent).toContain("recorded");
   });

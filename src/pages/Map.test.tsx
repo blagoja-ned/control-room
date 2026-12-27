@@ -2,6 +2,7 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SNAPSHOT_PATH } from "../data/api";
+import { formatTime } from "../data/format";
 import { buildGraph } from "../data/graph";
 import { parseSnapshot } from "../data/snapshot";
 import recorded from "../mocks/snapshot.json";
@@ -103,7 +104,7 @@ describe("a part's page", () => {
     const details = document.querySelector("dl.details") as HTMLElement;
     expect(details.textContent).toContain("service");
     expect(details.textContent).toContain("ok");
-    expect(details.textContent).toContain("2026-12-07 07:16 UTC");
+    expect(details.textContent).toContain(formatTime(recorded.parts.find((p) => p.id === "owner-channel")!.read_at!));
 
     const sends = screen.getByRole("heading", { name: "Uses" }).nextElementSibling as HTMLElement;
     expect(within(sends).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/parts/broker-link"]);

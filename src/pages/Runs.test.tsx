@@ -59,8 +59,10 @@ describe("Runs", () => {
     fireEvent.change(screen.getByRole("combobox", { name: "Result" }), { target: { value: "no step" } });
     expect(router.state.location.search).toBe("?result=no+step");
     const noStep = recorded.runs.filter((r) => r.result === "no step").length;
-    expect(await shownRunIds()).toHaveLength(noStep);
-    expect(screen.getByText(`Showing ${noStep} of ${noStep} matching runs, out of ${recorded.runs.length}.`)).toBeTruthy();
+    const shown = Math.min(noStep, ROWS); // a page of them at a time
+    expect(shown).toBeGreaterThan(0);
+    expect(await shownRunIds()).toHaveLength(shown);
+    expect(screen.getByText(`Showing ${shown} of ${noStep} matching runs, out of ${recorded.runs.length}.`)).toBeTruthy();
 
     fireEvent.click(screen.getByRole("link", { name: "Clear filters and sort" }));
     expect(router.state.location.search).toBe("");

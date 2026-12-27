@@ -58,10 +58,14 @@ describe("the replay", () => {
     const { slider, drawing } = await openCore();
     expect(slider.value).toBe(String(total));
     expect(later(drawing)).toBe(0);
-    fireEvent.change(slider, { target: { value: "3" } });
-    expect(later(drawing)).toBe(total - 3);
-    expect(slider.getAttribute("aria-valuetext")).toMatch(new RegExp(`^run 3 of ${total}, 2026-11-29 `));
-    expect(drawing.querySelector(".core-readout")!.textContent).toContain(recorded.runs[2].step_id);
+    // a run that worked on a step, and one that did not
+    for (const at of [recorded.runs.findIndex((r) => r.step_id !== null), recorded.runs.findIndex((r) => r.step_id === null)]) {
+      const run = recorded.runs[at];
+      fireEvent.change(slider, { target: { value: String(at + 1) } });
+      expect(later(drawing)).toBe(total - at - 1);
+      expect(slider.getAttribute("aria-valuetext")).toMatch(new RegExp(`^run ${at + 1} of ${total}, ${run.start.slice(0, 10)} `));
+      expect(drawing.querySelector(".core-readout")!.textContent).toContain(run.step_id ?? "No step");
+    }
   });
 
   it("plays from the first run, pauses, and stops by itself at the newest", async () => {

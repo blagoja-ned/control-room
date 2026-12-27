@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { HttpError, SNAPSHOT_PATH } from "../data/api";
+import { formatTime } from "../data/format";
 import { SnapshotError } from "../data/snapshot";
 import { isOld, makeQueryClient, snapshotKey, STALE_AFTER_MS } from "../data/useSnapshot";
 import recorded from "../mocks/snapshot.json";
@@ -67,7 +68,7 @@ describe("SnapshotGate", () => {
     renderGate(TAKEN + STALE_AFTER_MS + 1000);
     expect(await screen.findByText(`parts: ${recorded.parts.length}`)).toBeTruthy();
     expect(screen.getByRole("status").textContent).toBe(
-      "This data is from 2026-12-07 07:23 UTC and may be out of date.",
+      `This data is from ${formatTime(recorded.as_of)} and may be out of date.`,
     );
   });
 
@@ -77,7 +78,7 @@ describe("SnapshotGate", () => {
     answer(503);
     await act(() => client.refetchQueries({ queryKey: snapshotKey }));
     expect((await screen.findByRole("status")).textContent).toBe(
-      "The latest refresh failed. This data is from 2026-12-07 07:23 UTC and may be out of date.",
+      `The latest refresh failed. This data is from ${formatTime(recorded.as_of)} and may be out of date.`,
     );
     expect(screen.getByText(`parts: ${recorded.parts.length}`)).toBeTruthy();
   });

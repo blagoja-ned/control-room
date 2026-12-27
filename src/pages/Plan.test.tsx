@@ -16,7 +16,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const plan = recorded.plan as PlanStep[];
+const recordedPlan = recorded.plan as PlanStep[];
+const plan = recordedPlan;
 const milestones = plan.filter((s) => s.parent_id === null);
 
 /** The step ids shown in the tree, in page order, and which of them match the filter. */
@@ -70,6 +71,14 @@ describe("Plan", () => {
     ["waiting", ["waiting"]],
     ["done", ["done"]],
   ])("filters to %s steps from the address, keeping the way down to them", async (filter, statuses) => {
+    // The recorded plan may have no open step at some moment, so two of its steps without steps below are made open here.
+    const leaves = recordedPlan.filter((s) => s.parent_id !== null && !recordedPlan.some((c) => c.parent_id === s.step_id));
+    const [one, two] = [leaves[0].step_id, leaves[1].step_id];
+    const plan = recordedPlan.map((s): PlanStep => {
+      if (s.step_id === one) return { ...s, status: "open", waiting: null };
+      return s.step_id === two ? { ...s, status: "in work", waiting: null } : s;
+    });
+    server.use(http.get(SNAPSHOT_PATH, () => HttpResponse.json({ ...recorded, plan })));
     renderAt(`/plan?show=${filter}`);
     const shown = await shownSteps();
     const want = plan.filter((s) => statuses.includes(s.status)).map((s) => s.step_id);

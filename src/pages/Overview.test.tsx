@@ -2,6 +2,7 @@ import { screen, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SNAPSHOT_PATH } from "../data/api";
+import { formatTime } from "../data/format";
 import recorded from "../mocks/snapshot.json";
 import { server } from "../test/server";
 import { renderAt } from "../test/render";
@@ -33,7 +34,7 @@ describe("Overview", () => {
     expect(within(parts).getByRole("link", { name: first.name }).getAttribute("href")).toBe(`/parts/${first.id}`);
 
     const usage = section("Usage limit");
-    expect(usage.textContent).toContain(`${recorded.usage.five_hour.pct}% used, resets 2026-12-07 11:40 UTC`);
+    expect(usage.textContent).toContain(`${recorded.usage.five_hour.pct}% used, resets ${formatTime(recorded.usage.five_hour.resets_at)}`);
     expect(within(usage).getAllByRole("meter")).toHaveLength(2);
 
     const newest = [...recorded.runs].sort((a, b) => b.start.localeCompare(a.start)).slice(0, 5);

@@ -1,14 +1,14 @@
 {
- "as_of": "2026-12-07T07:23:40Z",
+ "as_of": "2026-12-27T16:29:13Z",
  "schema": 1,
  "usage": {
   "five_hour": {
-   "pct": 16.0,
-   "resets_at": "2026-12-07T11:40:00Z"
+   "pct": 82.0,
+   "resets_at": "2026-12-27T18:10:00Z"
   },
   "seven_day": {
-   "pct": 19.0,
-   "resets_at": "2026-12-09T23:00:00Z"
+   "pct": 9.0,
+   "resets_at": "2026-12-30T23:00:00Z"
   }
  },
  "parts": [
@@ -17,42 +17,42 @@
    "name": "Run scheduler",
    "kind": "scheduled job",
    "state": "ok",
-   "read_at": "2026-12-07T07:16:52Z"
+   "read_at": "2026-12-27T16:28:25Z"
   },
   {
    "id": "tests",
    "name": "Test watch",
    "kind": "scheduled job",
    "state": "ok",
-   "read_at": "2026-12-07T07:16:52Z"
+   "read_at": "2026-12-27T16:28:25Z"
   },
   {
    "id": "backups",
    "name": "Backups",
    "kind": "scheduled job",
    "state": "ok",
-   "read_at": "2026-12-07T07:16:52Z"
+   "read_at": "2026-12-27T16:28:25Z"
   },
   {
    "id": "backup-copy",
    "name": "Off-site backup copy",
    "kind": "scheduled job",
    "state": "ok",
-   "read_at": "2026-12-07T07:16:52Z"
+   "read_at": "2026-12-27T16:28:25Z"
   },
   {
    "id": "owner-channel",
    "name": "Owner channel",
    "kind": "service",
    "state": "ok",
-   "read_at": "2026-12-07T07:16:52Z"
+   "read_at": "2026-12-27T16:28:25Z"
   },
   {
    "id": "usage-guard",
    "name": "Usage guard",
    "kind": "guard",
    "state": "ok",
-   "read_at": "2026-12-07T07:23:40Z"
+   "read_at": "2026-12-27T16:29:13Z"
   },
   {
    "id": "broker-link",
@@ -105,1804 +105,1804 @@
  ],
  "runs": [
   {
-   "run_id": "20261129T082826Z",
-   "step_id": "NH5.2",
+   "run_id": "20261215T215906Z",
+   "step_id": null,
    "kind": "work",
-   "start": "2026-11-29T08:28:26Z",
-   "end": "2026-11-29T09:12:28Z",
-   "duration_s": 2642,
+   "start": "2026-12-15T21:59:06Z",
+   "end": "2026-12-15T21:59:08Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261215T222906Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-15T22:29:06Z",
+   "end": "2026-12-15T22:29:08Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261215T225906Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-15T22:59:06Z",
+   "end": "2026-12-15T22:59:08Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261215T232906Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-15T23:29:06Z",
+   "end": "2026-12-15T23:29:08Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261215T235906Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-15T23:59:06Z",
+   "end": "2026-12-15T23:59:08Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T002908Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T00:29:08Z",
+   "end": "2026-12-16T00:29:10Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T005926Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T00:59:26Z",
+   "end": "2026-12-16T00:59:29Z",
+   "duration_s": 3,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T012926Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T01:29:26Z",
+   "end": "2026-12-16T01:29:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T015926Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T01:59:26Z",
+   "end": "2026-12-16T01:59:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T022926Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T02:29:26Z",
+   "end": "2026-12-16T02:29:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T025926Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T02:59:26Z",
+   "end": "2026-12-16T02:59:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T033026Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T03:30:26Z",
+   "end": "2026-12-16T03:30:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T040026Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T04:00:26Z",
+   "end": "2026-12-16T04:00:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T043126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T04:31:26Z",
+   "end": "2026-12-16T04:31:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T050126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T05:01:26Z",
+   "end": "2026-12-16T05:01:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T053126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T05:31:26Z",
+   "end": "2026-12-16T05:31:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T060126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T06:01:26Z",
+   "end": "2026-12-16T06:01:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T063126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T06:31:26Z",
+   "end": "2026-12-16T06:31:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T070126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T07:01:26Z",
+   "end": "2026-12-16T07:01:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T073126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T07:31:26Z",
+   "end": "2026-12-16T07:31:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T080126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T08:01:26Z",
+   "end": "2026-12-16T08:01:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T083126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T08:31:26Z",
+   "end": "2026-12-16T08:31:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T090126Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T09:01:26Z",
+   "end": "2026-12-16T09:01:28Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T093236Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T09:32:36Z",
+   "end": "2026-12-16T09:32:38Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T100236Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T10:02:36Z",
+   "end": "2026-12-16T10:02:38Z",
+   "duration_s": 2,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T102403Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T10:24:03Z",
+   "end": "2026-12-16T10:24:06Z",
+   "duration_s": 3,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T105406Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T10:54:06Z",
+   "end": "2026-12-16T10:54:09Z",
+   "duration_s": 3,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T112516Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T11:25:16Z",
+   "end": "2026-12-16T11:25:19Z",
+   "duration_s": 3,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T115516Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T11:55:16Z",
+   "end": "2026-12-16T11:55:19Z",
+   "duration_s": 3,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T122516Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T12:25:16Z",
+   "end": "2026-12-16T12:25:19Z",
+   "duration_s": 3,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T125516Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-16T12:55:16Z",
+   "end": "2026-12-16T12:57:27Z",
+   "duration_s": 131,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261216T125829Z",
+   "step_id": "NC2x",
+   "kind": "work",
+   "start": "2026-12-16T12:58:29Z",
+   "end": "2026-12-16T13:08:49Z",
+   "duration_s": 620,
    "result": "done"
   },
   {
-   "run_id": "20261129T091330Z",
-   "step_id": "NH5.2",
+   "run_id": "20261219T123758Z",
+   "step_id": "NM1.4r18",
+   "kind": "review",
+   "start": "2026-12-19T12:37:58Z",
+   "end": "2026-12-19T12:54:28Z",
+   "duration_s": 990,
+   "result": "failed"
+  },
+  {
+   "run_id": "20261219T130444Z",
+   "step_id": "NM1.4r19",
+   "kind": "review",
+   "start": "2026-12-19T13:04:44Z",
+   "end": "2026-12-19T13:13:51Z",
+   "duration_s": 547,
+   "result": "done"
+  },
+  {
+   "run_id": "20261219T131454Z",
+   "step_id": "NH1.5d",
+   "kind": "work",
+   "start": "2026-12-19T13:14:54Z",
+   "end": "2026-12-19T13:26:32Z",
+   "duration_s": 698,
+   "result": "done"
+  },
+  {
+   "run_id": "20261219T132735Z",
+   "step_id": "NM1.4r20",
+   "kind": "review",
+   "start": "2026-12-19T13:27:35Z",
+   "end": "2026-12-19T13:31:13Z",
+   "duration_s": 218,
+   "result": "done"
+  },
+  {
+   "run_id": "20261219T133217Z",
+   "step_id": "NM1.34",
+   "kind": "work",
+   "start": "2026-12-19T13:32:17Z",
+   "end": "2026-12-19T13:32:26Z",
+   "duration_s": 9,
+   "result": "done"
+  },
+  {
+   "run_id": "20261219T162037Z",
+   "step_id": "NM1.34",
+   "kind": "work",
+   "start": "2026-12-19T16:20:37Z",
+   "end": "2026-12-19T16:24:35Z",
+   "duration_s": 238,
+   "result": "done"
+  },
+  {
+   "run_id": "20261219T162537Z",
+   "step_id": "NM1.34",
    "kind": "check",
-   "start": "2026-11-29T09:13:30Z",
-   "end": "2026-11-29T09:20:40Z",
-   "duration_s": 430,
+   "start": "2026-12-19T16:25:37Z",
+   "end": "2026-12-19T16:26:54Z",
+   "duration_s": 77,
    "result": "done"
   },
   {
-   "run_id": "20261129T092143Z",
-   "step_id": "NH5.2",
+   "run_id": "20261219T162756Z",
+   "step_id": "NM1.36",
    "kind": "work",
-   "start": "2026-11-29T09:21:43Z",
-   "end": "2026-11-29T09:29:32Z",
-   "duration_s": 469,
+   "start": "2026-12-19T16:27:56Z",
+   "end": "2026-12-19T16:34:29Z",
+   "duration_s": 393,
    "result": "done"
   },
   {
-   "run_id": "20261129T093033Z",
-   "step_id": "NH5.2",
+   "run_id": "20261219T163531Z",
+   "step_id": "NC2x",
    "kind": "check",
-   "start": "2026-11-29T09:30:33Z",
-   "end": "2026-11-29T09:33:38Z",
-   "duration_s": 185,
+   "start": "2026-12-19T16:35:31Z",
+   "end": "2026-12-19T16:37:49Z",
+   "duration_s": 138,
    "result": "done"
   },
   {
-   "run_id": "20261129T093446Z",
-   "step_id": "NH6.2",
-   "kind": "work",
-   "start": "2026-11-29T09:34:46Z",
-   "end": "2026-11-29T09:38:59Z",
-   "duration_s": 253,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T094000Z",
-   "step_id": "NH6.2",
+   "run_id": "20261219T163851Z",
+   "step_id": "NH1.5d",
    "kind": "check",
-   "start": "2026-11-29T09:40:00Z",
-   "end": "2026-11-29T09:41:11Z",
-   "duration_s": 71,
+   "start": "2026-12-19T16:38:51Z",
+   "end": "2026-12-19T16:42:44Z",
+   "duration_s": 233,
    "result": "done"
   },
   {
-   "run_id": "20261129T094213Z",
-   "step_id": "NH6.2",
+   "run_id": "20261219T164346Z",
+   "step_id": "NH1.5d",
    "kind": "work",
-   "start": "2026-11-29T09:42:13Z",
-   "end": "2026-11-29T09:48:35Z",
-   "duration_s": 382,
+   "start": "2026-12-19T16:43:46Z",
+   "end": "2026-12-19T16:44:58Z",
+   "duration_s": 72,
    "result": "done"
   },
   {
-   "run_id": "20261129T110044Z",
-   "step_id": "NH6.2",
+   "run_id": "20261219T164600Z",
+   "step_id": "NM1.36",
    "kind": "check",
-   "start": "2026-11-29T11:00:44Z",
-   "end": "2026-11-29T11:03:35Z",
-   "duration_s": 171,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T110446Z",
-   "step_id": "NH6.2",
-   "kind": "work",
-   "start": "2026-11-29T11:04:46Z",
-   "end": "2026-11-29T11:15:35Z",
-   "duration_s": 649,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T111646Z",
-   "step_id": "NH6.2",
-   "kind": "check",
-   "start": "2026-11-29T11:16:46Z",
-   "end": "2026-11-29T11:19:52Z",
-   "duration_s": 186,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T112054Z",
-   "step_id": "NH5.3",
-   "kind": "work",
-   "start": "2026-11-29T11:20:54Z",
-   "end": "2026-11-29T11:34:34Z",
-   "duration_s": 820,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T113536Z",
-   "step_id": "NH5.3",
-   "kind": "check",
-   "start": "2026-11-29T11:35:36Z",
-   "end": "2026-11-29T11:37:36Z",
-   "duration_s": 120,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T113839Z",
-   "step_id": "NH6.1",
-   "kind": "work",
-   "start": "2026-11-29T11:38:39Z",
-   "end": "2026-11-29T11:48:31Z",
-   "duration_s": 592,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T114932Z",
-   "step_id": "NH6.1",
-   "kind": "check",
-   "start": "2026-11-29T11:49:32Z",
-   "end": "2026-11-29T11:55:43Z",
-   "duration_s": 371,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T115645Z",
-   "step_id": "NH6.1",
-   "kind": "work",
-   "start": "2026-11-29T11:56:45Z",
-   "end": "2026-11-29T12:20:21Z",
-   "duration_s": 1416,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T122122Z",
-   "step_id": "NH6.1",
-   "kind": "check",
-   "start": "2026-11-29T12:21:22Z",
-   "end": "2026-11-29T12:27:58Z",
-   "duration_s": 396,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T122900Z",
-   "step_id": "NH6.1",
-   "kind": "work",
-   "start": "2026-11-29T12:29:00Z",
-   "end": "2026-11-29T12:32:09Z",
+   "start": "2026-12-19T16:46:00Z",
+   "end": "2026-12-19T16:49:09Z",
    "duration_s": 189,
    "result": "done"
   },
   {
-   "run_id": "20261129T123311Z",
-   "step_id": "NH6.1",
-   "kind": "work",
-   "start": "2026-11-29T12:33:11Z",
-   "end": "2026-11-29T12:58:48Z",
-   "duration_s": 1537,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T125950Z",
-   "step_id": "NH6.1",
-   "kind": "check",
-   "start": "2026-11-29T12:59:50Z",
-   "end": "2026-11-29T13:08:53Z",
-   "duration_s": 543,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T130956Z",
-   "step_id": "NH6.1",
-   "kind": "work",
-   "start": "2026-11-29T13:09:56Z",
-   "end": "2026-11-29T13:42:41Z",
-   "duration_s": 1965,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T134343Z",
-   "step_id": "NH6.1",
-   "kind": "check",
-   "start": "2026-11-29T13:43:43Z",
-   "end": "2026-11-29T13:52:08Z",
-   "duration_s": 505,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T135311Z",
-   "step_id": "NH6.1",
-   "kind": "work",
-   "start": "2026-11-29T13:53:11Z",
-   "end": "2026-11-29T13:55:17Z",
-   "duration_s": 126,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T135619Z",
-   "step_id": "NH6.3",
-   "kind": "work",
-   "start": "2026-11-29T13:56:19Z",
-   "end": "2026-11-29T14:05:38Z",
-   "duration_s": 559,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T140640Z",
-   "step_id": "NH6.3",
-   "kind": "check",
-   "start": "2026-11-29T14:06:40Z",
-   "end": "2026-11-29T14:09:40Z",
-   "duration_s": 180,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T141043Z",
-   "step_id": "NH6.3",
-   "kind": "work",
-   "start": "2026-11-29T14:10:43Z",
-   "end": "2026-11-29T14:21:43Z",
-   "duration_s": 660,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T142245Z",
-   "step_id": "NH6.3",
-   "kind": "check",
-   "start": "2026-11-29T14:22:45Z",
-   "end": "2026-11-29T14:25:17Z",
-   "duration_s": 152,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T142619Z",
-   "step_id": "NH6.3",
-   "kind": "work",
-   "start": "2026-11-29T14:26:19Z",
-   "end": "2026-11-29T14:33:53Z",
-   "duration_s": 454,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T143454Z",
-   "step_id": "NH6.3",
-   "kind": "check",
-   "start": "2026-11-29T14:34:54Z",
-   "end": "2026-11-29T14:38:17Z",
-   "duration_s": 203,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T143920Z",
-   "step_id": "NH6.3",
-   "kind": "work",
-   "start": "2026-11-29T14:39:20Z",
-   "end": "2026-11-29T14:40:42Z",
-   "duration_s": 82,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T144144Z",
-   "step_id": "NH4.5",
-   "kind": "work",
-   "start": "2026-11-29T14:41:44Z",
-   "end": "2026-11-29T14:47:53Z",
-   "duration_s": 369,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T144855Z",
-   "step_id": "NH4.5",
-   "kind": "check",
-   "start": "2026-11-29T14:48:55Z",
-   "end": "2026-11-29T14:50:46Z",
-   "duration_s": 111,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T145149Z",
-   "step_id": "NH5.7",
-   "kind": "work",
-   "start": "2026-11-29T14:51:49Z",
-   "end": "2026-11-29T14:59:39Z",
-   "duration_s": 470,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T150041Z",
-   "step_id": "NH5.7",
-   "kind": "check",
-   "start": "2026-11-29T15:00:41Z",
-   "end": "2026-11-29T15:02:31Z",
-   "duration_s": 110,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T150336Z",
-   "step_id": "NH5.7",
-   "kind": "work",
-   "start": "2026-11-29T15:03:36Z",
-   "end": "2026-11-29T15:12:15Z",
-   "duration_s": 519,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T151317Z",
-   "step_id": "NH5.7",
-   "kind": "check",
-   "start": "2026-11-29T15:13:17Z",
-   "end": "2026-11-29T15:16:25Z",
-   "duration_s": 188,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T151728Z",
-   "step_id": "NM1.4r9",
+   "run_id": "20261219T165012Z",
+   "step_id": "NM1.4r21",
    "kind": "review",
-   "start": "2026-11-29T15:17:28Z",
-   "end": "2026-11-29T15:30:08Z",
-   "duration_s": 760,
+   "start": "2026-12-19T16:50:12Z",
+   "end": "2026-12-19T16:59:59Z",
+   "duration_s": 587,
    "result": "done"
   },
   {
-   "run_id": "20261129T153110Z",
-   "step_id": "NM1.17",
+   "run_id": "20261219T170103Z",
+   "step_id": "NM1.35",
    "kind": "work",
-   "start": "2026-11-29T15:31:10Z",
-   "end": "2026-11-29T15:34:24Z",
-   "duration_s": 194,
+   "start": "2026-12-19T17:01:03Z",
+   "end": "2026-12-19T17:17:46Z",
+   "duration_s": 1003,
    "result": "done"
   },
   {
-   "run_id": "20261129T153526Z",
-   "step_id": "NM1.17",
+   "run_id": "20261219T171856Z",
+   "step_id": "NH1.5d",
    "kind": "check",
-   "start": "2026-11-29T15:35:26Z",
-   "end": "2026-11-29T15:37:19Z",
-   "duration_s": 113,
+   "start": "2026-12-19T17:18:56Z",
+   "end": "2026-12-19T17:22:44Z",
+   "duration_s": 228,
    "result": "done"
   },
   {
-   "run_id": "20261129T153821Z",
-   "step_id": "NM1.18",
-   "kind": "work",
-   "start": "2026-11-29T15:38:21Z",
-   "end": "2026-11-29T15:40:47Z",
-   "duration_s": 146,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T154149Z",
-   "step_id": "NP6.1",
-   "kind": "work",
-   "start": "2026-11-29T15:41:49Z",
-   "end": "2026-11-29T15:47:10Z",
-   "duration_s": 321,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T154811Z",
-   "step_id": "NP6.2",
-   "kind": "work",
-   "start": "2026-11-29T15:48:11Z",
-   "end": "2026-11-29T15:59:02Z",
-   "duration_s": 651,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T160004Z",
-   "step_id": "NP6.3",
-   "kind": "work",
-   "start": "2026-11-29T16:00:04Z",
-   "end": "2026-11-29T16:08:30Z",
-   "duration_s": 506,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T160931Z",
-   "step_id": "NP6.4",
-   "kind": "work",
-   "start": "2026-11-29T16:09:31Z",
-   "end": "2026-11-29T16:29:49Z",
-   "duration_s": 1218,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T163050Z",
-   "step_id": "NP6.4",
+   "run_id": "20261219T172346Z",
+   "step_id": "NM1.35",
    "kind": "check",
-   "start": "2026-11-29T16:30:50Z",
-   "end": "2026-11-29T16:34:06Z",
-   "duration_s": 196,
+   "start": "2026-12-19T17:23:46Z",
+   "end": "2026-12-19T17:28:44Z",
+   "duration_s": 298,
    "result": "done"
   },
   {
-   "run_id": "20261129T163508Z",
-   "step_id": "NH5.7",
+   "run_id": "20261219T172947Z",
+   "step_id": "NC2",
    "kind": "work",
-   "start": "2026-11-29T16:35:08Z",
-   "end": "2026-11-29T16:46:36Z",
-   "duration_s": 688,
+   "start": "2026-12-19T17:29:47Z",
+   "end": "2026-12-19T17:55:22Z",
+   "duration_s": 1535,
    "result": "done"
   },
   {
-   "run_id": "20261129T164737Z",
-   "step_id": "NH5.7",
+   "run_id": "20261219T212036Z",
+   "step_id": "NC2",
    "kind": "check",
-   "start": "2026-11-29T16:47:37Z",
-   "end": "2026-11-29T16:50:03Z",
-   "duration_s": 146,
+   "start": "2026-12-19T21:20:36Z",
+   "end": "2026-12-19T21:45:23Z",
+   "duration_s": 1487,
    "result": "done"
   },
   {
-   "run_id": "20261129T165104Z",
-   "step_id": "NH5.7",
+   "run_id": "20261219T214626Z",
+   "step_id": "NC2",
    "kind": "work",
-   "start": "2026-11-29T16:51:04Z",
-   "end": "2026-11-29T16:55:47Z",
-   "duration_s": 283,
+   "start": "2026-12-19T21:46:26Z",
+   "end": "2026-12-19T21:51:56Z",
+   "duration_s": 330,
    "result": "done"
   },
   {
-   "run_id": "20261129T165648Z",
-   "step_id": "NH5.7",
+   "run_id": "20261219T215257Z",
+   "step_id": "NC2",
    "kind": "check",
-   "start": "2026-11-29T16:56:48Z",
-   "end": "2026-11-29T17:00:01Z",
-   "duration_s": 193,
+   "start": "2026-12-19T21:52:57Z",
+   "end": "2026-12-19T21:55:43Z",
+   "duration_s": 166,
    "result": "done"
   },
   {
-   "run_id": "20261129T170103Z",
-   "step_id": "NH5.7",
+   "run_id": "20261219T215645Z",
+   "step_id": "NC2",
    "kind": "work",
-   "start": "2026-11-29T17:01:03Z",
-   "end": "2026-11-29T17:36:29Z",
-   "duration_s": 2126,
+   "start": "2026-12-19T21:56:45Z",
+   "end": "2026-12-19T22:19:42Z",
+   "duration_s": 1377,
    "result": "done"
   },
   {
-   "run_id": "20261129T173731Z",
-   "step_id": "NH5.7",
+   "run_id": "20261219T222044Z",
+   "step_id": "NC2",
    "kind": "check",
-   "start": "2026-11-29T17:37:31Z",
-   "end": "2026-11-29T17:38:57Z",
-   "duration_s": 86,
+   "start": "2026-12-19T22:20:44Z",
+   "end": "2026-12-19T22:26:19Z",
+   "duration_s": 335,
    "result": "done"
   },
   {
-   "run_id": "20261129T173959Z",
-   "step_id": "NH5.7",
+   "run_id": "20261219T222722Z",
+   "step_id": "NC2",
    "kind": "work",
-   "start": "2026-11-29T17:39:59Z",
-   "end": "2026-11-29T17:57:36Z",
-   "duration_s": 1057,
+   "start": "2026-12-19T22:27:22Z",
+   "end": "2026-12-19T22:34:49Z",
+   "duration_s": 447,
    "result": "done"
   },
   {
-   "run_id": "20261129T175838Z",
-   "step_id": "NH5.7",
+   "run_id": "20261219T223551Z",
+   "step_id": "NC2",
    "kind": "check",
-   "start": "2026-11-29T17:58:38Z",
-   "end": "2026-11-29T18:06:41Z",
-   "duration_s": 483,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T180744Z",
-   "step_id": "NH5.7",
-   "kind": "work",
-   "start": "2026-11-29T18:07:44Z",
-   "end": "2026-11-29T18:45:02Z",
-   "duration_s": 2238,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T184603Z",
-   "step_id": "NH5.7",
-   "kind": "check",
-   "start": "2026-11-29T18:46:03Z",
-   "end": "2026-11-29T18:49:44Z",
-   "duration_s": 221,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T185046Z",
-   "step_id": "NH5.7",
-   "kind": "work",
-   "start": "2026-11-29T18:50:46Z",
-   "end": "2026-11-29T18:52:10Z",
-   "duration_s": 84,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T185312Z",
-   "step_id": "NH6.3d",
-   "kind": "work",
-   "start": "2026-11-29T18:53:12Z",
-   "end": "2026-11-29T18:57:30Z",
-   "duration_s": 258,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T185831Z",
-   "step_id": "NH6.3d",
-   "kind": "check",
-   "start": "2026-11-29T18:58:31Z",
-   "end": "2026-11-29T19:00:25Z",
-   "duration_s": 114,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T190136Z",
-   "step_id": "NH5.6",
-   "kind": "work",
-   "start": "2026-11-29T19:01:36Z",
-   "end": "2026-11-29T20:05:30Z",
-   "duration_s": 3834,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T200631Z",
-   "step_id": "NH5.6",
-   "kind": "check",
-   "start": "2026-11-29T20:06:31Z",
-   "end": "2026-11-29T20:08:51Z",
-   "duration_s": 140,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T200953Z",
-   "step_id": "NH1.2b",
-   "kind": "work",
-   "start": "2026-11-29T20:09:53Z",
-   "end": "2026-11-29T20:10:46Z",
-   "duration_s": 53,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T201148Z",
-   "step_id": "NH1.2c",
-   "kind": "work",
-   "start": "2026-11-29T20:11:48Z",
-   "end": "2026-11-29T20:17:04Z",
-   "duration_s": 316,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T201806Z",
-   "step_id": "NH1.2c",
-   "kind": "check",
-   "start": "2026-11-29T20:18:06Z",
-   "end": "2026-11-29T20:33:31Z",
-   "duration_s": 925,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T203433Z",
-   "step_id": "NH1.2c",
-   "kind": "work",
-   "start": "2026-11-29T20:34:33Z",
-   "end": "2026-11-29T21:09:50Z",
-   "duration_s": 2117,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T211052Z",
-   "step_id": "NH1.2c",
-   "kind": "check",
-   "start": "2026-11-29T21:10:52Z",
-   "end": "2026-11-29T21:29:33Z",
-   "duration_s": 1121,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T213036Z",
-   "step_id": "NH1.6",
-   "kind": "work",
-   "start": "2026-11-29T21:30:36Z",
-   "end": "2026-11-29T21:34:28Z",
-   "duration_s": 232,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T213529Z",
-   "step_id": "NH1.6",
-   "kind": "check",
-   "start": "2026-11-29T21:35:29Z",
-   "end": "2026-11-29T21:37:36Z",
-   "duration_s": 127,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T213846Z",
-   "step_id": "NE2.2",
-   "kind": "work",
-   "start": "2026-11-29T21:38:46Z",
-   "end": "2026-11-29T21:42:47Z",
-   "duration_s": 241,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T214349Z",
-   "step_id": "NE2.2",
-   "kind": "work",
-   "start": "2026-11-29T21:43:49Z",
-   "end": "2026-11-29T21:50:54Z",
-   "duration_s": 425,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T215156Z",
-   "step_id": "NE2.2",
-   "kind": "check",
-   "start": "2026-11-29T21:51:56Z",
-   "end": "2026-11-29T21:54:22Z",
-   "duration_s": 146,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T215525Z",
-   "step_id": "NE2.2",
-   "kind": "work",
-   "start": "2026-11-29T21:55:25Z",
-   "end": "2026-11-29T21:56:48Z",
-   "duration_s": 83,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T215750Z",
-   "step_id": "NP5.3",
-   "kind": "work",
-   "start": "2026-11-29T21:57:50Z",
-   "end": "2026-11-29T22:03:40Z",
-   "duration_s": 350,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T220442Z",
-   "step_id": "NP7.1",
-   "kind": "work",
-   "start": "2026-11-29T22:04:42Z",
-   "end": "2026-11-29T22:12:00Z",
-   "duration_s": 438,
-   "result": "done"
-  },
-  {
-   "run_id": "20261129T221301Z",
-   "step_id": "NP2.1",
-   "kind": "work",
-   "start": "2026-11-29T22:13:01Z",
-   "end": "2026-11-29T22:17:07Z",
-   "duration_s": 246,
-   "result": "done"
-  },
-  {
-   "run_id": "20261130T041536Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-11-30T04:15:36Z",
-   "end": "2026-11-30T04:18:23Z",
-   "duration_s": 167,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261204T114516Z",
-   "step_id": "NB1b",
-   "kind": "work",
-   "start": "2026-12-04T11:45:16Z",
-   "end": "2026-12-04T12:07:49Z",
-   "duration_s": 1353,
-   "result": "done"
-  },
-  {
-   "run_id": "20261204T120850Z",
-   "step_id": "NB1b",
-   "kind": "check",
-   "start": "2026-12-04T12:08:50Z",
-   "end": "2026-12-04T12:17:47Z",
-   "duration_s": 537,
-   "result": "done"
-  },
-  {
-   "run_id": "20261204T121850Z",
-   "step_id": "NB1b",
-   "kind": "work",
-   "start": "2026-12-04T12:18:50Z",
-   "end": "2026-12-04T12:32:16Z",
-   "duration_s": 806,
-   "result": "done"
-  },
-  {
-   "run_id": "20261204T123326Z",
-   "step_id": "NB1b",
-   "kind": "check",
-   "start": "2026-12-04T12:33:26Z",
-   "end": "2026-12-04T12:41:34Z",
-   "duration_s": 488,
-   "result": "done"
-  },
-  {
-   "run_id": "20261204T124237Z",
-   "step_id": "NB1b",
-   "kind": "work",
-   "start": "2026-12-04T12:42:37Z",
-   "end": "2026-12-04T12:57:55Z",
-   "duration_s": 918,
-   "result": "done"
-  },
-  {
-   "run_id": "20261204T125856Z",
-   "step_id": "NB1b",
-   "kind": "check",
-   "start": "2026-12-04T12:58:56Z",
-   "end": "2026-12-04T13:01:52Z",
-   "duration_s": 176,
-   "result": "done"
-  },
-  {
-   "run_id": "20261204T130254Z",
-   "step_id": "NB1b",
-   "kind": "work",
-   "start": "2026-12-04T13:02:54Z",
-   "end": "2026-12-04T13:03:32Z",
-   "duration_s": 38,
-   "result": "done"
-  },
-  {
-   "run_id": "20261204T133343Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-04T13:33:43Z",
-   "end": "2026-12-04T13:35:36Z",
-   "duration_s": 113,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261204T140406Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-04T14:04:06Z",
-   "end": "2026-12-04T14:04:35Z",
-   "duration_s": 29,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261204T143443Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-04T14:34:43Z",
-   "end": "2026-12-04T14:35:07Z",
-   "duration_s": 24,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261204T160326Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-04T16:03:26Z",
-   "end": "2026-12-04T16:03:50Z",
-   "duration_s": 24,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261204T220546Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-04T22:05:46Z",
-   "end": "2026-12-04T22:06:07Z",
-   "duration_s": 21,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261205T040216Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-05T04:02:16Z",
-   "end": "2026-12-05T04:02:37Z",
-   "duration_s": 21,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261205T100436Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-05T10:04:36Z",
-   "end": "2026-12-05T10:06:42Z",
-   "duration_s": 126,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261205T100746Z",
-   "step_id": "NH6.1",
-   "kind": "work",
-   "start": "2026-12-05T10:07:46Z",
-   "end": "2026-12-05T10:48:01Z",
-   "duration_s": 2415,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T104908Z",
-   "step_id": "NM1.4r10",
-   "kind": "review",
-   "start": "2026-12-05T10:49:08Z",
-   "end": "2026-12-05T11:05:12Z",
-   "duration_s": 964,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T110615Z",
-   "step_id": "NM1.19",
-   "kind": "work",
-   "start": "2026-12-05T11:06:15Z",
-   "end": "2026-12-05T11:20:34Z",
-   "duration_s": 859,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T112136Z",
-   "step_id": "NH6.1",
-   "kind": "check",
-   "start": "2026-12-05T11:21:36Z",
-   "end": "2026-12-05T11:47:32Z",
-   "duration_s": 1556,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T114834Z",
-   "step_id": "NM1.19",
-   "kind": "check",
-   "start": "2026-12-05T11:48:34Z",
-   "end": "2026-12-05T11:53:09Z",
-   "duration_s": 275,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T115411Z",
-   "step_id": "NM1.19",
-   "kind": "work",
-   "start": "2026-12-05T11:54:11Z",
-   "end": "2026-12-05T11:56:32Z",
-   "duration_s": 141,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T115734Z",
-   "step_id": "NM1.19",
-   "kind": "check",
-   "start": "2026-12-05T11:57:34Z",
-   "end": "2026-12-05T12:01:10Z",
-   "duration_s": 216,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T120213Z",
-   "step_id": "NP6.5",
-   "kind": "work",
-   "start": "2026-12-05T12:02:13Z",
-   "end": "2026-12-05T12:08:12Z",
-   "duration_s": 359,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T120914Z",
-   "step_id": "NP6.5",
-   "kind": "check",
-   "start": "2026-12-05T12:09:14Z",
-   "end": "2026-12-05T12:10:34Z",
-   "duration_s": 80,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T121136Z",
-   "step_id": "NM1.20",
-   "kind": "work",
-   "start": "2026-12-05T12:11:36Z",
-   "end": "2026-12-05T12:24:47Z",
-   "duration_s": 791,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T122556Z",
-   "step_id": "NM1.20",
-   "kind": "check",
-   "start": "2026-12-05T12:25:56Z",
-   "end": "2026-12-05T12:34:51Z",
-   "duration_s": 535,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T123554Z",
-   "step_id": "NM1.21",
-   "kind": "work",
-   "start": "2026-12-05T12:35:54Z",
-   "end": "2026-12-05T12:37:12Z",
-   "duration_s": 78,
-   "result": "done"
-  },
-  {
-   "run_id": "20261205T160052Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-05T16:00:52Z",
-   "end": "2026-12-05T16:02:38Z",
+   "start": "2026-12-19T22:35:51Z",
+   "end": "2026-12-19T22:37:37Z",
    "duration_s": 106,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261205T160346Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-05T16:03:46Z",
-   "end": "2026-12-05T16:04:03Z",
-   "duration_s": 17,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261205T163436Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-05T16:34:36Z",
-   "end": "2026-12-05T16:35:02Z",
-   "duration_s": 26,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261205T221146Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-05T22:11:46Z",
-   "end": "2026-12-05T22:12:04Z",
-   "duration_s": 18,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T013006Z",
-   "step_id": "NH1.6b",
-   "kind": "work",
-   "start": "2026-12-06T01:30:06Z",
-   "end": "2026-12-06T01:30:51Z",
-   "duration_s": 45,
    "result": "done"
   },
   {
-   "run_id": "20261206T040036Z",
-   "step_id": "NH3.2b",
+   "run_id": "20261219T223840Z",
+   "step_id": "NC2",
    "kind": "work",
-   "start": "2026-12-06T04:00:36Z",
-   "end": "2026-12-06T04:08:13Z",
-   "duration_s": 457,
+   "start": "2026-12-19T22:38:40Z",
+   "end": "2026-12-19T22:39:16Z",
+   "duration_s": 36,
    "result": "done"
   },
   {
-   "run_id": "20261206T040915Z",
-   "step_id": "NH3.2b",
-   "kind": "check",
-   "start": "2026-12-06T04:09:15Z",
-   "end": "2026-12-06T04:10:24Z",
-   "duration_s": 69,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T051036Z",
-   "step_id": "NH5.1b",
-   "kind": "work",
-   "start": "2026-12-06T05:10:36Z",
-   "end": "2026-12-06T05:14:22Z",
-   "duration_s": 226,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T051526Z",
-   "step_id": "NH5.1",
-   "kind": "work",
-   "start": "2026-12-06T05:15:26Z",
-   "end": "2026-12-06T05:23:41Z",
-   "duration_s": 495,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T052442Z",
-   "step_id": "NH5.1",
-   "kind": "check",
-   "start": "2026-12-06T05:24:42Z",
-   "end": "2026-12-06T05:27:29Z",
-   "duration_s": 167,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T052831Z",
-   "step_id": "NH5.1",
-   "kind": "work",
-   "start": "2026-12-06T05:28:31Z",
-   "end": "2026-12-06T05:34:31Z",
-   "duration_s": 360,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T053532Z",
-   "step_id": "NH5.1",
-   "kind": "check",
-   "start": "2026-12-06T05:35:32Z",
-   "end": "2026-12-06T05:37:00Z",
-   "duration_s": 88,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T070136Z",
+   "run_id": "20261220T070136Z",
    "step_id": null,
    "kind": "work",
-   "start": "2026-12-06T07:01:36Z",
-   "end": "2026-12-06T07:01:55Z",
-   "duration_s": 19,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T100346Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T10:03:46Z",
-   "end": "2026-12-06T10:04:12Z",
-   "duration_s": 26,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T111906Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T11:19:06Z",
-   "end": "2026-12-06T11:20:46Z",
-   "duration_s": 100,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T112156Z",
-   "step_id": "NP6.3",
-   "kind": "work",
-   "start": "2026-12-06T11:21:56Z",
-   "end": "2026-12-06T11:26:51Z",
-   "duration_s": 295,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T112756Z",
-   "step_id": "NP6.4",
-   "kind": "work",
-   "start": "2026-12-06T11:27:56Z",
-   "end": "2026-12-06T11:33:03Z",
-   "duration_s": 307,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T113406Z",
-   "step_id": "NP6.4",
-   "kind": "check",
-   "start": "2026-12-06T11:34:06Z",
-   "end": "2026-12-06T11:35:05Z",
-   "duration_s": 59,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T122615Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T12:26:15Z",
-   "end": "2026-12-06T12:27:49Z",
-   "duration_s": 94,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T122856Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T12:28:56Z",
-   "end": "2026-12-06T12:29:12Z",
-   "duration_s": 16,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T131146Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T13:11:46Z",
-   "end": "2026-12-06T13:13:10Z",
-   "duration_s": 84,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T131416Z",
-   "step_id": "NS1.6",
-   "kind": "work",
-   "start": "2026-12-06T13:14:16Z",
-   "end": "2026-12-06T13:47:29Z",
-   "duration_s": 1993,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T134831Z",
-   "step_id": "NS1.6",
-   "kind": "check",
-   "start": "2026-12-06T13:48:31Z",
-   "end": "2026-12-06T13:57:26Z",
-   "duration_s": 535,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T144102Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T14:41:02Z",
-   "end": "2026-12-06T14:41:19Z",
-   "duration_s": 17,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T144222Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T14:42:22Z",
-   "end": "2026-12-06T14:43:36Z",
-   "duration_s": 74,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T144446Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T14:44:46Z",
-   "end": "2026-12-06T14:45:05Z",
-   "duration_s": 19,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T145705Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T14:57:05Z",
-   "end": "2026-12-06T15:00:16Z",
-   "duration_s": 191,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T150126Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T15:01:26Z",
-   "end": "2026-12-06T15:02:00Z",
-   "duration_s": 34,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T153517Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T15:35:17Z",
-   "end": "2026-12-06T15:38:52Z",
-   "duration_s": 215,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T153954Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T15:39:54Z",
-   "end": "2026-12-06T15:40:37Z",
-   "duration_s": 43,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T154239Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T15:42:39Z",
-   "end": "2026-12-06T15:43:31Z",
-   "duration_s": 52,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T154433Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T15:44:33Z",
-   "end": "2026-12-06T15:44:49Z",
-   "duration_s": 16,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T154533Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T15:45:33Z",
-   "end": "2026-12-06T15:47:25Z",
-   "duration_s": 112,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T154826Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T15:48:26Z",
-   "end": "2026-12-06T15:48:52Z",
-   "duration_s": 26,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T155101Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T15:51:01Z",
-   "end": "2026-12-06T15:52:08Z",
-   "duration_s": 67,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T155316Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T15:53:16Z",
-   "end": "2026-12-06T15:53:30Z",
-   "duration_s": 14,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T161048Z",
-   "step_id": "NH1.6b",
-   "kind": "work",
-   "start": "2026-12-06T16:10:48Z",
-   "end": "2026-12-06T16:12:02Z",
-   "duration_s": 74,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T161321Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T16:13:21Z",
-   "end": "2026-12-06T16:15:56Z",
-   "duration_s": 155,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T161657Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T16:16:57Z",
-   "end": "2026-12-06T16:17:18Z",
-   "duration_s": 21,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T204950Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T20:49:50Z",
-   "end": "2026-12-06T20:50:41Z",
-   "duration_s": 51,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T205146Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T20:51:46Z",
-   "end": "2026-12-06T20:53:33Z",
-   "duration_s": 107,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T205436Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T20:54:36Z",
-   "end": "2026-12-06T20:56:06Z",
-   "duration_s": 90,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T205910Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T20:59:10Z",
-   "end": "2026-12-06T21:03:48Z",
-   "duration_s": 278,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T210450Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T21:04:50Z",
-   "end": "2026-12-06T21:05:18Z",
-   "duration_s": 28,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T210749Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T21:07:49Z",
-   "end": "2026-12-06T21:10:17Z",
-   "duration_s": 148,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T211119Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T21:11:19Z",
-   "end": "2026-12-06T21:12:23Z",
-   "duration_s": 64,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T211628Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T21:16:28Z",
-   "end": "2026-12-06T21:23:46Z",
-   "duration_s": 438,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T212448Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T21:24:48Z",
-   "end": "2026-12-06T21:25:10Z",
-   "duration_s": 22,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T215513Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T21:55:13Z",
-   "end": "2026-12-06T21:56:17Z",
-   "duration_s": 64,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T215958Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T21:59:58Z",
-   "end": "2026-12-06T22:01:09Z",
-   "duration_s": 71,
-   "result": "no step"
-  },
-  {
-   "run_id": "20261206T220210Z",
-   "step_id": null,
-   "kind": "work",
-   "start": "2026-12-06T22:02:10Z",
-   "end": "2026-12-06T22:02:25Z",
+   "start": "2026-12-20T07:01:36Z",
+   "end": "2026-12-20T07:01:51Z",
    "duration_s": 15,
    "result": "no step"
   },
   {
-   "run_id": "20261206T220529Z",
+   "run_id": "20261221T070126Z",
    "step_id": null,
    "kind": "work",
-   "start": "2026-12-06T22:05:29Z",
-   "end": "2026-12-06T22:08:57Z",
-   "duration_s": 208,
+   "start": "2026-12-21T07:01:26Z",
+   "end": "2026-12-21T07:01:40Z",
+   "duration_s": 14,
    "result": "no step"
   },
   {
-   "run_id": "20261206T220959Z",
-   "step_id": "NB1c",
+   "run_id": "20261221T070246Z",
+   "step_id": null,
    "kind": "work",
-   "start": "2026-12-06T22:09:59Z",
-   "end": "2026-12-06T22:29:23Z",
-   "duration_s": 1164,
-   "result": "done"
+   "start": "2026-12-21T07:02:46Z",
+   "end": "2026-12-21T07:03:04Z",
+   "duration_s": 18,
+   "result": "no step"
   },
   {
-   "run_id": "20261206T223025Z",
-   "step_id": "NB1c",
-   "kind": "check",
-   "start": "2026-12-06T22:30:25Z",
-   "end": "2026-12-06T22:30:26Z",
-   "duration_s": 1,
-   "result": "stopped"
-  },
-  {
-   "run_id": "20261206T224109Z",
-   "step_id": "NB1c",
-   "kind": "check",
-   "start": "2026-12-06T22:41:09Z",
-   "end": "2026-12-06T22:41:10Z",
-   "duration_s": 1,
-   "result": "stopped"
-  },
-  {
-   "run_id": "20261206T225120Z",
-   "step_id": "NC2",
+   "run_id": "20261221T080846Z",
+   "step_id": null,
    "kind": "work",
-   "start": "2026-12-06T22:51:20Z",
-   "end": "2026-12-06T23:00:03Z",
-   "duration_s": 523,
+   "start": "2026-12-21T08:08:46Z",
+   "end": "2026-12-21T08:09:28Z",
+   "duration_s": 42,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261221T083926Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-21T08:39:26Z",
+   "end": "2026-12-21T08:39:54Z",
+   "duration_s": 28,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261221T182817Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-21T18:28:17Z",
+   "end": "2026-12-21T18:28:58Z",
+   "duration_s": 41,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261221T183006Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-21T18:30:06Z",
+   "end": "2026-12-21T18:30:22Z",
+   "duration_s": 16,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261221T183816Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-21T18:38:16Z",
+   "end": "2026-12-21T18:38:48Z",
+   "duration_s": 32,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261221T183956Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-21T18:39:56Z",
+   "end": "2026-12-21T18:40:12Z",
+   "duration_s": 16,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261221T185134Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-21T18:51:34Z",
+   "end": "2026-12-21T18:53:00Z",
+   "duration_s": 86,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261221T185406Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-21T18:54:06Z",
+   "end": "2026-12-21T18:54:26Z",
+   "duration_s": 20,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261221T185536Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-21T18:55:36Z",
+   "end": "2026-12-21T18:59:57Z",
+   "duration_s": 261,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261221T190102Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-21T19:01:02Z",
+   "end": "2026-12-21T19:01:18Z",
+   "duration_s": 16,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T002915Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T00:29:15Z",
+   "end": "2026-12-22T00:33:14Z",
+   "duration_s": 239,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T003416Z",
+   "step_id": "NH2.4b",
+   "kind": "work",
+   "start": "2026-12-22T00:34:16Z",
+   "end": "2026-12-22T00:49:57Z",
+   "duration_s": 941,
    "result": "done"
   },
   {
-   "run_id": "20261206T230105Z",
-   "step_id": "NC2",
-   "kind": "check",
-   "start": "2026-12-06T23:01:05Z",
-   "end": "2026-12-06T23:18:10Z",
-   "duration_s": 1025,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T231913Z",
-   "step_id": "NM1.4r11",
+   "run_id": "20261222T005100Z",
+   "step_id": "NM1.4r22",
    "kind": "review",
-   "start": "2026-12-06T23:19:13Z",
-   "end": "2026-12-06T23:30:04Z",
-   "duration_s": 651,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T233107Z",
-   "step_id": "NC0",
-   "kind": "work",
-   "start": "2026-12-06T23:31:07Z",
-   "end": "2026-12-06T23:37:06Z",
-   "duration_s": 359,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T233808Z",
-   "step_id": "NM1.22",
-   "kind": "work",
-   "start": "2026-12-06T23:38:08Z",
-   "end": "2026-12-06T23:44:38Z",
-   "duration_s": 390,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T234540Z",
-   "step_id": "NM1.22",
-   "kind": "check",
-   "start": "2026-12-06T23:45:40Z",
-   "end": "2026-12-06T23:47:54Z",
-   "duration_s": 134,
-   "result": "done"
-  },
-  {
-   "run_id": "20261206T234857Z",
-   "step_id": "NM1.23",
-   "kind": "work",
-   "start": "2026-12-06T23:48:57Z",
-   "end": "2026-12-07T00:08:57Z",
-   "duration_s": 1200,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T001000Z",
-   "step_id": "NB1c",
-   "kind": "check",
-   "start": "2026-12-07T00:10:00Z",
-   "end": "2026-12-07T00:15:02Z",
-   "duration_s": 302,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T001606Z",
-   "step_id": "NM1.23",
-   "kind": "check",
-   "start": "2026-12-07T00:16:06Z",
-   "end": "2026-12-07T00:18:30Z",
-   "duration_s": 144,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T001933Z",
-   "step_id": "NC2",
-   "kind": "work",
-   "start": "2026-12-07T00:19:33Z",
-   "end": "2026-12-07T00:22:32Z",
-   "duration_s": 179,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T002334Z",
-   "step_id": "NC2",
-   "kind": "check",
-   "start": "2026-12-07T00:23:34Z",
-   "end": "2026-12-07T00:32:24Z",
-   "duration_s": 530,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T003327Z",
-   "step_id": "NC2",
-   "kind": "work",
-   "start": "2026-12-07T00:33:27Z",
-   "end": "2026-12-07T00:36:59Z",
-   "duration_s": 212,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T003801Z",
-   "step_id": "NC2",
-   "kind": "check",
-   "start": "2026-12-07T00:38:01Z",
-   "end": "2026-12-07T00:46:41Z",
-   "duration_s": 520,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T004744Z",
-   "step_id": "NC2",
-   "kind": "work",
-   "start": "2026-12-07T00:47:44Z",
-   "end": "2026-12-07T00:56:57Z",
-   "duration_s": 553,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T005759Z",
-   "step_id": "NC2",
-   "kind": "check",
-   "start": "2026-12-07T00:57:59Z",
-   "end": "2026-12-07T01:02:15Z",
-   "duration_s": 256,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T010319Z",
-   "step_id": "NC2",
-   "kind": "work",
-   "start": "2026-12-07T01:03:19Z",
-   "end": "2026-12-07T01:10:14Z",
-   "duration_s": 415,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T011116Z",
-   "step_id": "NC2",
-   "kind": "check",
-   "start": "2026-12-07T01:11:16Z",
-   "end": "2026-12-07T01:13:04Z",
-   "duration_s": 108,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T011407Z",
-   "step_id": "NC2",
-   "kind": "work",
-   "start": "2026-12-07T01:14:07Z",
-   "end": "2026-12-07T01:26:04Z",
-   "duration_s": 717,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T012706Z",
-   "step_id": "NC2",
-   "kind": "check",
-   "start": "2026-12-07T01:27:06Z",
-   "end": "2026-12-07T01:35:55Z",
-   "duration_s": 529,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T013658Z",
-   "step_id": "NC2",
-   "kind": "work",
-   "start": "2026-12-07T01:36:58Z",
-   "end": "2026-12-07T01:50:36Z",
-   "duration_s": 818,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T015138Z",
-   "step_id": "NC2",
-   "kind": "check",
-   "start": "2026-12-07T01:51:38Z",
-   "end": "2026-12-07T01:53:05Z",
-   "duration_s": 87,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T015411Z",
-   "step_id": "NC2",
-   "kind": "work",
-   "start": "2026-12-07T01:54:11Z",
-   "end": "2026-12-07T02:05:19Z",
+   "start": "2026-12-22T00:51:00Z",
+   "end": "2026-12-22T01:02:08Z",
    "duration_s": 668,
    "result": "done"
   },
   {
-   "run_id": "20261207T020621Z",
-   "step_id": "NC2",
+   "run_id": "20261222T010311Z",
+   "step_id": "NC3a",
+   "kind": "work",
+   "start": "2026-12-22T01:03:11Z",
+   "end": "2026-12-22T01:16:50Z",
+   "duration_s": 819,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T011752Z",
+   "step_id": "NH2.4b",
    "kind": "check",
-   "start": "2026-12-07T02:06:21Z",
-   "end": "2026-12-07T02:07:51Z",
-   "duration_s": 90,
+   "start": "2026-12-22T01:17:52Z",
+   "end": "2026-12-22T01:20:28Z",
+   "duration_s": 156,
    "result": "done"
   },
   {
-   "run_id": "20261207T020854Z",
-   "step_id": "NC2",
-   "kind": "work",
-   "start": "2026-12-07T02:08:54Z",
-   "end": "2026-12-07T02:11:29Z",
-   "duration_s": 155,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T021231Z",
-   "step_id": "NC2",
-   "kind": "work",
-   "start": "2026-12-07T02:12:31Z",
-   "end": "2026-12-07T02:34:46Z",
-   "duration_s": 1335,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T023548Z",
-   "step_id": "NC2",
+   "run_id": "20261222T012131Z",
+   "step_id": "NC3a",
    "kind": "check",
-   "start": "2026-12-07T02:35:48Z",
-   "end": "2026-12-07T02:45:56Z",
-   "duration_s": 608,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T024706Z",
-   "step_id": "NC2",
-   "kind": "work",
-   "start": "2026-12-07T02:47:06Z",
-   "end": "2026-12-07T02:49:36Z",
+   "start": "2026-12-22T01:21:31Z",
+   "end": "2026-12-22T01:24:01Z",
    "duration_s": 150,
    "result": "done"
   },
   {
-   "run_id": "20261207T025037Z",
+   "run_id": "20261222T012504Z",
+   "step_id": "NC3b",
+   "kind": "work",
+   "start": "2026-12-22T01:25:04Z",
+   "end": "2026-12-22T02:58:19Z",
+   "duration_s": 5595,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T025926Z",
+   "step_id": "NC3b",
+   "kind": "check",
+   "start": "2026-12-22T02:59:26Z",
+   "end": "2026-12-22T03:04:53Z",
+   "duration_s": 327,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T030557Z",
+   "step_id": "NC2r",
+   "kind": "work",
+   "start": "2026-12-22T03:05:57Z",
+   "end": "2026-12-22T03:10:14Z",
+   "duration_s": 257,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T031116Z",
+   "step_id": "NC2r",
+   "kind": "check",
+   "start": "2026-12-22T03:11:16Z",
+   "end": "2026-12-22T03:12:34Z",
+   "duration_s": 78,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T031336Z",
+   "step_id": "NC2",
+   "kind": "work",
+   "start": "2026-12-22T03:13:36Z",
+   "end": "2026-12-22T03:20:07Z",
+   "duration_s": 391,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T032108Z",
    "step_id": "NC2",
    "kind": "check",
-   "start": "2026-12-07T02:50:37Z",
-   "end": "2026-12-07T02:52:06Z",
-   "duration_s": 89,
+   "start": "2026-12-22T03:21:08Z",
+   "end": "2026-12-22T03:24:30Z",
+   "duration_s": 202,
    "result": "done"
   },
   {
-   "run_id": "20261207T025308Z",
+   "run_id": "20261222T032533Z",
    "step_id": "NC2",
    "kind": "work",
-   "start": "2026-12-07T02:53:08Z",
-   "end": "2026-12-07T03:00:24Z",
-   "duration_s": 436,
+   "start": "2026-12-22T03:25:33Z",
+   "end": "2026-12-22T03:33:05Z",
+   "duration_s": 452,
    "result": "done"
   },
   {
-   "run_id": "20261207T030126Z",
+   "run_id": "20261222T033407Z",
    "step_id": "NC2",
    "kind": "check",
-   "start": "2026-12-07T03:01:26Z",
-   "end": "2026-12-07T03:03:25Z",
-   "duration_s": 119,
+   "start": "2026-12-22T03:34:07Z",
+   "end": "2026-12-22T03:39:03Z",
+   "duration_s": 296,
    "result": "done"
   },
   {
-   "run_id": "20261207T030428Z",
-   "step_id": "NC1",
+   "run_id": "20261222T034006Z",
+   "step_id": "NC2",
    "kind": "work",
-   "start": "2026-12-07T03:04:28Z",
-   "end": "2026-12-07T03:07:20Z",
-   "duration_s": 172,
+   "start": "2026-12-22T03:40:06Z",
+   "end": "2026-12-22T03:43:18Z",
+   "duration_s": 192,
    "result": "done"
   },
   {
-   "run_id": "20261207T030822Z",
-   "step_id": "NC1",
+   "run_id": "20261222T034420Z",
+   "step_id": "NC2",
    "kind": "check",
-   "start": "2026-12-07T03:08:22Z",
-   "end": "2026-12-07T03:09:18Z",
-   "duration_s": 56,
+   "start": "2026-12-22T03:44:20Z",
+   "end": "2026-12-22T03:49:56Z",
+   "duration_s": 336,
    "result": "done"
   },
   {
-   "run_id": "20261207T031021Z",
-   "step_id": "NC1",
+   "run_id": "20261222T035059Z",
+   "step_id": "NC2",
    "kind": "work",
-   "start": "2026-12-07T03:10:21Z",
-   "end": "2026-12-07T03:31:11Z",
-   "duration_s": 1250,
+   "start": "2026-12-22T03:50:59Z",
+   "end": "2026-12-22T03:53:12Z",
+   "duration_s": 133,
    "result": "done"
   },
   {
-   "run_id": "20261207T033213Z",
-   "step_id": "NC1",
-   "kind": "check",
-   "start": "2026-12-07T03:32:13Z",
-   "end": "2026-12-07T03:40:58Z",
-   "duration_s": 525,
-   "result": "done"
-  },
-  {
-   "run_id": "20261207T034200Z",
-   "step_id": "NC1",
+   "run_id": "20261222T035414Z",
+   "step_id": "NC2yb2",
    "kind": "work",
-   "start": "2026-12-07T03:42:00Z",
-   "end": "2026-12-07T04:28:30Z",
-   "duration_s": 2790,
+   "start": "2026-12-22T03:54:14Z",
+   "end": "2026-12-22T03:55:42Z",
+   "duration_s": 88,
    "result": "done"
   },
   {
-   "run_id": "20261207T042936Z",
-   "step_id": "NC1",
+   "run_id": "20261222T035645Z",
+   "step_id": "NC2yb2",
    "kind": "check",
-   "start": "2026-12-07T04:29:36Z",
-   "end": "2026-12-07T04:42:00Z",
-   "duration_s": 744,
+   "start": "2026-12-22T03:56:45Z",
+   "end": "2026-12-22T03:58:20Z",
+   "duration_s": 95,
    "result": "done"
   },
   {
-   "run_id": "20261207T044303Z",
-   "step_id": "NC1",
+   "run_id": "20261222T035923Z",
+   "step_id": "NC2y2",
    "kind": "work",
-   "start": "2026-12-07T04:43:03Z",
-   "end": "2026-12-07T06:37:09Z",
-   "duration_s": 6846,
+   "start": "2026-12-22T03:59:23Z",
+   "end": "2026-12-22T04:04:25Z",
+   "duration_s": 302,
    "result": "done"
   },
   {
-   "run_id": "20261207T063816Z",
-   "step_id": "NC1",
+   "run_id": "20261222T040536Z",
+   "step_id": "NC2y2",
    "kind": "check",
-   "start": "2026-12-07T06:38:16Z",
-   "end": "2026-12-07T06:39:21Z",
-   "duration_s": 65,
+   "start": "2026-12-22T04:05:36Z",
+   "end": "2026-12-22T04:07:48Z",
+   "duration_s": 132,
    "result": "done"
   },
   {
-   "run_id": "20261207T064023Z",
-   "step_id": "NC1",
+   "run_id": "20261222T040857Z",
+   "step_id": "NC2y3",
    "kind": "work",
-   "start": "2026-12-07T06:40:23Z",
-   "end": "2026-12-07T06:47:22Z",
-   "duration_s": 419,
+   "start": "2026-12-22T04:08:57Z",
+   "end": "2026-12-22T04:14:15Z",
+   "duration_s": 318,
    "result": "done"
   },
   {
-   "run_id": "20261207T064824Z",
-   "step_id": "NC1",
+   "run_id": "20261222T041516Z",
+   "step_id": "NC2y3",
    "kind": "check",
-   "start": "2026-12-07T06:48:24Z",
-   "end": "2026-12-07T06:49:58Z",
-   "duration_s": 94,
+   "start": "2026-12-22T04:15:16Z",
+   "end": "2026-12-22T04:18:20Z",
+   "duration_s": 184,
    "result": "done"
   },
   {
-   "run_id": "20261207T065101Z",
-   "step_id": "NC1",
+   "run_id": "20261222T041922Z",
+   "step_id": "NC2y3",
    "kind": "work",
-   "start": "2026-12-07T06:51:01Z",
-   "end": "2026-12-07T07:02:35Z",
-   "duration_s": 694,
+   "start": "2026-12-22T04:19:22Z",
+   "end": "2026-12-22T04:25:27Z",
+   "duration_s": 365,
    "result": "done"
   },
   {
-   "run_id": "20261207T070337Z",
-   "step_id": "NC1",
+   "run_id": "20261222T042628Z",
+   "step_id": "NC2y3",
    "kind": "check",
-   "start": "2026-12-07T07:03:37Z",
-   "end": "2026-12-07T07:05:04Z",
+   "start": "2026-12-22T04:26:28Z",
+   "end": "2026-12-22T04:27:45Z",
+   "duration_s": 77,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T042847Z",
+   "step_id": "NC2y3e",
+   "kind": "work",
+   "start": "2026-12-22T04:28:47Z",
+   "end": "2026-12-22T04:34:32Z",
+   "duration_s": 345,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T043534Z",
+   "step_id": "NC2y3f",
+   "kind": "work",
+   "start": "2026-12-22T04:35:34Z",
+   "end": "2026-12-22T04:38:22Z",
+   "duration_s": 168,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T043924Z",
+   "step_id": "NC2y3f",
+   "kind": "check",
+   "start": "2026-12-22T04:39:24Z",
+   "end": "2026-12-22T04:40:57Z",
+   "duration_s": 93,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T044200Z",
+   "step_id": "NC2y3b",
+   "kind": "work",
+   "start": "2026-12-22T04:42:00Z",
+   "end": "2026-12-22T04:55:38Z",
+   "duration_s": 818,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T045640Z",
+   "step_id": "NC2y3b",
+   "kind": "check",
+   "start": "2026-12-22T04:56:40Z",
+   "end": "2026-12-22T05:06:54Z",
+   "duration_s": 614,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T073017Z",
+   "step_id": "NC2y3c",
+   "kind": "work",
+   "start": "2026-12-22T07:30:17Z",
+   "end": "2026-12-22T08:09:15Z",
+   "duration_s": 2338,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T081017Z",
+   "step_id": "NC2y3c",
+   "kind": "check",
+   "start": "2026-12-22T08:10:17Z",
+   "end": "2026-12-22T08:19:31Z",
+   "duration_s": 554,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T082034Z",
+   "step_id": "NC2y3d",
+   "kind": "work",
+   "start": "2026-12-22T08:20:34Z",
+   "end": "2026-12-22T08:31:23Z",
+   "duration_s": 649,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T083225Z",
+   "step_id": "NC2y3d",
+   "kind": "check",
+   "start": "2026-12-22T08:32:25Z",
+   "end": "2026-12-22T08:33:47Z",
+   "duration_s": 82,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T083450Z",
+   "step_id": "NC2y3d",
+   "kind": "work",
+   "start": "2026-12-22T08:34:50Z",
+   "end": "2026-12-22T08:36:37Z",
+   "duration_s": 107,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T083746Z",
+   "step_id": "NC2y3d",
+   "kind": "check",
+   "start": "2026-12-22T08:37:46Z",
+   "end": "2026-12-22T08:38:56Z",
+   "duration_s": 70,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T084006Z",
+   "step_id": "NC2y3d",
+   "kind": "work",
+   "start": "2026-12-22T08:40:06Z",
+   "end": "2026-12-22T08:41:33Z",
    "duration_s": 87,
    "result": "done"
   },
   {
-   "run_id": "20261207T070606Z",
-   "step_id": "NC1",
+   "run_id": "20261222T084235Z",
+   "step_id": "NC2y3d",
    "kind": "work",
-   "start": "2026-12-07T07:06:06Z",
-   "end": "2026-12-07T07:08:53Z",
-   "duration_s": 167,
+   "start": "2026-12-22T08:42:35Z",
+   "end": "2026-12-22T08:43:21Z",
+   "duration_s": 46,
    "result": "done"
   },
   {
-   "run_id": "20261207T070954Z",
-   "step_id": "NC1",
+   "run_id": "20261222T084423Z",
+   "step_id": "NH2.4b",
+   "kind": "work",
+   "start": "2026-12-22T08:44:23Z",
+   "end": "2026-12-22T08:45:07Z",
+   "duration_s": 44,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T093008Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T09:30:08Z",
+   "end": "2026-12-22T09:39:23Z",
+   "duration_s": 555,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T094026Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T09:40:26Z",
+   "end": "2026-12-22T09:41:04Z",
+   "duration_s": 38,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T101102Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T10:11:02Z",
+   "end": "2026-12-22T10:11:36Z",
+   "duration_s": 34,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T101246Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T10:12:46Z",
+   "end": "2026-12-22T10:13:09Z",
+   "duration_s": 23,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T121636Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T12:16:36Z",
+   "end": "2026-12-22T12:18:54Z",
+   "duration_s": 138,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T121957Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T12:19:57Z",
+   "end": "2026-12-22T12:20:14Z",
+   "duration_s": 17,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T130832Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T13:08:32Z",
+   "end": "2026-12-22T13:09:30Z",
+   "duration_s": 58,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T131037Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T13:10:37Z",
+   "end": "2026-12-22T13:10:55Z",
+   "duration_s": 18,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T135656Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T13:56:56Z",
+   "end": "2026-12-22T13:57:38Z",
+   "duration_s": 42,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T135846Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T13:58:46Z",
+   "end": "2026-12-22T13:59:01Z",
+   "duration_s": 15,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T140116Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T14:01:16Z",
+   "end": "2026-12-22T14:02:32Z",
+   "duration_s": 76,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T140337Z",
+   "step_id": "NP3.6f4e9c",
+   "kind": "work",
+   "start": "2026-12-22T14:03:37Z",
+   "end": "2026-12-22T14:15:10Z",
+   "duration_s": 693,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T141612Z",
+   "step_id": "NP3.6f4e9c",
    "kind": "check",
-   "start": "2026-12-07T07:09:54Z",
-   "end": "2026-12-07T07:10:44Z",
-   "duration_s": 50,
+   "start": "2026-12-22T14:16:12Z",
+   "end": "2026-12-22T14:17:40Z",
+   "duration_s": 88,
    "result": "done"
   },
   {
-   "run_id": "20261207T071146Z",
-   "step_id": "NC1",
+   "run_id": "20261222T141843Z",
+   "step_id": "NP3.6f4e9d",
    "kind": "work",
-   "start": "2026-12-07T07:11:46Z",
-   "end": "2026-12-07T07:15:50Z",
-   "duration_s": 244,
+   "start": "2026-12-22T14:18:43Z",
+   "end": "2026-12-22T14:34:16Z",
+   "duration_s": 933,
    "result": "done"
+  },
+  {
+   "run_id": "20261222T143518Z",
+   "step_id": "NP3.6f4e9d",
+   "kind": "check",
+   "start": "2026-12-22T14:35:18Z",
+   "end": "2026-12-22T14:38:14Z",
+   "duration_s": 176,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T144229Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-22T14:42:29Z",
+   "end": "2026-12-22T14:47:59Z",
+   "duration_s": 330,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261222T144901Z",
+   "step_id": "NM1.4r23",
+   "kind": "review",
+   "start": "2026-12-22T14:49:01Z",
+   "end": "2026-12-22T14:58:39Z",
+   "duration_s": 578,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T180102Z",
+   "step_id": "NC4b",
+   "kind": "work",
+   "start": "2026-12-22T18:01:02Z",
+   "end": "2026-12-22T18:11:48Z",
+   "duration_s": 646,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T181256Z",
+   "step_id": "NC4b",
+   "kind": "check",
+   "start": "2026-12-22T18:12:56Z",
+   "end": "2026-12-22T18:18:25Z",
+   "duration_s": 329,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T181928Z",
+   "step_id": "NC4d",
+   "kind": "work",
+   "start": "2026-12-22T18:19:28Z",
+   "end": "2026-12-22T18:31:03Z",
+   "duration_s": 695,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T183206Z",
+   "step_id": "NC4d",
+   "kind": "check",
+   "start": "2026-12-22T18:32:06Z",
+   "end": "2026-12-22T18:41:28Z",
+   "duration_s": 562,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T184231Z",
+   "step_id": "NC4d",
+   "kind": "work",
+   "start": "2026-12-22T18:42:31Z",
+   "end": "2026-12-22T18:43:48Z",
+   "duration_s": 77,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T184450Z",
+   "step_id": "NC4d",
+   "kind": "check",
+   "start": "2026-12-22T18:44:50Z",
+   "end": "2026-12-22T18:53:49Z",
+   "duration_s": 539,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T185453Z",
+   "step_id": "NC3c",
+   "kind": "work",
+   "start": "2026-12-22T18:54:53Z",
+   "end": "2026-12-22T19:06:19Z",
+   "duration_s": 686,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T190722Z",
+   "step_id": "NC3c",
+   "kind": "check",
+   "start": "2026-12-22T19:07:22Z",
+   "end": "2026-12-22T19:10:27Z",
+   "duration_s": 185,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T191130Z",
+   "step_id": "NC4a",
+   "kind": "work",
+   "start": "2026-12-22T19:11:30Z",
+   "end": "2026-12-22T19:37:35Z",
+   "duration_s": 1565,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T193838Z",
+   "step_id": "NC4a",
+   "kind": "check",
+   "start": "2026-12-22T19:38:38Z",
+   "end": "2026-12-22T19:47:50Z",
+   "duration_s": 552,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T194853Z",
+   "step_id": "NC4e",
+   "kind": "work",
+   "start": "2026-12-22T19:48:53Z",
+   "end": "2026-12-22T19:51:59Z",
+   "duration_s": 186,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T195302Z",
+   "step_id": "NC4c",
+   "kind": "work",
+   "start": "2026-12-22T19:53:02Z",
+   "end": "2026-12-22T19:58:17Z",
+   "duration_s": 315,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T230007Z",
+   "step_id": "NC4c",
+   "kind": "check",
+   "start": "2026-12-22T23:00:07Z",
+   "end": "2026-12-22T23:01:52Z",
+   "duration_s": 105,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T230257Z",
+   "step_id": "NC4c",
+   "kind": "work",
+   "start": "2026-12-22T23:02:57Z",
+   "end": "2026-12-22T23:06:30Z",
+   "duration_s": 213,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T230737Z",
+   "step_id": "NC4c",
+   "kind": "check",
+   "start": "2026-12-22T23:07:37Z",
+   "end": "2026-12-22T23:08:54Z",
+   "duration_s": 77,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T230956Z",
+   "step_id": "NC4c",
+   "kind": "work",
+   "start": "2026-12-22T23:09:56Z",
+   "end": "2026-12-22T23:11:47Z",
+   "duration_s": 111,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T231250Z",
+   "step_id": "NC4c",
+   "kind": "work",
+   "start": "2026-12-22T23:12:50Z",
+   "end": "2026-12-22T23:14:20Z",
+   "duration_s": 90,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T231522Z",
+   "step_id": "NC4c",
+   "kind": "check",
+   "start": "2026-12-22T23:15:22Z",
+   "end": "2026-12-22T23:16:19Z",
+   "duration_s": 57,
+   "result": "done"
+  },
+  {
+   "run_id": "20261222T231722Z",
+   "step_id": "NC4c2",
+   "kind": "work",
+   "start": "2026-12-22T23:17:22Z",
+   "end": "2026-12-23T00:00:50Z",
+   "duration_s": 2608,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T000153Z",
+   "step_id": "NC4c2",
+   "kind": "check",
+   "start": "2026-12-23T00:01:53Z",
+   "end": "2026-12-23T00:14:09Z",
+   "duration_s": 736,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T003651Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-23T00:36:51Z",
+   "end": "2026-12-23T00:50:15Z",
+   "duration_s": 804,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261223T070117Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-23T07:01:17Z",
+   "end": "2026-12-23T07:01:39Z",
+   "duration_s": 22,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261223T114025Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-23T11:40:25Z",
+   "end": "2026-12-23T11:41:59Z",
+   "duration_s": 94,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261223T114307Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-23T11:43:07Z",
+   "end": "2026-12-23T11:43:24Z",
+   "duration_s": 17,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261223T114647Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-23T11:46:47Z",
+   "end": "2026-12-23T11:47:12Z",
+   "duration_s": 25,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261223T114817Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-23T11:48:17Z",
+   "end": "2026-12-23T11:48:37Z",
+   "duration_s": 20,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261223T115251Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-23T11:52:51Z",
+   "end": "2026-12-23T11:55:15Z",
+   "duration_s": 144,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261223T115617Z",
+   "step_id": "NC1f3",
+   "kind": "work",
+   "start": "2026-12-23T11:56:17Z",
+   "end": "2026-12-23T12:00:41Z",
+   "duration_s": 264,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T120143Z",
+   "step_id": "NC1f3",
+   "kind": "check",
+   "start": "2026-12-23T12:01:43Z",
+   "end": "2026-12-23T12:03:20Z",
+   "duration_s": 97,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T120424Z",
+   "step_id": "NC1t",
+   "kind": "work",
+   "start": "2026-12-23T12:04:24Z",
+   "end": "2026-12-23T12:13:43Z",
+   "duration_s": 559,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T121446Z",
+   "step_id": "NC1t",
+   "kind": "check",
+   "start": "2026-12-23T12:14:46Z",
+   "end": "2026-12-23T12:16:31Z",
+   "duration_s": 105,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T121734Z",
+   "step_id": "NC1t",
+   "kind": "work",
+   "start": "2026-12-23T12:17:34Z",
+   "end": "2026-12-23T12:21:03Z",
+   "duration_s": 209,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T122205Z",
+   "step_id": "NC1t",
+   "kind": "check",
+   "start": "2026-12-23T12:22:05Z",
+   "end": "2026-12-23T12:24:33Z",
+   "duration_s": 148,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T122536Z",
+   "step_id": "NC1t",
+   "kind": "work",
+   "start": "2026-12-23T12:25:36Z",
+   "end": "2026-12-23T12:27:27Z",
+   "duration_s": 111,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T122830Z",
+   "step_id": "NC1t",
+   "kind": "work",
+   "start": "2026-12-23T12:28:30Z",
+   "end": "2026-12-23T12:38:36Z",
+   "duration_s": 606,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T123939Z",
+   "step_id": "NC1v",
+   "kind": "work",
+   "start": "2026-12-23T12:39:39Z",
+   "end": "2026-12-23T12:46:41Z",
+   "duration_s": 422,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T124743Z",
+   "step_id": "NC1v",
+   "kind": "check",
+   "start": "2026-12-23T12:47:43Z",
+   "end": "2026-12-23T12:49:42Z",
+   "duration_s": 119,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T125046Z",
+   "step_id": "NC1f2",
+   "kind": "work",
+   "start": "2026-12-23T12:50:46Z",
+   "end": "2026-12-23T12:58:11Z",
+   "duration_s": 445,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T125914Z",
+   "step_id": "NC1u",
+   "kind": "work",
+   "start": "2026-12-23T12:59:14Z",
+   "end": "2026-12-23T13:35:41Z",
+   "duration_s": 2187,
+   "result": "done"
+  },
+  {
+   "run_id": "20261223T133643Z",
+   "step_id": "NC1u",
+   "kind": "check",
+   "start": "2026-12-23T13:36:43Z",
+   "end": "2026-12-23T13:40:27Z",
+   "duration_s": 224,
+   "result": "done"
+  },
+  {
+   "run_id": "20261226T110117Z",
+   "step_id": "NC1r",
+   "kind": "work",
+   "start": "2026-12-26T11:01:17Z",
+   "end": "2026-12-26T11:12:48Z",
+   "duration_s": 691,
+   "result": "done"
+  },
+  {
+   "run_id": "20261226T111351Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-26T11:13:51Z",
+   "end": "2026-12-26T11:14:15Z",
+   "duration_s": 24,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T000015Z",
+   "step_id": "NE2.2c",
+   "kind": "work",
+   "start": "2026-12-27T00:00:15Z",
+   "end": "2026-12-27T00:04:34Z",
+   "duration_s": 259,
+   "result": "done"
+  },
+  {
+   "run_id": "20261227T005322Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T00:53:22Z",
+   "end": "2026-12-27T01:02:21Z",
+   "duration_s": 539,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T012422Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T01:24:22Z",
+   "end": "2026-12-27T01:32:19Z",
+   "duration_s": 477,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T025857Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T02:58:57Z",
+   "end": "2026-12-27T03:00:47Z",
+   "duration_s": 110,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T131710Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T13:17:10Z",
+   "end": "2026-12-27T13:17:32Z",
+   "duration_s": 22,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T131840Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T13:18:40Z",
+   "end": "2026-12-27T13:19:02Z",
+   "duration_s": 22,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T132207Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T13:22:07Z",
+   "end": "2026-12-27T13:23:24Z",
+   "duration_s": 77,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T132430Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T13:24:30Z",
+   "end": "2026-12-27T13:24:53Z",
+   "duration_s": 23,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T134850Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T13:48:50Z",
+   "end": "2026-12-27T13:49:45Z",
+   "duration_s": 55,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T135050Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T13:50:50Z",
+   "end": "2026-12-27T13:51:09Z",
+   "duration_s": 19,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T140007Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:00:07Z",
+   "end": "2026-12-27T14:00:57Z",
+   "duration_s": 50,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T140200Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:02:00Z",
+   "end": "2026-12-27T14:02:12Z",
+   "duration_s": 12,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T140540Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:05:40Z",
+   "end": "2026-12-27T14:06:31Z",
+   "duration_s": 51,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T140735Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:07:35Z",
+   "end": "2026-12-27T14:07:52Z",
+   "duration_s": 17,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T141251Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:12:51Z",
+   "end": "2026-12-27T14:15:29Z",
+   "duration_s": 158,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T141640Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:16:40Z",
+   "end": "2026-12-27T14:17:00Z",
+   "duration_s": 20,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T142451Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:24:51Z",
+   "end": "2026-12-27T14:27:04Z",
+   "duration_s": 133,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T142810Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:28:10Z",
+   "end": "2026-12-27T14:28:30Z",
+   "duration_s": 20,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T143050Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:30:50Z",
+   "end": "2026-12-27T14:32:25Z",
+   "duration_s": 95,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T143330Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:33:30Z",
+   "end": "2026-12-27T14:38:20Z",
+   "duration_s": 290,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T143930Z",
+   "step_id": "NM1.4r24",
+   "kind": "review",
+   "start": "2026-12-27T14:39:30Z",
+   "end": "2026-12-27T14:41:18Z",
+   "duration_s": 108,
+   "result": "done"
+  },
+  {
+   "run_id": "20261227T144222Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:42:22Z",
+   "end": "2026-12-27T14:42:39Z",
+   "duration_s": 17,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T144429Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T14:44:29Z",
+   "end": "2026-12-27T15:20:04Z",
+   "duration_s": 2135,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T152107Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T15:21:07Z",
+   "end": "2026-12-27T15:21:53Z",
+   "duration_s": 46,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T152255Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T15:22:55Z",
+   "end": "2026-12-27T15:23:16Z",
+   "duration_s": 21,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T152410Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T15:24:10Z",
+   "end": "2026-12-27T15:24:47Z",
+   "duration_s": 37,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T152551Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T15:25:51Z",
+   "end": "2026-12-27T15:26:07Z",
+   "duration_s": 16,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T153503Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T15:35:03Z",
+   "end": "2026-12-27T15:50:07Z",
+   "duration_s": 904,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T155111Z",
+   "step_id": "NC1w2",
+   "kind": "work",
+   "start": "2026-12-27T15:51:11Z",
+   "end": "2026-12-27T16:11:07Z",
+   "duration_s": 1196,
+   "result": "done"
+  },
+  {
+   "run_id": "20261227T161210Z",
+   "step_id": "NC1w3",
+   "kind": "work",
+   "start": "2026-12-27T16:12:10Z",
+   "end": "2026-12-27T16:23:36Z",
+   "duration_s": 686,
+   "result": "done"
+  },
+  {
+   "run_id": "20261227T162439Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T16:24:39Z",
+   "end": "2026-12-27T16:25:52Z",
+   "duration_s": 73,
+   "result": "no step"
+  },
+  {
+   "run_id": "20261227T162655Z",
+   "step_id": null,
+   "kind": "work",
+   "start": "2026-12-27T16:26:55Z",
+   "end": "2026-12-27T16:27:12Z",
+   "duration_s": 17,
+   "result": "no step"
   }
  ],
  "plan": [
@@ -1921,17 +1921,10 @@
    "title": null
   },
   {
-   "step_id": "NM1.4r11",
-   "parent_id": null,
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NM1.4r12",
+   "step_id": "NM1.4r24",
    "parent_id": null,
    "status": "waiting",
-   "waiting": "runner",
+   "waiting": "step",
    "title": null
   },
   {
@@ -1942,102 +1935,39 @@
    "title": null
   },
   {
-   "step_id": "NC0",
-   "parent_id": null,
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NM1.22",
-   "parent_id": null,
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NM1.23",
-   "parent_id": null,
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NM1.21",
-   "parent_id": null,
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NB1",
+   "step_id": "NC4f",
    "parent_id": null,
    "status": "waiting",
-   "waiting": "step",
+   "waiting": "owner",
    "title": null
   },
   {
-   "step_id": "NB1a",
-   "parent_id": "NB1",
+   "step_id": "NC4e",
+   "parent_id": null,
    "status": "done",
    "waiting": null,
    "title": null
   },
   {
-   "step_id": "NB1c",
-   "parent_id": "NB1",
+   "step_id": "NC4c",
+   "parent_id": null,
    "status": "done",
    "waiting": null,
    "title": null
   },
   {
-   "step_id": "NB1b",
-   "parent_id": "NB1",
-   "status": "waiting",
-   "waiting": "step",
-   "title": null
-  },
-  {
-   "step_id": "NB1b1",
-   "parent_id": "NB1b",
+   "step_id": "NC4c2",
+   "parent_id": null,
    "status": "done",
    "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NB1b2",
-   "parent_id": "NB1b",
-   "status": "waiting",
-   "waiting": "step",
-   "title": null
-  },
-  {
-   "step_id": "NB1b2a",
-   "parent_id": "NB1b2",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NB1b2b",
-   "parent_id": "NB1b2",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NB1b2c",
-   "parent_id": "NB1b2",
-   "status": "waiting",
-   "waiting": "step",
    "title": null
   },
   {
    "step_id": "NC2",
    "parent_id": null,
-   "status": "done",
-   "waiting": null,
-   "title": "A nicer Owner Console"
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
   },
   {
    "step_id": "NC2a",
@@ -2117,10 +2047,311 @@
    "title": null
   },
   {
+   "step_id": "NC2g",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2h",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i1",
+   "parent_id": "NC2i",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i2",
+   "parent_id": "NC2i",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i3",
+   "parent_id": "NC2i",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i4",
+   "parent_id": "NC2i",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i4a",
+   "parent_id": "NC2i4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i4b",
+   "parent_id": "NC2i4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i4c",
+   "parent_id": "NC2i4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i4d",
+   "parent_id": "NC2i4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i6",
+   "parent_id": "NC2i",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i5",
+   "parent_id": "NC2i",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i5a",
+   "parent_id": "NC2i5",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i5a2",
+   "parent_id": "NC2i5",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i5b",
+   "parent_id": "NC2i5",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2i5c",
+   "parent_id": "NC2i5",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2j",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2k",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2l",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2l1",
+   "parent_id": "NC2l",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2l2",
+   "parent_id": "NC2l",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2l3",
+   "parent_id": "NC2l",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2m",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2m1",
+   "parent_id": "NC2m",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2m2",
+   "parent_id": "NC2m",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2n",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2o",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2q",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2r",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2s",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2t",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2u",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2w",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2v",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2x",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2x1",
+   "parent_id": "NC2x",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2x2",
+   "parent_id": "NC2x",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2x3",
+   "parent_id": "NC2x",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2y",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2ya",
+   "parent_id": "NC2y",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2yb",
+   "parent_id": "NC2y",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC2z",
+   "parent_id": "NC2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
    "step_id": "NC1",
    "parent_id": null,
-   "status": "in work",
-   "waiting": null,
+   "status": "waiting",
+   "waiting": "owner",
    "title": null
   },
   {
@@ -2168,7 +2399,7 @@
   {
    "step_id": "NC1e",
    "parent_id": "NC1",
-   "status": "in work",
+   "status": "done",
    "waiting": null,
    "title": null
   },
@@ -2189,63 +2420,98 @@
   {
    "step_id": "NC1e3",
    "parent_id": "NC1e",
-   "status": "open",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1f",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1f3",
+   "parent_id": "NC1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1t",
+   "parent_id": "NC1",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1v",
+   "parent_id": "NC1",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1f2",
    "parent_id": "NC1",
-   "status": "waiting",
-   "waiting": "owner",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1u",
+   "parent_id": "NC1",
+   "status": "done",
+   "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1g",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1h",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1i",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1j",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1k",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1k2",
+   "parent_id": "NC1",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1l",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
    "waiting": null,
    "title": null
   },
@@ -2259,42 +2525,63 @@
   {
    "step_id": "NC1n",
    "parent_id": "NC1",
-   "status": "waiting",
-   "waiting": "date",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1n1",
+   "parent_id": "NC1n",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1n2",
+   "parent_id": "NC1n",
+   "status": "done",
+   "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1p1",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1p2",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1p3",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1p4",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
    "waiting": null,
    "title": null
   },
   {
    "step_id": "NC1p5",
    "parent_id": "NC1",
-   "status": "open",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1s",
+   "parent_id": "NC1",
+   "status": "done",
    "waiting": null,
    "title": null
   },
@@ -2313,22 +2600,64 @@
    "title": null
   },
   {
-   "step_id": "NP6.3",
-   "parent_id": null,
+   "step_id": "NC1r1",
+   "parent_id": "NC1r",
    "status": "done",
    "waiting": null,
    "title": null
   },
   {
-   "step_id": "NP6.3a",
-   "parent_id": "NP6.3",
+   "step_id": "NC1r2",
+   "parent_id": "NC1r",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NC1x",
+   "parent_id": "NC1r",
    "status": "done",
    "waiting": null,
    "title": null
   },
   {
-   "step_id": "NP6.3b",
-   "parent_id": "NP6.3",
+   "step_id": "NC1y",
+   "parent_id": "NC1r",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NC1w",
+   "parent_id": "NC1r",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1r3",
+   "parent_id": "NC1r",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1z",
+   "parent_id": "NC1r",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1w2",
+   "parent_id": "NC1r",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NC1w3",
+   "parent_id": "NC1r",
    "status": "done",
    "waiting": null,
    "title": null
@@ -2359,20 +2688,6 @@
    "parent_id": "NP6.4",
    "status": "waiting",
    "waiting": "date",
-   "title": null
-  },
-  {
-   "step_id": "NO.1i",
-   "parent_id": null,
-   "status": "waiting",
-   "waiting": "owner",
-   "title": null
-  },
-  {
-   "step_id": "NO.1j",
-   "parent_id": null,
-   "status": "waiting",
-   "waiting": "step",
    "title": null
   },
   {
@@ -3370,6 +3685,13 @@
    "title": null
   },
   {
+   "step_id": "NP3.6f3e4",
+   "parent_id": "NP3.6f3e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
    "step_id": "NP3.6f4",
    "parent_id": "NP3.6",
    "status": "waiting",
@@ -3554,22 +3876,120 @@
   {
    "step_id": "NP3.6f4e4",
    "parent_id": "NP3.6f4e",
-   "status": "waiting",
-   "waiting": "step",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e4a",
+   "parent_id": "NP3.6f4e4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e4b",
+   "parent_id": "NP3.6f4e4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e4c",
+   "parent_id": "NP3.6f4e4",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e7",
+   "parent_id": "NP3.6f4e",
+   "status": "done",
+   "waiting": null,
    "title": null
   },
   {
    "step_id": "NP3.6f4e5",
    "parent_id": "NP3.6f4e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e6",
+   "parent_id": "NP3.6f4e",
    "status": "waiting",
-   "waiting": "step",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e8",
+   "parent_id": "NP3.6f4e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e9a",
+   "parent_id": "NP3.6f4e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e9b",
+   "parent_id": "NP3.6f4e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e9c",
+   "parent_id": "NP3.6f4e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e9d",
+   "parent_id": "NP3.6f4e",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e9",
+   "parent_id": "NP3.6f4e",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e10",
+   "parent_id": "NP3.6f4e",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e11",
+   "parent_id": "NP3.6f4e",
+   "status": "waiting",
+   "waiting": "owner",
+   "title": null
+  },
+  {
+   "step_id": "NP3.6f4e12",
+   "parent_id": "NP3.6f4e",
+   "status": "waiting",
+   "waiting": "runner",
    "title": null
   },
   {
    "step_id": "NP3.6f4f",
    "parent_id": "NP3.6f4",
    "status": "waiting",
-   "waiting": "step",
+   "waiting": "owner",
    "title": null
   },
   {
@@ -3633,104 +4053,6 @@
    "parent_id": "NH4.4",
    "status": "waiting",
    "waiting": "owner",
-   "title": null
-  },
-  {
-   "step_id": "NH3.2",
-   "parent_id": null,
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH3.2a",
-   "parent_id": "NH3.2",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH3.2b",
-   "parent_id": "NH3.2",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH5.1",
-   "parent_id": null,
-   "status": "waiting",
-   "waiting": "date",
-   "title": null
-  },
-  {
-   "step_id": "NH5.1a",
-   "parent_id": "NH5.1",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH5.1b",
-   "parent_id": "NH5.1",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH5.1c",
-   "parent_id": "NH5.1",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH5.1d",
-   "parent_id": "NH5.1",
-   "status": "waiting",
-   "waiting": "date",
-   "title": null
-  },
-  {
-   "step_id": "NH6.1",
-   "parent_id": null,
-   "status": "waiting",
-   "waiting": "date",
-   "title": null
-  },
-  {
-   "step_id": "NH6.1a",
-   "parent_id": "NH6.1",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH6.1a2",
-   "parent_id": "NH6.1",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH6.1b",
-   "parent_id": "NH6.1",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH6.1c",
-   "parent_id": "NH6.1",
-   "status": "waiting",
-   "waiting": "date",
-   "title": null
-  },
-  {
-   "step_id": "NH6.1d",
-   "parent_id": "NH6.1",
-   "status": "done",
-   "waiting": null,
    "title": null
   },
   {
@@ -3839,38 +4161,10 @@
    "title": null
   },
   {
-   "step_id": "NH1.6",
-   "parent_id": null,
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH1.6a",
-   "parent_id": "NH1.6",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH1.6b",
-   "parent_id": "NH1.6",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
-   "step_id": "NH1.6b1",
-   "parent_id": "NH1.6b",
-   "status": "done",
-   "waiting": null,
-   "title": null
-  },
-  {
    "step_id": "NE2.2",
    "parent_id": null,
-   "status": "waiting",
-   "waiting": "date",
+   "status": "done",
+   "waiting": null,
    "title": null
   },
   {
@@ -3890,6 +4184,13 @@
   {
    "step_id": "NE2.2c",
    "parent_id": "NE2.2",
+   "status": "done",
+   "waiting": null,
+   "title": null
+  },
+  {
+   "step_id": "NE3.1",
+   "parent_id": null,
    "status": "waiting",
    "waiting": "date",
    "title": null
@@ -3903,6 +4204,13 @@
   },
   {
    "step_id": "NX2.3",
+   "parent_id": null,
+   "status": "waiting",
+   "waiting": "step",
+   "title": null
+  },
+  {
+   "step_id": "NX3",
    "parent_id": null,
    "status": "waiting",
    "waiting": "step",
@@ -3962,13 +4270,6 @@
    "parent_id": null,
    "status": "waiting",
    "waiting": "step",
-   "title": null
-  },
-  {
-   "step_id": "NS1.6",
-   "parent_id": null,
-   "status": "done",
-   "waiting": null,
    "title": null
   },
   {
@@ -4046,7 +4347,7 @@
   {
    "id": "control-room",
    "stage": "building",
-   "latest_step": "NC1e2"
+   "latest_step": "NC1w3"
   }
  ]
 }
