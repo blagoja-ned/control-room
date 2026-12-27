@@ -25,3 +25,7 @@ if (typeof globalThis.ResizeObserver === "undefined") {
 
 // (two test files run without a page.) jsdom's scrollTo only prints "not implemented"; the layout restores the scroll place after each navigation.
 if (typeof window !== "undefined") window.scrollTo = () => {};
+
+// jsdom has no canvas and prints an error when asked for one: the background then draws nothing, as in a browser
+// without it. backdrop.test.tsx puts a recording one in its place.
+if (typeof HTMLCanvasElement !== "undefined") HTMLCanvasElement.prototype.getContext = () => null;

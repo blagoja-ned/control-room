@@ -70,6 +70,14 @@ main {
 .site-footer p {
   margin-bottom: 0.35rem;
 }
+.quiet {
+  min-height: 2.25rem;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.8rem;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
 .skip-link {
   position: absolute;
   left: -999px;

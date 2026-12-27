@@ -1,0 +1,85 @@
+/* What lies behind every page (components/backdrop/): two pools of light in the page's colours, a warm horizon at
+   the foot, and the canvas with the current of the runs. The pools move by transform alone, which costs no redraw. */
+@property --pool-one {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --pool-two {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --pool-one: var(--pool-teal);
+  --pool-two: var(--pool-blue);
+  transition:
+    --pool-one 1.4s,
+    --pool-two 1.4s;
+}
+.backdrop[data-section="/"] {
+  --pool-two: var(--pool-copper);
+}
+.backdrop[data-section="/runs"] {
+  --pool-one: var(--pool-blue);
+  --pool-two: var(--pool-plum);
+}
+.backdrop[data-section="/plan"] {
+  --pool-one: var(--pool-green);
+  --pool-two: var(--pool-blue);
+}
+.backdrop[data-section="/map"] {
+  --pool-one: var(--pool-violet);
+  --pool-two: var(--pool-teal);
+}
+.backdrop[data-section="/projects"] {
+  --pool-one: var(--pool-copper);
+  --pool-two: var(--pool-violet);
+}
+.backdrop canvas {
+  position: absolute;
+  inset: 0;
+}
+.pool {
+  position: absolute;
+  width: max(80vw, 46rem);
+  aspect-ratio: 1.25;
+  will-change: transform;
+}
+.pool-one {
+  top: -32vh;
+  right: -18vw;
+  background: radial-gradient(closest-side, var(--pool-one), transparent);
+  animation: drift-one 46s ease-in-out infinite alternate;
+}
+.pool-two {
+  bottom: -38vh;
+  left: -26vw;
+  background: radial-gradient(closest-side, var(--pool-two), transparent);
+  animation: drift-two 61s ease-in-out infinite alternate;
+}
+.horizon {
+  position: absolute;
+  inset: auto -10vw -22vh;
+  height: 44vh;
+  background: radial-gradient(closest-side, var(--pool-copper), transparent);
+  opacity: 0.8;
+}
+.backdrop[data-still="true"] .pool {
+  animation-play-state: paused;
+}
+@keyframes drift-one {
+  to {
+    transform: translate(-22vw, 24vh) scale(1.18);
+  }
+}
+@keyframes drift-two {
+  to {
+    transform: translate(30vw, -20vh) scale(0.88);
+  }
+}

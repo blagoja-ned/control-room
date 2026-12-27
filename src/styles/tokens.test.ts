@@ -24,7 +24,8 @@ function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
-const GROUNDS = ["ground", "raised", "lifted"];
+const POOLS = ["pool-teal", "pool-blue", "pool-green", "pool-violet", "pool-plum", "pool-copper"];
+const GROUNDS = ["ground", "deep", "raised", "lifted", ...POOLS];
 
 describe.each(GROUNDS)("on --%s", (ground) => {
   it.each(["text", "muted", "copper", "ok", "warning", "down", "unknown"])("--%s is readable", (text) => {

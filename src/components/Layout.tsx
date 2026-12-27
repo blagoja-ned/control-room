@@ -1,7 +1,10 @@
 import { useEffect, useRef } from "react";
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../auth/session";
+import { Backdrop } from "./backdrop/Backdrop";
+import { useMotion } from "./backdrop/useMotion";
 import { SECTIONS, sectionOf } from "../data/sections";
+import { useKnownSnapshot } from "../data/useSnapshot";
 
 function SignOut() {
   const { status, client } = useAuth();
@@ -20,10 +23,22 @@ function SignOut() {
   );
 }
 
+/** Anything that moves by itself for long can be stopped (WCAG 2.2.2). Not shown where the system asks for stillness. */
+function MotionSwitch() {
+  const { reduced, still, toggle } = useMotion();
+  if (reduced) return null;
+  return (
+    <button type="button" className="quiet" onClick={toggle}>
+      {still ? "Let the background move" : "Stop the background"}
+    </button>
+  );
+}
+
 export function Layout() {
   const { pathname } = useLocation();
   const { status } = useAuth();
   const current = sectionOf(pathname);
+  const known = useKnownSnapshot();
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
 
@@ -40,6 +55,7 @@ export function Layout() {
 
   return (
     <>
+      <Backdrop section={current} />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -69,11 +85,15 @@ export function Layout() {
       </main>
       <footer className="site-footer">
         <p>Read-only: this site shows the system and sends it nothing.</p>
+        {known && (
+          <p>Every light drifting behind the pages is one recorded run: its colour is the result, its trail the length.</p>
+        )}
         {status === "demo" && (
           <p>
             The full version is by invitation: <Link to="/register">see its registration page</Link>.
           </p>
         )}
+        <MotionSwitch />
       </footer>
       <ScrollRestoration />
     </>

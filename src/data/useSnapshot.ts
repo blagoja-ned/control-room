@@ -1,6 +1,6 @@
-import { QueryClient, useQuery } from "@tanstack/react-query";
+import { QueryClient, queryOptions, useQuery } from "@tanstack/react-query";
 import { fetchSnapshot } from "./api";
-import { SnapshotError } from "./snapshot";
+import { SnapshotError, type Snapshot } from "./snapshot";
 
 // The system pushes a snapshot several times a day; one older than this is shown with a stale-data notice.
 export const STALE_AFTER_MS = 6 * 60 * 60 * 1000;
@@ -26,10 +26,16 @@ export function makeQueryClient(): QueryClient {
   });
 }
 
+const snapshotQuery = queryOptions({
+  queryKey: snapshotKey,
+  queryFn: ({ signal }) => fetchSnapshot(signal),
+});
+
 export function useSnapshot() {
-  return useQuery({
-    queryKey: snapshotKey,
-    queryFn: ({ signal }) => fetchSnapshot(signal),
-    refetchInterval: REFRESH_MS,
-  });
+  return useQuery({ ...snapshotQuery, refetchInterval: REFRESH_MS });
+}
+
+/** The snapshot if a page has loaded one, without asking for it: the background never makes a request of its own. */
+export function useKnownSnapshot(): Snapshot | undefined {
+  return useQuery({ ...snapshotQuery, enabled: false }).data;
 }

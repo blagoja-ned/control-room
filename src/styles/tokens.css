@@ -1,6 +1,7 @@
 /*
- * The named values everything else uses. The palette: a deep sea green ground, pale ice for text and light, one
- * copper tone for "you are looking at this", and green, amber and red for health only. Every text colour has a
+ * The named values everything else uses. The palette: a deep sea green ground, pools of coloured
+ * light on it, pale ice for text, one copper tone for "you are looking at this", and green, amber and red for health
+ * only. Every text colour has a
  * contrast of at least 4.5 to 1 on every ground (tokens.test.ts computes it).
  */
 @font-face {
@@ -15,10 +16,19 @@
   color-scheme: dark;
 
   --ground: #0b2129;
+  --deep: #071920; /* under dense text: darker than the ground, so a table stands off the lights */
   --raised: #12303a;
   --lifted: #1a3f4b;
   --line: #2c5562;
   --control: #6b98a4;
+
+  /* the background's pools of light, at their strongest; a page's text may stand on any of them */
+  --pool-teal: #15454f;
+  --pool-blue: #1c3d6b;
+  --pool-green: #154a3a;
+  --pool-violet: #3c3375;
+  --pool-plum: #552d59;
+  --pool-copper: #62331d;
 
   --text: #d6eef0;
   --muted: #9dbec3;
@@ -27,6 +37,10 @@
   --warning: #f0c658;
   --down: #ff8d82;
   --unknown: #a5b6bb;
+
+  /* a panel lets a little of the light behind it through */
+  --panel: color-mix(in srgb, var(--deep) 86%, transparent);
+  --edge: color-mix(in srgb, var(--control) 45%, transparent);
 
   --wide: 125%; /* the typeface's wide cut, for names and headings */
   --page: 78rem;
