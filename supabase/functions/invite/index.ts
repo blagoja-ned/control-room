@@ -1,16 +1,17 @@
 // Supabase Edge Function "invite" (Deno). It wires logic.ts to the project's database and Auth with the
-// service-role key, which Supabase gives the function itself (SUPABASE_SERVICE_ROLE_KEY); that key never leaves
-// Supabase and is not in this repository. SITE_ORIGIN is the site's address (e.g. https://<name>.pages.dev),
+// key Supabase gives the function itself (_shared/serviceKey.ts); that key never leaves Supabase and is not in this
+// repository. SITE_ORIGIN is the site's address (e.g. https://<name>.pages.dev),
 // set by the owner as the function's secret. Not built or run on the system's VM: the owner deploys it (C2).
 
 import { createClient } from "npm:@supabase/supabase-js@2.119.2";
+import { serviceKey } from "../_shared/serviceKey.ts";
 import { handle, type InviteStore } from "./logic.ts";
 
 const url = Deno.env.get("SUPABASE_URL") ?? "";
-const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const key = serviceKey(Deno.env.get("SUPABASE_SECRET_KEYS"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"));
 const siteOrigin = Deno.env.get("SITE_ORIGIN") ?? "";
 
-const db = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 const now = () => new Date().toISOString();
 
 const store: InviteStore = {

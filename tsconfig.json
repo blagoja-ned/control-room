@@ -12,12 +12,16 @@
     "isolatedModules": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   },
   "include": [
     "src",
     "vite.config.ts",
     "supabase/functions/invite/logic.ts",
-    "supabase/functions/invite/logic.test.ts"
+    "supabase/functions/invite/logic.test.ts",
+    "supabase/functions/snapshot/logic.ts",
+    "supabase/functions/snapshot/logic.test.ts",
+    "supabase/functions/_shared"
   ]
 }
