@@ -17,7 +17,7 @@ export function RequireAuth() {
       return (
         <>
           <p role="note" className="state state-demo">
-            Demo: this build has no sign-in and shows a recorded snapshot of the system.
+            Demo: a real snapshot of the system, recorded once. It opens without signing in.
           </p>
           <Outlet />
         </>

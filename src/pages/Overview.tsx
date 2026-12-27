@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { Page } from "../components/Page";
 import { Empty, SnapshotGate } from "../components/states";
 import { formatDuration, formatTime } from "../data/format";
 import {
@@ -110,7 +111,6 @@ function PlanCounts({ plan }: { plan: PlanStep[] }) {
 export function OverviewBody({ snapshot }: { snapshot: Snapshot }) {
   return (
     <>
-      <p className="muted">Snapshot taken {formatTime(snapshot.as_of)}.</p>
       <section aria-labelledby="parts-title">
         <h2 id="parts-title">Parts</h2>
         <Parts parts={snapshot.parts} />
@@ -139,9 +139,8 @@ export function OverviewBody({ snapshot }: { snapshot: Snapshot }) {
 
 export function Overview() {
   return (
-    <section aria-labelledby="page-title">
-      <h1 id="page-title">Overview</h1>
+    <Page title="Overview">
       <SnapshotGate>{(snapshot) => <OverviewBody snapshot={snapshot} />}</SnapshotGate>
-    </section>
+    </Page>
   );
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useIsDemo } from "../auth/session";
 import { HttpError } from "../data/api";
 import { formatTime } from "../data/format";
 import { SnapshotError, type Snapshot } from "../data/snapshot";
@@ -49,7 +50,9 @@ export function StaleNotice({ asOf, refreshFailed }: { asOf: string; refreshFail
 
 /**
  * Loads the snapshot and shows its state: loading, an error with a retry, or the page (with a stale-data notice
- * when the snapshot is old or the latest refresh failed). `now` is for tests; the page uses the clock.
+ * when the snapshot is old or the latest refresh failed, else a line with its time). A demo shows a recorded
+ * snapshot, which is old by its nature and has its own notice, so there its age is no warning. `now` is for tests;
+ * the page uses the clock.
  */
 export function SnapshotGate({
   children,
@@ -59,15 +62,20 @@ export function SnapshotGate({
   now?: () => number;
 }) {
   const query = useSnapshot();
+  const demo = useIsDemo();
   if (query.data === undefined) {
     if (query.isError) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
     return <Loading />;
   }
   const refreshFailed = query.isRefetchError;
-  const stale = refreshFailed || isOld(query.data.as_of, now());
+  const stale = refreshFailed || (!demo && isOld(query.data.as_of, now()));
   return (
     <>
-      {stale && <StaleNotice asOf={query.data.as_of} refreshFailed={refreshFailed} />}
+      {stale ? (
+        <StaleNotice asOf={query.data.as_of} refreshFailed={refreshFailed} />
+      ) : (
+        <p className="as-of">Data as of {formatTime(query.data.as_of)}</p>
+      )}
       {children(query.data)}
     </>
   );

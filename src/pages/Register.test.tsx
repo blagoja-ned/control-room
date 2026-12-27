@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { fakeAuth } from "../test/fakeAuth";
 import { renderAt } from "../test/render";
@@ -35,6 +35,16 @@ describe("the register page's key form", () => {
     await titleBecomes("500 Internal Server Error");
     expect(screen.getByLabelText("Key").getAttribute("type")).toBe("password");
     expect(screen.queryByLabelText("E-mail")).toBeNull();
+  });
+
+  it("says in a demo build that the error is the page's disguise, and nowhere else", async () => {
+    renderAt("/register", undefined, { auth: null, demo: true });
+    await titleBecomes("500 Internal Server Error");
+    expect(screen.getByRole("note").textContent).toContain("Nothing is broken");
+    cleanup();
+    renderAt("/register", undefined, { auth: fakeAuth({ signedIn: false }) });
+    await titleBecomes("500 Internal Server Error");
+    expect(screen.queryByRole("note")).toBeNull();
   });
 
   it("refuses a key out of form without asking the server", async () => {

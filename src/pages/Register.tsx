@@ -1,10 +1,11 @@
 import { useId, useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
+import { Page } from "../components/Page";
 import { EMAIL_FORM, EMAIL_MAX, INVITE_KEY_FORM, PASSWORD_MAX_BYTES, PASSWORD_MIN } from "../auth/client";
 import { useAuth } from "../auth/session";
 
 // Registration is by invitation only. The page looks like a server error; its one field takes a one-time invite
-// key, which the server checks (single use, an end date). Only a valid key opens the sign-up form, and the server
+// key, which the server checks (single use, an end date). A demo build says so, since nobody has a key there. Only a valid key opens the sign-up form, and the server
 // checks the key again when it makes the account. The key lives in this page's state only, never in the address.
 
 const KEY_MESSAGES = {
@@ -33,7 +34,7 @@ export function passwordProblem(password: string, again: string): keyof typeof S
 }
 
 function FakeServerError({ onValid }: { onValid: (key: string) => void }) {
-  const { client } = useAuth();
+  const { client, status } = useAuth();
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<keyof typeof KEY_MESSAGES | null>(null);
@@ -56,9 +57,15 @@ function FakeServerError({ onValid }: { onValid: (key: string) => void }) {
   }
 
   return (
-    <section aria-labelledby="page-title" className="fake-500">
-      <h1 id="page-title">500 Internal Server Error</h1>
+    <Page title="500 Internal Server Error" className="fake-500">
       <p>The server encountered an internal error and was unable to complete your request.</p>
+      {status === "demo" && (
+        <p role="note" className="state state-demo">
+          Nothing is broken: this is the registration page, made to look like a server error so that only invited
+          guests look twice. Its field takes a one-time invite key. This demo has no sign-in service, so no key can be
+          checked here.
+        </p>
+      )}
       <form onSubmit={(e) => void submit(e)} className="fake-500-form">
         <label htmlFor={fieldId}>Key</label>
         <input
@@ -79,7 +86,7 @@ function FakeServerError({ onValid }: { onValid: (key: string) => void }) {
           </p>
         )}
       </form>
-    </section>
+    </Page>
   );
 }
 
@@ -119,18 +126,16 @@ function SignUp({ inviteKey }: { inviteKey: string }) {
 
   if (made && !busy) {
     return (
-      <section aria-labelledby="page-title" className="narrow">
-        <h1 id="page-title">Account made</h1>
+      <Page title="Account made" className="narrow">
         <p role="status">
           Your account is ready. <Link to="/login">Sign in</Link>
         </p>
-      </section>
+      </Page>
     );
   }
 
   return (
-    <section aria-labelledby="page-title" className="narrow">
-      <h1 id="page-title">Create your account</h1>
+    <Page title="Create your account" className="narrow">
       <p className="muted">The invite key is valid. It is spent when the account is made.</p>
       <form onSubmit={(e) => void submit(e)}>
         {problem && (
@@ -169,7 +174,7 @@ function SignUp({ inviteKey }: { inviteKey: string }) {
           {busy ? "Making the account…" : "Create account"}
         </button>
       </form>
-    </section>
+    </Page>
   );
 }
 

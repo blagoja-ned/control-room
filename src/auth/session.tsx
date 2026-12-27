@@ -73,3 +73,8 @@ export function useAuth(): AuthState {
   if (!state) throw new Error("useAuth is used outside AuthProvider");
   return state;
 }
+
+/** True in a demo build. Unlike useAuth it may be used outside the provider (a component tested alone): then false. */
+export function useIsDemo(): boolean {
+  return useContext(AuthContext)?.status === "demo";
+}

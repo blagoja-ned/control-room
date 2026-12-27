@@ -84,3 +84,21 @@ describe.each(SCREENS)("the states of %s", (path, name) => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 });
+
+describe("a demo build", () => {
+  it("shows the recorded snapshot's time without calling it out of date", async () => {
+    vi.setSystemTime(TAKEN + 30 * 24 * 60 * 60 * 1000);
+    renderAt("/runs", undefined, { auth: null, demo: true });
+    expect(await screen.findByText("Data as of 2026-12-07 07:23 UTC")).toBeTruthy();
+    expect(screen.queryByText(STALE)).toBeNull();
+    expect(screen.getByRole("note").textContent).toContain("recorded");
+  });
+
+  it("still says when a refresh failed", async () => {
+    const { client } = renderAt("/runs", undefined, { auth: null, demo: true });
+    await screen.findByRole("table");
+    server.use(http.get(SNAPSHOT_PATH, () => new HttpResponse(null, { status: 503 })));
+    await act(() => client.refetchQueries({ queryKey: snapshotKey }));
+    expect((await screen.findByText(STALE)).textContent).toContain("The latest refresh failed.");
+  });
+});
