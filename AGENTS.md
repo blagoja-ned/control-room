@@ -32,13 +32,17 @@ Vitest and React Testing Library. It shows data; it never sends commands to the 
 
 ## Layout
 - `src/main.tsx` starts the app; `src/routes.tsx` holds the route table (used by the app and by the tests).
-- `src/components/` shared components (`states.tsx`: loading, empty, error, stale data and `SnapshotGate`);
-  `src/pages/` one file per page.
+- `src/components/` shared components (`Page.tsx`: a page's heading and tab title; `states.tsx`: loading, empty, error,
+  stale data and `SnapshotGate`); `components/core/` the Overview's drawing and replay; `components/map/` the map,
+  loaded when it is first opened. `src/pages/` one file per page.
+- `src/styles/` the styles: `tokens.css` names every colour and measure (a new text colour goes into its contrast
+  test); no colour is written anywhere else but `index.html` and the icon.
 - `src/auth/` the sign-in service's interface and its Supabase side (`client.ts`), the session context
   (`session.tsx`), the guard of the protected routes (`RequireAuth.tsx`) and the `?next=` check (`redirect.ts`).
 - `src/data/` the snapshot's type and check, its fetch and query (`useSnapshot`), formats.
-- `src/mocks/` the recorded snapshot and MSW's handlers (the browser's worker: `public/mockServiceWorker.js`, a copy
-  of the installed msw's own file); `src/test/` the tests' server, setup and render helper.
+- `src/mocks/` the recorded snapshot, its start (`start.ts`, with a way round a refused service worker) and MSW's
+  handlers (the browser's worker: `public/mockServiceWorker.js`, a copy of the installed msw's own file); `src/test/`
+  the tests' server, setup and render helper.
 - `public/_redirects` is the single-page-app fallback for the host.
 - `supabase/` the migrations and the `invite` function (its README says how the owner sets them up); its
   `logic.ts` holds the function's checks so the tests can run them.
