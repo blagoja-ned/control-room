@@ -3,6 +3,8 @@
 A read-only web dashboard of an AI agent system: what the system is doing now, its plan, its work sessions
 ("runs") and how its parts fit together. It shows the system; it never controls it.
 
+**Live site:** https://control-room-9mr.pages.dev/ (a demo on a recorded snapshot; it opens without signing in)
+
 Status: the layout, the shared loading, empty, error and stale-data states, the Overview, Runs and Plan screens,
 the architecture map with its parts and flows (all from a recorded snapshot), and sign-in with invite-only
 registration are done. Reading live snapshots from the database is a later step.
@@ -11,8 +13,8 @@ registration are done. Reading live snapshots from the database is a later step.
 React + TypeScript, built with Vite; React Router for the routes; TanStack Query for server data (caching,
 loading, error and refetch states); MSW for the recorded snapshot in the browser (development) and in the tests;
 Vitest and React Testing Library for the tests; Supabase for sign-in (supabase-js), with one read-only table of
-snapshots and one function for invite keys (`supabase/`, see its README). Planned: Cloudflare Pages for hosting.
-The site's URL will be added here once it is deployed.
+snapshots and one function for invite keys (`supabase/`, see its README). Cloudflare Pages hosts the site: it builds
+the public `main` branch with `npm run build` and serves `dist/`, with `VITE_MOCKS=on` and no Supabase settings.
 
 ## Sign-in
 Every page of the system needs a signed-in user; `/login` and `/register` are open. Public sign-ups are off:
