@@ -11,4 +11,4 @@ create unique index snapshots_as_of_once on public.snapshots (as_of);
 
 -- The invite function finds a key, marks it used and gives it back. It makes no keys and deletes none.
 revoke all on table public.invite_keys from service_role;
-grant select, update on table public.invite_keys to service_role;
+grant select, update (used_at, used_by) on table public.invite_keys to service_role;

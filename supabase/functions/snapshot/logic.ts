@@ -11,8 +11,8 @@
 import { parseSnapshot, SnapshotError, type Snapshot } from "./form.ts";
 
 export const SECRET_HEADER = "x-api-key";
-/** A shorter secret in the settings is treated as none: the function refuses everyone. */
-export const SECRET_MIN = 40;
+/** A secret of another form in the settings (too short, or some other text pasted there) is treated as none. */
+export const SECRET_FORM = /^[A-Za-z0-9_-]{40,}$/;
 /** In bytes. The snapshot of 27 December 2026 has 82 thousand. */
 export const BODY_MAX = 400_000;
 /** How far `as_of` may lie ahead of this server's clock. A date far ahead would stay the newest row for good. */
@@ -70,7 +70,7 @@ function answer(status: number, result: string, more: Record<string, string> = {
 
 export async function handle(request: Request, store: SnapshotStore, secret: string, now: number): Promise<Response> {
   if (request.method !== "POST") return answer(405, "method");
-  if (secret.length < SECRET_MIN) return answer(503, "not_set_up");
+  if (!SECRET_FORM.test(secret)) return answer(503, "not_set_up");
   if (!(await same(request.headers.get(SECRET_HEADER) ?? "", secret))) return answer(401, "refused");
 
   try {

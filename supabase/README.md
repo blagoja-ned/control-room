@@ -18,7 +18,7 @@ owner; nothing here holds a key or the project's address.
 1. Authentication: public sign-ups **off**. Accounts are made only by the `invite` function.
 2. SQL Editor: run the three files of `migrations/`, in their order, each once.
 3. Edge Functions > Secrets: `SITE_ORIGIN` is the site's address, exactly as the browser shows it, without a trailing slash
-   (for example `https://<name>.pages.dev`); `SNAPSHOT_SECRET` is a long random text of at least 40 characters, of which
+   (for example `https://<name>.pages.dev`); `SNAPSHOT_SECRET` is a long random text (at least 40 of `A-Z a-z 0-9 _ -`), of which
    the exporter's side holds the only other copy. Without its secret, each function refuses every call.
 4. Deploy both functions with Supabase's command-line tool and `--no-verify-jwt`: the callers have no user's token, and each
    function does its own check (`invite` the key, `snapshot` the secret).

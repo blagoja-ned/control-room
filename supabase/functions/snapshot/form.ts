@@ -139,7 +139,9 @@ function oneOf<T extends string>(v: unknown, allowed: readonly T[], where: strin
 
 function time(v: unknown, where: string): IsoTime {
   const s = text(v, TIME_RE, where);
-  if (Number.isNaN(Date.parse(s))) fail(where);
+  // A day or hour that does not exist (30 February, 24:00) is moved on by Date, so it does not come back the same.
+  const t = new Date(s);
+  if (Number.isNaN(t.getTime()) || t.toISOString() !== s.replace("Z", ".000Z")) fail(where);
   return s;
 }
 

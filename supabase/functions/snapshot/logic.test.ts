@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import recorded from "../../../src/mocks/snapshot.json";
-import { AHEAD_MAX_MS, BODY_MAX, handle, SECRET_MIN, type SnapshotStore } from "./logic";
+import { AHEAD_MAX_MS, BODY_MAX, handle, type SnapshotStore } from "./logic";
 
 const SECRET = "Ab9_-".repeat(9).slice(0, 43);
 const NOW = Date.parse(recorded.as_of) + 60_000;
@@ -80,7 +80,7 @@ describe("the snapshot function", () => {
     expect((await handle(request, store, SECRET, NOW)).status).toBe(401);
   });
 
-  it.each(["", "x".repeat(SECRET_MIN - 1)])("refuses everyone while its own secret is not set or short", async (own) => {
+  it.each(["", "x".repeat(39), `${"x".repeat(40)} $b = New-Object byte[] 32`])("refuses everyone while its own secret is not in its form: %j", async (own) => {
     const { store } = memoryStore();
     const request = post(JSON.stringify(recorded), { "x-api-key": own });
     const response = await handle(request, store, own, NOW);
@@ -107,6 +107,8 @@ describe("the snapshot function", () => {
     ["another schema", (s) => ({ ...s, schema: 2 })],
     ["a kind that is not on the list", (s) => (s.runs[0].kind = "payment", s)],
     ["a title with an address", (s) => (s.plan[0].title = "see https://a.example", s)],
+    ["a day that does not exist", (s) => ({ ...s, as_of: "2026-02-30T00:00:00Z" })],
+    ["an hour that does not exist", (s) => ({ ...s, as_of: "2026-12-26T24:00:00Z" })],
     ["a time in another form", (s) => ({ ...s, as_of: "yesterday" })],
     ["a list in place of the snapshot", (s) => [s]],
     ["two snapshots", (s) => ({ snapshots: [s, s] })],
