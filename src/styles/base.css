@@ -1,0 +1,165 @@
+/* The elements themselves: text, links, forms, focus. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.55;
+  scrollbar-color: var(--line) var(--ground);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-stretch: var(--wide);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 3.75rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere; /* a run's id is one long word */
+}
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+p {
+  margin: 0 0 1rem;
+  max-width: 68ch;
+}
+a {
+  color: inherit;
+  text-decoration-color: var(--control);
+  text-underline-offset: 0.22em;
+  transition:
+    color var(--quick),
+    text-decoration-color var(--quick);
+}
+a:hover {
+  color: var(--copper);
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 3px solid var(--copper);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+main:focus {
+  outline: none; /* the page's content takes the focus after a navigation; it is not a control */
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+input:not([type="range"]) {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--control);
+  border-radius: 3px;
+  background: var(--raised);
+}
+button {
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--quick);
+}
+button:hover:not(:disabled) {
+  border-color: var(--copper);
+  background: var(--lifted);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+select {
+  max-width: 100%;
+}
+input[type="range"] {
+  min-height: 1.75rem;
+  accent-color: var(--copper);
+}
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 0.6rem 1.25rem 0.6rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  color: var(--muted);
+  font-weight: 500;
+}
+tbody th {
+  font-weight: 500;
+}
+tbody tr {
+  transition: background-color var(--quick);
+}
+tbody tr:hover {
+  background: var(--raised);
+}
+meter {
+  height: 0.75rem;
+}
+.muted {
+  color: var(--muted);
+}
+.lead {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Only for those who have not asked their system for less motion. Everything is in place without it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 260ms;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+.page.detail h1 {
+  view-transition-name: subject; /* see components/SubjectLink.tsx */
+}

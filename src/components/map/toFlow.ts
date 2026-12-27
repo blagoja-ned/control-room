@@ -4,6 +4,9 @@ import { NODE_HEIGHT, NODE_WIDTH, type PartGraph } from "../../data/graph";
 import { partNodeLabel } from "../../data/mapKeys";
 import type { PartFlowNode } from "./PartNode";
 
+// An arrow's head takes the colour of its line (map.css). It is drawn apart from the line, so it needs its own.
+const HEAD_COLOURS = { current: "var(--copper)", done: "var(--text)", other: "var(--control)" } as const;
+
 /**
  * React Flow's input. Each part is a link named in words (`partNodeLabel`); only `active` is a Tab stop (the others
  * are reached with the arrow keys), and each is described by the map's keyboard help (`helpId`). With a flow
@@ -40,7 +43,13 @@ export function toFlow(
       id: e.id,
       source: e.source,
       target: e.target,
-      markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18 },
+      markerEnd: {
+        type: MarkerType.ArrowClosed,
+        markerUnits: "userSpaceOnUse", // the same size on a thick line as on a thin one
+        width: 22,
+        height: 22,
+        color: HEAD_COLOURS[marks?.edges.get(e.id) ?? "other"],
+      },
       ...(marks && {
         className: `flow-${marks.edges.get(e.id) ?? "other"}`,
         animated: marks.edges.get(e.id) === "current",

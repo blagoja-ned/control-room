@@ -31,14 +31,14 @@ export function MapBody({ snapshot }: { snapshot: Snapshot }) {
   return (
     <>
       <p className="map-legend">
-        Health:{" "}
+        <span>Health:</span>
         {PART_STATES.map((s) => (
           <span key={s} className="map-key" data-state={s}>
             {s}
           </span>
         ))}
-        . An arrow is a flow of data, from the part that sends to the part that gets it.
       </p>
+      <p className="muted">An arrow is a flow of data, from the part that sends to the part that gets it.</p>
       {graph.skipped > 0 && (
         <p className="muted">
           {graph.skipped} {graph.skipped === 1 ? "flow" : "flows"} of the snapshot not drawn (a repeat, a part to

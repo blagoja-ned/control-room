@@ -6,7 +6,7 @@ import { authFromEnv } from "./auth/client";
 import { AuthProvider } from "./auth/session";
 import { makeQueryClient } from "./data/useSnapshot";
 import { routes } from "./routes";
-import "./styles.css";
+import "./styles/index.css";
 
 // The recorded snapshot is served by MSW in development, and in a build only when VITE_MOCKS is "on".
 // Loaded on demand, so a build without mocks carries neither MSW nor the fixture.
@@ -17,11 +17,11 @@ if (!root) throw new Error("the page has no #root element");
 
 const router = createBrowserRouter(routes);
 const queryClient = makeQueryClient();
-// The sign-in service from the build's environment; without one, a build with mocks runs as a demo.
-const auth = authFromEnv(import.meta.env);
 
 async function start(root: HTMLElement): Promise<void> {
   if (mocks) await (await import("./mocks/start")).startMocks();
+  // The sign-in service from the build's environment; without one, a build with mocks runs as a demo.
+  const auth = await authFromEnv(import.meta.env);
   createRoot(root).render(
     <StrictMode>
       <AuthProvider client={auth} demo={mocks}>

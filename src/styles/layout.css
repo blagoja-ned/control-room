@@ -1,0 +1,98 @@
+/* The frame every page shares: header, content, footer. */
+.site-header,
+main,
+.site-footer {
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-stretch: var(--wide);
+  font-weight: 700;
+}
+.brand-ring {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-dasharray: 0.68 0.32;
+}
+.brand-core {
+  fill: var(--copper);
+}
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+  margin: 0 0 0 -0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.site-header nav a {
+  position: relative;
+  display: block;
+  padding: 0.65rem 0.75rem;
+  text-decoration: none;
+}
+.site-header nav a[aria-current="page"] {
+  font-weight: 650;
+}
+.site-header nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.75rem 0.35rem;
+  height: 3px;
+  background: var(--copper);
+}
+.sign-out {
+  margin-left: auto;
+}
+main {
+  padding-top: 0.75rem;
+  padding-bottom: 4rem;
+}
+.site-footer {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+  color: var(--muted);
+}
+.site-footer p {
+  margin-bottom: 0.35rem;
+}
+.skip-link {
+  position: absolute;
+  left: -999px;
+  z-index: 1;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--lifted);
+}
+@media (max-width: 40rem) {
+  .site-header nav {
+    width: 100%;
+  }
+  .site-header nav ul {
+    justify-content: space-between;
+    margin: 0 -0.5rem;
+  }
+  .site-header nav a {
+    padding-inline: 0.5rem;
+  }
+  .site-header nav a[aria-current="page"]::after {
+    inset-inline: 0.5rem;
+  }
+}

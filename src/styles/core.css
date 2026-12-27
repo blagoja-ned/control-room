@@ -1,0 +1,251 @@
+/* The Overview's living core. Its light is drawn with thin lines; nothing moves unless something changed. */
+.core {
+  margin: 0;
+  min-width: 0;
+  overflow-x: clip; /* the glow and the labels may reach past the drawing, never past the page */
+}
+.core-drawing {
+  position: relative;
+}
+/* the one glow of the site: the system's own light, falling off before the runs' ring */
+.core-drawing::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  background: radial-gradient(closest-side, var(--lifted), transparent);
+}
+.core svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.core a {
+  text-decoration: none;
+}
+.core-orbit {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 2 7;
+}
+.core text {
+  fill: var(--text);
+  font-size: 15px;
+}
+.core .core-day {
+  fill: var(--muted);
+  font-size: 15px;
+}
+
+/* the usage windows */
+.core-usage-track,
+.core-usage-fill {
+  fill: none;
+  stroke-width: 6;
+}
+.core-usage-track {
+  stroke: var(--line);
+}
+.core-usage-fill {
+  stroke: var(--text);
+}
+.core-usage[data-near="true"] .core-usage-fill {
+  stroke: var(--down);
+}
+
+/* the runs */
+.core-run-mark {
+  stroke: var(--text);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  transition:
+    stroke var(--quick),
+    opacity var(--quick);
+}
+.core-run-hit {
+  stroke: transparent;
+  stroke-width: 9;
+}
+.core-run[data-result="no step"] .core-run-mark {
+  stroke: var(--control);
+}
+.core-run[data-result="stopped"] .core-run-mark {
+  stroke: var(--warning);
+}
+.core-run[data-result="failed"] .core-run-mark {
+  stroke: var(--down);
+}
+.core-run[data-later="true"] .core-run-mark {
+  opacity: 0.16;
+}
+.core-run[data-now="true"] .core-run-mark,
+.core-run:hover .core-run-mark {
+  stroke: var(--copper);
+  stroke-width: 4.5;
+}
+
+/* the data flows: a thin line, and a light that travels along it when one of its parts is looked at */
+.core-flow path {
+  fill: none;
+}
+.core-flow-line {
+  stroke: var(--text);
+  stroke-width: 1.4;
+  opacity: 0.55;
+  transition: opacity var(--quick);
+}
+.core[data-looking="true"] .core-flow-line {
+  opacity: 0.3;
+}
+.core-flow[data-on="true"] .core-flow-line {
+  opacity: 1;
+  stroke: var(--copper);
+  stroke-width: 2;
+}
+.core-flow-light {
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 200;
+  stroke-dashoffset: 6; /* before the line's start: not seen at rest */
+  opacity: 0;
+}
+.core-flow[data-on="true"] .core-flow-light {
+  animation: travel 1.3s ease-in-out infinite;
+}
+@keyframes travel {
+  from {
+    stroke-dashoffset: 6;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -101;
+    opacity: 1;
+  }
+}
+
+/* the parts */
+.core-part {
+  transition: opacity var(--quick);
+}
+.core-part[data-dim="true"] {
+  opacity: 0.4;
+}
+.core-part-hit {
+  fill: transparent;
+}
+.core-part-ring {
+  fill: var(--ground);
+  stroke: var(--state);
+  stroke-width: 2.5;
+  transition: r var(--quick);
+}
+.core-part-dot {
+  fill: var(--state);
+}
+.core-part[data-state="unknown"] .core-part-dot {
+  fill: none;
+}
+.core-part[data-state="unknown"] .core-part-ring {
+  stroke-dasharray: 4 4;
+}
+.core .core-part text {
+  /* the ground's colour round each letter keeps a name readable where a flow passes behind it */
+  paint-order: stroke;
+  stroke: var(--ground);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  font-weight: 550;
+}
+.core-part:hover text {
+  fill: var(--copper);
+}
+
+/* the words in the middle */
+.core-readout {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  width: 20%;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(0.6875rem, 0.4rem + 0.9vw, 0.9375rem);
+  line-height: 1.3;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.core-readout strong {
+  font-stretch: 110%;
+  font-weight: 650;
+}
+.core-figure {
+  font-size: 2.6em;
+  line-height: 1;
+}
+.core-figure small {
+  color: var(--muted);
+  font-size: 0.55em;
+}
+.core figcaption {
+  max-width: 60ch;
+  margin: 0.75rem auto 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* the replay */
+.replay {
+  display: grid;
+  grid-template-columns: 6.5rem auto minmax(4rem, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  max-width: 44rem;
+  margin: 1rem auto 0;
+}
+.replay label {
+  color: var(--muted);
+}
+.replay .replay-moment {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 40rem) {
+  .replay {
+    grid-template-columns: 6.5rem 1fr;
+  }
+  .replay label {
+    display: none; /* its name for a screen reader comes from aria-valuetext and the output beside it */
+  }
+  .replay .replay-moment {
+    text-align: right;
+  }
+  .replay input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  /* The names would be too small to read here; the list right below has them. */
+  .core .core-part text {
+    display: none;
+  }
+  .core .core-day {
+    font-size: 26px;
+  }
+  .core-readout {
+    font-size: 0.6875rem;
+  }
+}
+
+/* The opening, once in a browser tab: the marks light up round the ring and one light runs along each flow. */
+.core[data-first="true"] .core-run {
+  animation: light-up 420ms ease-out backwards;
+}
+.core[data-first="true"] .core-flow:not([data-on="true"]) .core-flow-light {
+  animation: travel 1.1s 350ms ease-in-out 1;
+}
+@keyframes light-up {
+  from {
+    opacity: 0.12;
+  }
+}

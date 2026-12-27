@@ -1,0 +1,35 @@
+/*
+ * The named values everything else uses. The palette: a deep sea green ground, pale ice for text and light, one
+ * copper tone for "you are looking at this", and green, amber and red for health only. Every text colour has a
+ * contrast of at least 4.5 to 1 on every ground (tokens.test.ts computes it).
+ */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2-variations");
+}
+:root {
+  color-scheme: dark;
+
+  --ground: #0b2129;
+  --raised: #12303a;
+  --lifted: #1a3f4b;
+  --line: #2c5562;
+  --control: #6b98a4;
+
+  --text: #d6eef0;
+  --muted: #9dbec3;
+  --copper: #ee9f68;
+  --ok: #6fd6a6;
+  --warning: #f0c658;
+  --down: #ff8d82;
+  --unknown: #a5b6bb;
+
+  --wide: 125%; /* the typeface's wide cut, for names and headings */
+  --page: 78rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --quick: 160ms;
+}

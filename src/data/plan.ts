@@ -94,23 +94,18 @@ export interface Progress {
   total: number;
 }
 
+/** Every step below a node, at every depth, in the plan's order. */
+export function stepsBelow(node: PlanNode): PlanStep[] {
+  return node.children.flatMap((child) => [child.step, ...stepsBelow(child)]);
+}
+
 /**
  * A milestone's progress: of all the steps below it (at every depth), how many are done. A milestone with no steps
  * below it counts itself, so its progress is 0 of 1 or 1 of 1.
  */
 export function progressOf(node: PlanNode): Progress {
-  if (node.children.length === 0) return { done: node.step.status === "done" ? 1 : 0, total: 1 };
-  let done = 0;
-  let total = 0;
-  const walk = (n: PlanNode) => {
-    for (const child of n.children) {
-      total += 1;
-      if (child.step.status === "done") done += 1;
-      walk(child);
-    }
-  };
-  walk(node);
-  return { done, total };
+  const steps = node.children.length === 0 ? [node.step] : stepsBelow(node);
+  return { done: steps.filter((s) => s.status === "done").length, total: steps.length };
 }
 
 /** The steps above a step, its milestone first; empty for a milestone or an id not in the list. */

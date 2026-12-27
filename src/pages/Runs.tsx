@@ -1,7 +1,9 @@
-import type { ChangeEvent } from "react";
+import type { ChangeEvent, CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Page } from "../components/Page";
+import { Result } from "../components/Result";
 import { Empty, SnapshotGate } from "../components/states";
+import { SubjectLink } from "../components/SubjectLink";
 import { formatDuration, formatTime } from "../data/format";
 import { applyView, DEFAULT_VIEW, readView, writeView, type RunsView } from "../data/runs";
 import { planStepOf, RUN_KINDS, RUN_RESULTS, type Snapshot } from "../data/snapshot";
@@ -77,6 +79,7 @@ export function RunsBody({ snapshot }: { snapshot: Snapshot }) {
   const total = snapshot.runs.length;
   if (total === 0) return <Empty>No runs in this snapshot.</Empty>;
   const shown = applyView(snapshot.runs, view);
+  const longest = Math.max(1, ...snapshot.runs.map((r) => r.duration_s ?? 0));
   return (
     <>
       <Controls view={view} onChange={(next) => setParams(writeView(next), { preventScrollReset: true })} />
@@ -104,10 +107,10 @@ export function RunsBody({ snapshot }: { snapshot: Snapshot }) {
             {shown.map((r) => (
               <tr key={r.run_id}>
                 <th scope="row">
-                  <Link to={`/runs/${r.run_id}`}>{r.run_id}</Link>
+                  <SubjectLink to={`/runs/${r.run_id}`}>{r.run_id}</SubjectLink>
                 </th>
-                <td>{r.kind}</td>
-                <td>
+                <td data-label="Kind">{r.kind}</td>
+                <td data-label="Step">
                   {r.step_id === null ? (
                     "none"
                   ) : planStepOf(snapshot, r) ? (
@@ -116,9 +119,15 @@ export function RunsBody({ snapshot }: { snapshot: Snapshot }) {
                     r.step_id
                   )}
                 </td>
-                <td>{formatTime(r.start)}</td>
-                <td>{r.result}</td>
-                <td>{formatDuration(r.duration_s)}</td>
+                <td data-label="Started">{formatTime(r.start)}</td>
+                <td data-label="Result">
+                  <Result result={r.result} />
+                </td>
+                <td data-label="Length">
+                  <span className="length" style={{ "--share": (r.duration_s ?? 0) / longest } as CSSProperties}>
+                    {formatDuration(r.duration_s)}
+                  </span>
+                </td>
               </tr>
             ))}
           </tbody>

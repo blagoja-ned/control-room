@@ -1,0 +1,130 @@
+/* The architecture map (loaded with it, after React Flow's own styles). Health is a colour and a word. */
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  max-width: none;
+}
+.map-canvas {
+  height: clamp(26rem, 70vh, 40rem);
+  margin: 1.5rem 0 1rem;
+  border: 1px solid var(--line);
+}
+@media (max-width: 40rem) {
+  .map-canvas {
+    height: 20rem; /* the map is wide and low; a taller box would only be empty */
+  }
+}
+.map-canvas .react-flow {
+  --xy-background-color: var(--ground);
+  --xy-background-pattern-color: var(--lifted);
+  --xy-edge-stroke: var(--control);
+  --xy-controls-button-background-color: var(--raised);
+  --xy-controls-button-background-color-hover: var(--lifted);
+  --xy-controls-button-color: var(--text);
+  --xy-controls-button-border-color: var(--line);
+  --xy-attribution-background-color: transparent;
+}
+.map-canvas .react-flow__controls-button {
+  min-height: 0;
+  width: 2rem;
+  height: 2rem;
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+.map-canvas .react-flow__attribution a {
+  color: var(--muted);
+}
+.map-canvas .react-flow__handle {
+  visibility: hidden; /* where the lines meet a part; there is nothing to connect by hand */
+}
+.map-node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 180px;
+  height: 64px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--state);
+  background: var(--raised);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color var(--quick),
+    border-color var(--quick);
+}
+.map-node:hover {
+  background: var(--lifted);
+}
+.map-node[data-state="unknown"] {
+  border-left-style: dashed;
+}
+.map-node-name {
+  font-weight: 650;
+}
+.map-node-meta {
+  color: var(--muted);
+}
+.map-node .health {
+  display: inline;
+}
+.map-node .health::before {
+  content: none; /* the part's own edge has the colour */
+}
+.react-flow__node:focus-visible {
+  outline: none;
+}
+.react-flow__node:focus-visible .map-node {
+  outline: 3px solid var(--copper);
+  outline-offset: 3px;
+}
+/* Walking a flow: this step in copper with a light on its line, the steps before it pale, the rest faded. */
+.react-flow__node.flow-other .map-node {
+  opacity: 0.45;
+}
+.react-flow__node.flow-current .map-node {
+  border-color: var(--copper);
+  background: var(--lifted);
+}
+.react-flow__node.flow-done .map-node {
+  border-color: var(--text);
+}
+.react-flow__edge.flow-current .react-flow__edge-path {
+  stroke: var(--copper);
+  stroke-width: 3;
+}
+.react-flow__edge.flow-done .react-flow__edge-path {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.react-flow__edge.flow-other .react-flow__edge-path {
+  opacity: 0.3;
+}
+.map-flows {
+  margin-top: 2.5rem;
+}
+.map-flows p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.map-flow-steps li {
+  padding: 0.2rem 0;
+}
+.map-flow-steps li.flow-current {
+  color: var(--copper);
+  font-weight: 600;
+}
+.map-flow-steps li.flow-done {
+  color: var(--muted);
+}
+.map-list li {
+  padding: 0.35rem 0;
+}
+.map-keys-help {
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}

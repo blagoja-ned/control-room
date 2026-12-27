@@ -59,7 +59,10 @@ describe("Plan", () => {
     expect(bar.value).toBe(done);
     expect(bar.max).toBe(total);
     expect(bar.closest("li")!.textContent).toContain(`${done} of ${total} done`);
-    expect(screen.getAllByRole("progressbar")).toHaveLength(milestones.length);
+    // a milestone without steps below it has its status only, no bar of "0 of 1"
+    const withSteps = milestones.filter((m) => plan.some((s) => s.parent_id === m.step_id));
+    expect(withSteps.length).toBeLessThan(milestones.length);
+    expect(screen.getAllByRole("progressbar")).toHaveLength(withSteps.length);
   });
 
   it.each([

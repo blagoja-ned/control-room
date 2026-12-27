@@ -1,0 +1,208 @@
+/* Pieces used on more than one page. */
+
+/* The four states of the data, and the demo's notice */
+.state {
+  max-width: none;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--control);
+  background: var(--raised);
+}
+.state > :last-child {
+  margin-bottom: 0;
+}
+.state-error {
+  border-color: var(--down);
+}
+.state-stale {
+  border-color: var(--warning);
+}
+.state-loading {
+  color: var(--muted);
+}
+.state-demo {
+  margin-bottom: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+.as-of {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Health: always a word, the colour only repeats it */
+.health,
+.map-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.health::before,
+.map-key::before,
+.result::before {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--state, var(--unknown));
+}
+[data-state="ok"] {
+  --state: var(--ok);
+}
+[data-state="warning"] {
+  --state: var(--warning);
+}
+[data-state="down"] {
+  --state: var(--down);
+}
+[data-state="unknown"] {
+  --state: var(--unknown);
+}
+[data-state="down"] .health {
+  color: var(--down);
+  font-weight: 700;
+}
+[data-state="unknown"]:not(.core-part) .health::before,
+.map-key[data-state="unknown"]::before {
+  background: none;
+  border: 2px solid var(--unknown);
+}
+
+/* A run's result */
+.result {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  --state: var(--ok);
+}
+.result[data-result="failed"] {
+  --state: var(--down);
+}
+.result[data-result="stopped"] {
+  --state: var(--warning);
+}
+.result[data-result="no step"] {
+  --state: var(--control);
+}
+
+/* Controls above a list */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.controls label {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--muted);
+}
+.controls select {
+  color: var(--text);
+}
+.controls > a {
+  padding: 0.6rem 0;
+}
+
+/* Name and value pairs of a detail page */
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 2rem;
+  margin: 0 0 2.5rem;
+}
+.details dt {
+  color: var(--muted);
+}
+.details dd {
+  margin: 0;
+}
+.step-title {
+  font-size: 1.375rem;
+  font-stretch: 112%;
+}
+
+/* Progress of a milestone */
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+progress {
+  appearance: none;
+  width: 8rem;
+  height: 0.5rem;
+  border: 0;
+  background: var(--lifted);
+}
+progress::-webkit-progress-bar {
+  background: var(--lifted);
+}
+progress::-webkit-progress-value {
+  background: var(--ok);
+}
+progress::-moz-progress-bar {
+  background: var(--ok);
+}
+
+/* A step's status; `--status` is also what the plan's cells and bars are painted with */
+[data-status="done"] {
+  --status: var(--ok);
+}
+[data-status="waiting"] {
+  --status: var(--warning);
+}
+[data-status="in work"] {
+  --status: var(--copper);
+}
+[data-status="open"] {
+  --status: var(--control);
+}
+.step-status {
+  font-size: 0.875em;
+  color: var(--muted);
+}
+.step-status[data-status="waiting"],
+.step-status[data-status="in work"] {
+  color: var(--status);
+}
+
+/* On a phone a table's rows become blocks: the first cell on top, the others named and in two columns. */
+@media (max-width: 44rem) {
+  table,
+  tbody,
+  tr,
+  caption {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody th,
+  tbody td {
+    padding: 0;
+    border: 0;
+  }
+  tbody th {
+    grid-column: 1 / -1;
+    font-size: 1.0625rem;
+  }
+  tbody td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+}

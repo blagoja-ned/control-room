@@ -9,6 +9,7 @@ import {
   progressOf,
   readFilter,
   statusText,
+  stepsBelow,
   writeFilter,
   type PlanFilter,
   type PlanNode,
@@ -39,6 +40,17 @@ export function ProgressBar({ node }: { node: PlanNode }) {
   return (
     <span className="progress">
       <progress max={total} value={done} aria-label={`${node.step.step_id} progress`} /> {done} of {total} done
+    </span>
+  );
+}
+
+/** One cell for each step below a milestone, in its status' colour: the milestone's shape at a glance. */
+function StepCells({ node }: { node: PlanNode }) {
+  return (
+    <span className="cells" aria-hidden="true">
+      {stepsBelow(node).map((s) => (
+        <span key={s.step_id} data-status={s.status} />
+      ))}
     </span>
   );
 }
@@ -86,6 +98,9 @@ export function PlanBody({ snapshot }: { snapshot: Snapshot }) {
         </label>
         {filter !== null && <Link to="/plan">Show every step</Link>}
       </form>
+      <p className="lead">
+        The system names its steps by short ids. A title appears only where it was cleared for this public page.
+      </p>
       <p aria-live="polite">
         Showing {count} of {total} steps
         {filter !== null && count > 0 && "; the steps above them are shown dimmed, for their place in the plan"}.
@@ -94,15 +109,23 @@ export function PlanBody({ snapshot }: { snapshot: Snapshot }) {
         <Empty>No step matches this filter.</Empty>
       ) : (
         <ul className="plan-tree" aria-label="Milestones">
-          {shown.map((m) => (
-            <li key={m.step.step_id} data-matches={m.matches}>
-              <span className={m.matches ? undefined : "muted"}>
-                <StepLabel step={m.step} />
-              </span>{" "}
-              <ProgressBar node={progress.get(m.step.step_id)!} />
-              {m.children.length > 0 && <Branch nodes={m.children} />}
-            </li>
-          ))}
+          {shown.map((m) => {
+            const whole = progress.get(m.step.step_id)!; // with every step below it, whatever the filter shows
+            return (
+              <li key={m.step.step_id} data-matches={m.matches} className="milestone">
+                <span className={m.matches ? "milestone-name" : "milestone-name muted"}>
+                  <StepLabel step={m.step} />
+                </span>{" "}
+                {whole.children.length > 0 && (
+                  <>
+                    <ProgressBar node={whole} />
+                    <StepCells node={whole} />
+                  </>
+                )}
+                {m.children.length > 0 && <Branch nodes={m.children} />}
+              </li>
+            );
+          })}
         </ul>
       )}
     </>

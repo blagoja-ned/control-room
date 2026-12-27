@@ -1,4 +1,5 @@
 import "@xyflow/react/dist/style.css";
+import "../../styles/map.css";
 import { Background, Controls, ReactFlow } from "@xyflow/react";
 import { useId, useMemo, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
