@@ -1,7 +1,12 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
+import { LivingCore } from "../components/core/LivingCore";
 import { Page } from "../components/Page";
+import { Result } from "../components/Result";
 import { Empty, SnapshotGate } from "../components/states";
+import { SubjectLink } from "../components/SubjectLink";
 import { formatDuration, formatTime } from "../data/format";
+import { buildGraph } from "../data/graph";
 import {
   PART_STATES,
   STEP_STATUSES,
@@ -20,18 +25,33 @@ function countBy<T, K extends string>(items: T[], keys: readonly K[], keyOf: (it
   return counts;
 }
 
-function Parts({ parts }: { parts: Part[] }) {
+function Parts({
+  parts,
+  active,
+  onActive,
+}: {
+  parts: Part[];
+  active: string | null;
+  onActive: (part: string | null) => void;
+}) {
   if (parts.length === 0) return <Empty>No parts in this snapshot.</Empty>;
   const counts = countBy(parts, PART_STATES, (p) => p.state);
   return (
     <>
-      <p>
-        {PART_STATES.map((s) => `${counts[s]} ${s}`).join(" · ")}
-      </p>
-      <ul className="parts">
+      <p>{PART_STATES.map((s) => `${counts[s]} ${s}`).join(" · ")}</p>
+      {/* Looking at a part here, by mouse or by keyboard, lights it and its flows in the drawing beside the list. */}
+      <ul className="parts part-rows">
         {parts.map((p) => (
-          <li key={p.id} data-state={p.state}>
-            <Link to={`/parts/${p.id}`}>{p.name}</Link> <span className="muted">({p.kind})</span>:{" "}
+          <li
+            key={p.id}
+            data-state={p.state}
+            data-active={p.id === active}
+            onMouseEnter={() => onActive(p.id)}
+            onMouseLeave={() => onActive(null)}
+            onFocus={() => onActive(p.id)}
+            onBlur={() => onActive(null)}
+          >
+            <SubjectLink to={`/parts/${p.id}`}>{p.name}</SubjectLink> <span className="muted">{p.kind}</span>{" "}
             <span className="health">{p.state}</span>
           </li>
         ))}
@@ -45,8 +65,10 @@ function Window({ label, window }: { label: string; window: UsageWindow }) {
     <>
       <dt>{label}</dt>
       <dd>
-        <meter min={0} max={100} low={90} high={95} optimum={0} value={window.pct} aria-label={`${label} used`} />{" "}
-        {window.pct}% used, resets {formatTime(window.resets_at)}
+        <meter min={0} max={100} low={90} high={95} optimum={0} value={window.pct} aria-label={`${label} used`} />
+        <span>
+          {window.pct}% used, resets {formatTime(window.resets_at)}
+        </span>
       </dd>
     </>
   );
@@ -81,12 +103,14 @@ function LatestRuns({ runs }: { runs: Run[] }) {
         {latest.map((r) => (
           <tr key={r.run_id}>
             <th scope="row">
-              <Link to={`/runs/${r.run_id}`}>{r.run_id}</Link>
+              <SubjectLink to={`/runs/${r.run_id}`}>{r.run_id}</SubjectLink>
             </th>
-            <td>{r.kind}</td>
-            <td>{r.step_id ?? "none"}</td>
-            <td>{r.result}</td>
-            <td>{formatDuration(r.duration_s)}</td>
+            <td data-label="Kind">{r.kind}</td>
+            <td data-label="Step">{r.step_id ?? "none"}</td>
+            <td data-label="Result">
+              <Result result={r.result} />
+            </td>
+            <td data-label="Length">{formatDuration(r.duration_s)}</td>
           </tr>
         ))}
       </tbody>
@@ -98,39 +122,58 @@ function PlanCounts({ plan }: { plan: PlanStep[] }) {
   if (plan.length === 0) return <Empty>No plan steps in this snapshot.</Empty>;
   const counts = countBy(plan, STEP_STATUSES, (s) => s.status);
   return (
-    <ul className="counts">
-      {STEP_STATUSES.map((s) => (
-        <li key={s}>
-          {s}: {counts[s]}
-        </li>
-      ))}
-    </ul>
+    <>
+      <div className="plan-bar" aria-hidden="true">
+        {STEP_STATUSES.map((s) => (
+          <span key={s} data-status={s} style={{ flexGrow: counts[s] }} />
+        ))}
+      </div>
+      <ul className="counts">
+        {STEP_STATUSES.map((s) => (
+          <li key={s} data-status={s}>
+            {s}: {counts[s]}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
 export function OverviewBody({ snapshot }: { snapshot: Snapshot }) {
+  const graph = useMemo(() => buildGraph(snapshot), [snapshot]);
+  const [active, setActive] = useState<string | null>(null);
   return (
     <>
-      <section aria-labelledby="parts-title">
-        <h2 id="parts-title">Parts</h2>
-        <Parts parts={snapshot.parts} />
-      </section>
-      <section aria-labelledby="usage-title">
-        <h2 id="usage-title">Usage limit</h2>
-        <UsageLimit usage={snapshot.usage} />
-      </section>
+      <div className="hero">
+        {graph.nodes.length > 0 && (
+          <LivingCore snapshot={snapshot} graph={graph} active={active} onActive={setActive} />
+        )}
+        <section aria-labelledby="parts-title">
+          <h2 id="parts-title">Parts</h2>
+          <Parts parts={snapshot.parts} active={active} onActive={setActive} />
+          <p>
+            <Link to="/map">How they fit together</Link>
+          </p>
+        </section>
+      </div>
+      <div className="pair">
+        <section aria-labelledby="usage-title">
+          <h2 id="usage-title">Usage limit</h2>
+          <UsageLimit usage={snapshot.usage} />
+        </section>
+        <section aria-labelledby="plan-title">
+          <h2 id="plan-title">Plan</h2>
+          <PlanCounts plan={snapshot.plan} />
+          <p>
+            <Link to="/plan">The whole plan</Link>
+          </p>
+        </section>
+      </div>
       <section aria-labelledby="runs-title">
         <h2 id="runs-title">Latest runs</h2>
         <LatestRuns runs={snapshot.runs} />
         <p>
           <Link to="/runs">All runs</Link>
-        </p>
-      </section>
-      <section aria-labelledby="plan-title">
-        <h2 id="plan-title">Plan</h2>
-        <PlanCounts plan={snapshot.plan} />
-        <p>
-          <Link to="/plan">The whole plan</Link>
         </p>
       </section>
     </>
