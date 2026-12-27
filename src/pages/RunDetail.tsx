@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router";
+import { Page } from "../components/Page";
 import { Empty, SnapshotGate } from "../components/states";
 import { formatDuration, formatTime } from "../data/format";
 import { planStepOf, RUN_ID_RE, type Snapshot } from "../data/snapshot";
@@ -54,9 +55,8 @@ export function RunDetail() {
   // Only a run id's own form is repeated in the heading; any other text in the address is not shown.
   const title = RUN_ID_RE.test(runId) ? `Run ${runId}` : "Run";
   return (
-    <section aria-labelledby="page-title">
-      <h1 id="page-title">{title}</h1>
+    <Page title={title}>
       <SnapshotGate>{(snapshot) => <RunBody snapshot={snapshot} runId={runId} />}</SnapshotGate>
-    </section>
+    </Page>
   );
 }

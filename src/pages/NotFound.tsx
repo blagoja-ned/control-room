@@ -1,12 +1,12 @@
 import { Link } from "react-router";
+import { Page } from "../components/Page";
 
 export function NotFound() {
   return (
-    <section aria-labelledby="page-title">
-      <h1 id="page-title">Page not found</h1>
+    <Page title="Page not found">
       <p>
         There is no page at this address. <Link to="/">Go to the overview</Link>.
       </p>
-    </section>
+    </Page>
   );
 }

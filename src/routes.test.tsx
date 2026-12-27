@@ -1,5 +1,6 @@
 import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { sectionOf } from "./components/Layout";
 import { fakeAuth } from "./test/fakeAuth";
 import { renderAt } from "./test/render";
 
@@ -29,6 +30,25 @@ describe("routes", () => {
     const nav = screen.getByRole("navigation", { name: "Main" });
     const current = nav.querySelector('[aria-current="page"]');
     expect(current?.textContent).toBe("Runs");
+  });
+
+  it("counts a detail page as its list, and a part's page as the map", () => {
+    expect(["/", "/runs/x", "/plan/NC1", "/map", "/parts/runner"].map(sectionOf)).toEqual([
+      "/",
+      "/runs",
+      "/plan",
+      "/map",
+      "/map",
+    ]);
+    expect([sectionOf("/login"), sectionOf("/no/such/page")]).toEqual([null, null]);
+  });
+
+  it("names the page in the browser's tab, and again after a navigation", async () => {
+    renderAt("/runs");
+    await screen.findByRole("heading", { level: 1 });
+    expect(document.title).toBe("Runs · Control Room");
+    fireEvent.click(screen.getByRole("link", { name: "Plan" }));
+    expect(document.title).toBe("Plan · Control Room");
   });
 
   it("moves focus to the page's content after a navigation, not on the first load", async () => {

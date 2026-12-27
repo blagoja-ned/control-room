@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router";
+import { Page } from "../components/Page";
 import { Loading } from "../components/states";
 import { safeNext } from "../auth/redirect";
 import { useAuth } from "../auth/session";
@@ -38,8 +39,7 @@ export function Login() {
   }
 
   return (
-    <section aria-labelledby="page-title" className="narrow">
-      <h1 id="page-title">Sign in</h1>
+    <Page title="Sign in" className="narrow">
       {status === "unconfigured" ? (
         <p role="alert" className="state state-error">
           Sign-in is not set up on this site yet.
@@ -75,6 +75,6 @@ export function Login() {
         </form>
       )}
       <p className="muted">Accounts are by invitation only.</p>
-    </section>
+    </Page>
   );
 }

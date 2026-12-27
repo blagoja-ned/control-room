@@ -1,13 +1,20 @@
 import { useEffect, useRef } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../auth/session";
 
 const links = [
-  { to: "/", label: "Overview", end: true },
-  { to: "/runs", label: "Runs", end: false },
-  { to: "/plan", label: "Plan", end: false },
-  { to: "/map", label: "Map", end: false },
+  { to: "/", label: "Overview" },
+  { to: "/runs", label: "Runs" },
+  { to: "/plan", label: "Plan" },
+  { to: "/map", label: "Map" },
 ];
+
+/** The navigation link an address belongs to: a detail page counts as its list, a part's page as the map. */
+export function sectionOf(pathname: string): string | null {
+  const first = pathname.split("/")[1] ?? "";
+  const path = first === "parts" ? "/map" : `/${first}`;
+  return links.some((l) => l.to === path) ? path : null;
+}
 
 function SignOut() {
   const { status, client } = useAuth();
@@ -28,17 +35,20 @@ function SignOut() {
 
 export function Layout() {
   const { pathname } = useLocation();
+  const { status } = useAuth();
+  const current = sectionOf(pathname);
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
 
   // After a navigation inside the app, focus moves to the new page's content, so a keyboard or screen-reader
   // user starts there instead of at the top of the page. Not on the first load: the browser starts at the top.
+  // The focus does not scroll: ScrollRestoration does that (the top of a new page, the old place after Back).
   useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
     }
-    main.current?.focus();
+    main.current?.focus({ preventScroll: true });
   }, [pathname]);
 
   return (
@@ -47,14 +57,20 @@ export function Layout() {
         Skip to content
       </a>
       <header className="site-header">
-        <p className="brand">Control Room</p>
+        <p className="brand">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <circle className="brand-ring" cx="16" cy="16" r="12.5" pathLength="24" />
+            <circle className="brand-core" cx="16" cy="16" r="4.5" />
+          </svg>
+          Control Room
+        </p>
         <nav aria-label="Main">
           <ul>
             {links.map((l) => (
               <li key={l.to}>
-                <NavLink to={l.to} end={l.end}>
+                <Link to={l.to} aria-current={l.to === current ? "page" : undefined}>
                   {l.label}
-                </NavLink>
+                </Link>
               </li>
             ))}
           </ul>
@@ -65,8 +81,14 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className="site-footer">
-        <p className="muted">Read-only: this site shows the system and sends it nothing.</p>
+        <p>Read-only: this site shows the system and sends it nothing.</p>
+        {status === "demo" && (
+          <p>
+            The full version is by invitation: <Link to="/register">see its registration page</Link>.
+          </p>
+        )}
       </footer>
+      <ScrollRestoration />
     </>
   );
 }

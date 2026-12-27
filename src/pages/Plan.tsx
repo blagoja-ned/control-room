@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from "react-router";
+import { Page } from "../components/Page";
 import { Empty, SnapshotGate } from "../components/states";
 import {
   buildTree,
@@ -71,7 +72,9 @@ export function PlanBody({ snapshot }: { snapshot: Snapshot }) {
           Show{" "}
           <select
             value={filter ?? ""}
-            onChange={(e) => setParams(writeFilter(e.target.value === "" ? null : (e.target.value as PlanFilter)))}
+            onChange={(e) => setParams(writeFilter(e.target.value === "" ? null : (e.target.value as PlanFilter)), {
+                preventScrollReset: true,
+              })}
           >
             <option value="">every step</option>
             {PLAN_FILTERS.map((f) => (
@@ -108,9 +111,8 @@ export function PlanBody({ snapshot }: { snapshot: Snapshot }) {
 
 export function Plan() {
   return (
-    <section aria-labelledby="page-title">
-      <h1 id="page-title">Plan</h1>
+    <Page title="Plan">
       <SnapshotGate>{(snapshot) => <PlanBody snapshot={snapshot} />}</SnapshotGate>
-    </section>
+    </Page>
   );
 }

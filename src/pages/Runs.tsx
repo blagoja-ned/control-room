@@ -1,12 +1,16 @@
 import type { ChangeEvent } from "react";
 import { Link, useSearchParams } from "react-router";
+import { Page } from "../components/Page";
 import { Empty, SnapshotGate } from "../components/states";
 import { formatDuration, formatTime } from "../data/format";
 import { applyView, DEFAULT_VIEW, readView, writeView, type RunsView } from "../data/runs";
 import { planStepOf, RUN_KINDS, RUN_RESULTS, type Snapshot } from "../data/snapshot";
 
 const SORT_LABELS = { start: "Start time", duration: "Length" } as const;
-const DIR_LABELS = { desc: "Newest or longest first", asc: "Oldest or shortest first" } as const;
+const DIR_LABELS = {
+  start: { desc: "Newest first", asc: "Oldest first" },
+  duration: { desc: "Longest first", asc: "Shortest first" },
+} as const;
 
 function sameView(a: RunsView, b: RunsView): boolean {
   return a.kind === b.kind && a.result === b.result && a.sort === b.sort && a.dir === b.dir;
@@ -55,7 +59,7 @@ function Controls({ view, onChange }: { view: RunsView; onChange: (next: RunsVie
       <label>
         Order{" "}
         <select value={view.dir} onChange={set("dir")}>
-          {Object.entries(DIR_LABELS).map(([value, label]) => (
+          {Object.entries(DIR_LABELS[view.sort]).map(([value, label]) => (
             <option key={value} value={value}>
               {label}
             </option>
@@ -75,7 +79,7 @@ export function RunsBody({ snapshot }: { snapshot: Snapshot }) {
   const shown = applyView(snapshot.runs, view);
   return (
     <>
-      <Controls view={view} onChange={(next) => setParams(writeView(next))} />
+      <Controls view={view} onChange={(next) => setParams(writeView(next), { preventScrollReset: true })} />
       <p aria-live="polite">
         Showing {shown.length} of {total} runs.
       </p>
@@ -84,7 +88,7 @@ export function RunsBody({ snapshot }: { snapshot: Snapshot }) {
       ) : (
         <table>
           <caption className="visually-hidden">
-            Runs, sorted by {SORT_LABELS[view.sort].toLowerCase()}, {DIR_LABELS[view.dir].toLowerCase()}
+            Runs, sorted by {SORT_LABELS[view.sort].toLowerCase()}, {DIR_LABELS[view.sort][view.dir].toLowerCase()}
           </caption>
           <thead>
             <tr>
@@ -126,9 +130,8 @@ export function RunsBody({ snapshot }: { snapshot: Snapshot }) {
 
 export function Runs() {
   return (
-    <section aria-labelledby="page-title">
-      <h1 id="page-title">Runs</h1>
+    <Page title="Runs">
       <SnapshotGate>{(snapshot) => <RunsBody snapshot={snapshot} />}</SnapshotGate>
-    </section>
+    </Page>
   );
 }

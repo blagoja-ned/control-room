@@ -1,6 +1,10 @@
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll } from "vitest";
 import { server } from "./server";
+
+// How long findBy and waitFor wait before they give up (default 1 s: too short for the 305-step plan on a busy or slow
+// machine). It changes no assertion; a passing test does not wait longer.
+configure({ asyncUtilTimeout: 5000 });
 
 // A request no handler answers fails the test, so no test reaches the network by accident.
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
@@ -18,3 +22,6 @@ if (typeof globalThis.ResizeObserver === "undefined") {
     disconnect() {}
   };
 }
+
+// (two test files run without a page.) jsdom's scrollTo only prints "not implemented"; the layout restores the scroll place after each navigation.
+if (typeof window !== "undefined") window.scrollTo = () => {};

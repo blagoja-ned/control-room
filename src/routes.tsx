@@ -1,6 +1,7 @@
 import type { RouteObject } from "react-router";
 import { RequireAuth } from "./auth/RequireAuth";
 import { Layout } from "./components/Layout";
+import { Crash } from "./pages/Crash";
 import { Login } from "./pages/Login";
 import { PartsMap } from "./pages/Map";
 import { NotFound } from "./pages/NotFound";
@@ -16,23 +17,30 @@ import { StepDetail } from "./pages/StepDetail";
 export const routes: RouteObject[] = [
   {
     element: <Layout />,
+    errorElement: <Crash />, // only if the layout itself fails
     children: [
       {
-        // The system's screens: only when signed in (RequireAuth sends anyone else to the sign-in page and back).
-        element: <RequireAuth />,
+        // A page that fails is replaced by the crash page; the navigation above it stays.
+        errorElement: <Crash />,
         children: [
-          { index: true, element: <Overview /> },
-          { path: "runs", element: <Runs /> },
-          { path: "runs/:runId", element: <RunDetail /> },
-          { path: "plan", element: <Plan /> },
-          { path: "plan/:stepId", element: <StepDetail /> },
-          { path: "map", element: <PartsMap /> },
-          { path: "parts/:partId", element: <PartDetail /> },
+          {
+            // The system's screens: only when signed in (RequireAuth sends anyone else to the sign-in page and back).
+            element: <RequireAuth />,
+            children: [
+              { index: true, element: <Overview /> },
+              { path: "runs", element: <Runs /> },
+              { path: "runs/:runId", element: <RunDetail /> },
+              { path: "plan", element: <Plan /> },
+              { path: "plan/:stepId", element: <StepDetail /> },
+              { path: "map", element: <PartsMap /> },
+              { path: "parts/:partId", element: <PartDetail /> },
+            ],
+          },
+          { path: "login", element: <Login /> },
+          { path: "register", element: <Register /> },
+          { path: "*", element: <NotFound /> },
         ],
       },
-      { path: "login", element: <Login /> },
-      { path: "register", element: <Register /> },
-      { path: "*", element: <NotFound /> },
     ],
   },
 ];

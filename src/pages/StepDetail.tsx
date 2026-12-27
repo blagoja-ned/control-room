@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router";
+import { Page } from "../components/Page";
 import { Empty, SnapshotGate } from "../components/states";
 import { formatTime } from "../data/format";
 import { ancestorsOf, buildTree, findNode, statusText } from "../data/plan";
@@ -89,9 +90,8 @@ export function StepDetail() {
   // Only a step id's own form is repeated in the heading; any other text in the address is not shown.
   const title = STEP_ID_RE.test(stepId) ? `Step ${stepId}` : "Step";
   return (
-    <section aria-labelledby="page-title">
-      <h1 id="page-title">{title}</h1>
+    <Page title={title}>
       <SnapshotGate>{(snapshot) => <StepBody snapshot={snapshot} stepId={stepId} />}</SnapshotGate>
-    </section>
+    </Page>
   );
 }

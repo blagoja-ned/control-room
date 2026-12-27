@@ -2,6 +2,7 @@ import "@xyflow/react/dist/style.css";
 import { Background, Controls, Handle, Position, ReactFlow, type Edge, type Node, type NodeProps } from "@xyflow/react";
 import { useEffect, useId, useMemo, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
+import { Page } from "../components/Page";
 import { Empty, Loading, SnapshotGate } from "../components/states";
 import { buildGraph, NODE_HEIGHT, NODE_WIDTH, type MapNode, type PartGraph } from "../data/graph";
 import { layoutGraph } from "../data/layout";
@@ -351,7 +352,7 @@ function MapBody({ snapshot }: { snapshot: Snapshot }) {
         shown={flows.shown}
         missing={flows.missing}
         view={view}
-        onChange={(next) => setParams(writeFlowView(params, next))}
+        onChange={(next) => setParams(writeFlowView(params, next), { preventScrollReset: true })}
       />
       {shown && <MapCanvas graph={shown} marks={marks} />}
       <h2 id="map-list-title">The parts in text</h2>
@@ -362,9 +363,8 @@ function MapBody({ snapshot }: { snapshot: Snapshot }) {
 
 export function PartsMap() {
   return (
-    <section aria-labelledby="page-title">
-      <h1 id="page-title">Map</h1>
+    <Page title="Map">
       <SnapshotGate>{(snapshot) => <MapBody snapshot={snapshot} />}</SnapshotGate>
-    </section>
+    </Page>
   );
 }
