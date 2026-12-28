@@ -107,4 +107,5 @@ This project is built with an AI coding agent, and this section says what each t
 - **Claude Fable 5.2** (Anthropic) reviews the agent's work from time to time.
 - For the last polish the agent worked through published design guides (Impeccable, Anthropic's frontend-design skill
   and Vercel's Web Interface Guidelines) as checklists. No code was taken from them.
-- `DEVLOG.md` is written by the student, not by the AI.
+- `DEVLOG.md` holds the student's own answers, written down afterwards. The agent asked the questions, collected the dates from
+  the student's messages, corrected the English and sorted the entries.
